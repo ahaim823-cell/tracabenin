@@ -1,0 +1,104 @@
+{
+  "app": {
+    "nom": "TraçaBénin",
+    "slogan": "De la parcelle à l'export, chaque produit raconte son histoire"
+  },
+  "langue": {
+    "choisir": "Choisir la langue",
+    "fr": "Français",
+    "en": "English",
+    "fon": "Fɔngbè",
+    "yo": "Yorùbá"
+  },
+  "commun": {
+    "ecouter": "Écouter",
+    "chargement": "Chargement…",
+    "retour": "Retour",
+    "erreur": "Une erreur est survenue",
+    "simule": "SIMULÉ",
+    "demo": "DÉMO",
+    "a_valider": "Traduction à valider"
+  },
+  "accueil": {
+    "titre": "Bienvenue",
+    "connexion": "Se connecter",
+    "inscription": "Créer un compte"
+  },
+  "connexion": {
+    "titre": "Connexion",
+    "telephone": "Numéro de téléphone",
+    "aide_telephone": "Exemple : 97 00 00 01",
+    "envoyer_code": "Recevoir un code",
+    "code": "Code reçu par SMS",
+    "aide_code": "6 chiffres",
+    "valider": "Valider",
+    "code_simule": "SMS SIMULÉ (démo) : votre code est",
+    "changer_numero": "Changer de numéro",
+    "essais_restants": "Essais restants : {{n}}"
+  },
+  "inscription": {
+    "titre": "Créer un compte",
+    "nom": "Votre nom",
+    "type_acteur": "Vous êtes",
+    "organisation": "Nom de l'organisation (facultatif)",
+    "commune": "Commune",
+    "creer": "Créer mon compte",
+    "succes": "Compte créé. Connectez-vous avec votre téléphone."
+  },
+  "acteur": {
+    "producteur": "Producteur",
+    "cooperative": "Coopérative",
+    "transformateur": "Transformateur",
+    "transporteur": "Transporteur",
+    "exportateur": "Exportateur",
+    "laboratoire": "Laboratoire",
+    "certificateur": "Certificateur",
+    "acheteur": "Acheteur",
+    "banque": "Banque / micro-finance",
+    "institution": "Institution"
+  },
+  "role": {
+    "producteur": "Producteur",
+    "agent_terrain": "Agent de terrain",
+    "gestionnaire_org": "Gestionnaire",
+    "validateur": "Validateur",
+    "auditeur": "Auditeur",
+    "financeur": "Financeur",
+    "acheteur": "Acheteur",
+    "admin": "Administrateur"
+  },
+  "filiere": {
+    "anacarde": "Anacarde",
+    "ananas": "Ananas",
+    "soja": "Soja",
+    "karite": "Karité"
+  },
+  "tableau": {
+    "bonjour": "Bonjour {{nom}}",
+    "mon_organisation": "Mon organisation",
+    "mes_roles": "Mes rôles",
+    "deconnexion": "Se déconnecter",
+    "filieres": "Filières suivies",
+    "administration": "Administration"
+  },
+  "admin": {
+    "titre": "Administration",
+    "simulations": "Modules simulés",
+    "explication": "Liste honnête de ce qui est simulé ou entraîné sur des données de démonstration.",
+    "disponible": "Disponible",
+    "prevu": "Prévu en {{phase}}",
+    "journal": "Journal d'activité",
+    "sms": "SMS envoyés (SIMULÉ)"
+  },
+  "erreur": {
+    "telephone_existant": "Ce numéro est déjà inscrit.",
+    "inconnu": "Aucun compte pour ce numéro. Créez un compte.",
+    "otp_invalide": "Code incorrect.",
+    "otp_expire": "Code expiré. Demandez un nouveau code.",
+    "otp_bloque": "Trop d'essais. Demandez un nouveau code.",
+    "trop_de_demandes": "Trop de demandes. Réessayez dans quelques minutes.",
+    "validation": "Vérifiez les informations saisies.",
+    "reseau": "Pas de connexion au serveur.",
+    "interdit": "Accès refusé."
+  }
+}

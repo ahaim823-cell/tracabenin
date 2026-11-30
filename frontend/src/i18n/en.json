@@ -1,0 +1,104 @@
+{
+  "app": {
+    "nom": "TraçaBénin",
+    "slogan": "From farm to export, every product tells its story"
+  },
+  "langue": {
+    "choisir": "Choose language",
+    "fr": "Français",
+    "en": "English",
+    "fon": "Fɔngbè",
+    "yo": "Yorùbá"
+  },
+  "commun": {
+    "ecouter": "Listen",
+    "chargement": "Loading…",
+    "retour": "Back",
+    "erreur": "Something went wrong",
+    "simule": "SIMULATED",
+    "demo": "DEMO",
+    "a_valider": "Translation to be reviewed"
+  },
+  "accueil": {
+    "titre": "Welcome",
+    "connexion": "Sign in",
+    "inscription": "Create an account"
+  },
+  "connexion": {
+    "titre": "Sign in",
+    "telephone": "Phone number",
+    "aide_telephone": "Example: 97 00 00 01",
+    "envoyer_code": "Get a code",
+    "code": "Code received by SMS",
+    "aide_code": "6 digits",
+    "valider": "Confirm",
+    "code_simule": "SIMULATED SMS (demo): your code is",
+    "changer_numero": "Change number",
+    "essais_restants": "Attempts left: {{n}}"
+  },
+  "inscription": {
+    "titre": "Create an account",
+    "nom": "Your name",
+    "type_acteur": "You are",
+    "organisation": "Organisation name (optional)",
+    "commune": "Municipality",
+    "creer": "Create my account",
+    "succes": "Account created. Sign in with your phone."
+  },
+  "acteur": {
+    "producteur": "Farmer",
+    "cooperative": "Cooperative",
+    "transformateur": "Processor",
+    "transporteur": "Transporter",
+    "exportateur": "Exporter",
+    "laboratoire": "Laboratory",
+    "certificateur": "Certifier",
+    "acheteur": "Buyer",
+    "banque": "Bank / microfinance",
+    "institution": "Institution"
+  },
+  "role": {
+    "producteur": "Farmer",
+    "agent_terrain": "Field agent",
+    "gestionnaire_org": "Manager",
+    "validateur": "Validator",
+    "auditeur": "Auditor",
+    "financeur": "Funder",
+    "acheteur": "Buyer",
+    "admin": "Administrator"
+  },
+  "filiere": {
+    "anacarde": "Cashew",
+    "ananas": "Pineapple",
+    "soja": "Soybean",
+    "karite": "Shea"
+  },
+  "tableau": {
+    "bonjour": "Hello {{nom}}",
+    "mon_organisation": "My organisation",
+    "mes_roles": "My roles",
+    "deconnexion": "Sign out",
+    "filieres": "Value chains",
+    "administration": "Administration"
+  },
+  "admin": {
+    "titre": "Administration",
+    "simulations": "Simulated modules",
+    "explication": "Honest list of what is simulated or trained on demonstration data.",
+    "disponible": "Available",
+    "prevu": "Planned in {{phase}}",
+    "journal": "Activity log",
+    "sms": "Sent SMS (SIMULATED)"
+  },
+  "erreur": {
+    "telephone_existant": "This number is already registered.",
+    "inconnu": "No account for this number. Create an account.",
+    "otp_invalide": "Wrong code.",
+    "otp_expire": "Code expired. Request a new code.",
+    "otp_bloque": "Too many attempts. Request a new code.",
+    "trop_de_demandes": "Too many requests. Try again in a few minutes.",
+    "validation": "Please check the information entered.",
+    "reseau": "Cannot reach the server.",
+    "interdit": "Access denied."
+  }
+}

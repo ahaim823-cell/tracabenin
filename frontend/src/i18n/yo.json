@@ -1,0 +1,105 @@
+{
+  "_avertissement": "Traduction yoruba provisoire, à faire relire par un locuteur natif avant la démo.",
+  "app": {
+    "nom": "TraçaBénin",
+    "slogan": "Láti oko dé ọjà òkèèrè, gbogbo èso ló ní ìtàn tirẹ̀"
+  },
+  "langue": {
+    "choisir": "Yan èdè",
+    "fr": "Français",
+    "en": "English",
+    "fon": "Fɔngbè",
+    "yo": "Yorùbá"
+  },
+  "commun": {
+    "ecouter": "Gbọ́",
+    "chargement": "Ó ń bọ̀…",
+    "retour": "Padà",
+    "erreur": "Àṣìṣe kan ṣẹlẹ̀",
+    "simule": "SIMULÉ",
+    "demo": "DÉMO",
+    "a_valider": "Traduction à valider"
+  },
+  "accueil": {
+    "titre": "Ẹ káàbọ̀",
+    "connexion": "Wọlé",
+    "inscription": "Forúkọsílẹ̀"
+  },
+  "connexion": {
+    "titre": "Wọlé",
+    "telephone": "Nọ́mbà fóònù",
+    "aide_telephone": "Àpẹẹrẹ: 97 00 00 01",
+    "envoyer_code": "Gba kóòdù",
+    "code": "Kóòdù tí o gbà nínú SMS",
+    "aide_code": "Nọ́mbà mẹ́fà",
+    "valider": "Jẹ́rìí sí i",
+    "code_simule": "SMS SIMULÉ (démo): kóòdù rẹ ni",
+    "changer_numero": "Yí nọ́mbà padà",
+    "essais_restants": "Ìgbìyànjú tó kù: {{n}}"
+  },
+  "inscription": {
+    "titre": "Forúkọsílẹ̀",
+    "nom": "Orúkọ rẹ",
+    "type_acteur": "Ta ni ọ́",
+    "organisation": "Orúkọ ẹgbẹ́",
+    "commune": "Ìlú",
+    "creer": "Ṣẹ̀dá àkọọ́lẹ̀ mi",
+    "succes": "A ti ṣẹ̀dá àkọọ́lẹ̀ rẹ. Wọlé pẹ̀lú fóònù rẹ."
+  },
+  "acteur": {
+    "producteur": "Àgbẹ̀",
+    "cooperative": "Ẹgbẹ́ àjùmọ̀ṣe",
+    "transformateur": "Olùṣiṣẹ́ èso",
+    "transporteur": "Olùgbé ẹrù",
+    "exportateur": "Olùkó ọjà lọ sí òkèèrè",
+    "laboratoire": "Ilé àyẹ̀wò",
+    "certificateur": "Olùfọwọ́sí",
+    "acheteur": "Olùrà",
+    "banque": "Báǹkì",
+    "institution": "Ilé iṣẹ́ ìjọba"
+  },
+  "role": {
+    "producteur": "Àgbẹ̀",
+    "agent_terrain": "Aṣojú oko",
+    "gestionnaire_org": "Alákòóso",
+    "validateur": "Olùfọwọ́sí",
+    "auditeur": "Olùṣàyẹ̀wò",
+    "financeur": "Olùpèsè owó",
+    "acheteur": "Olùrà",
+    "admin": "Alábòójútó"
+  },
+  "filiere": {
+    "anacarde": "Kaṣú",
+    "ananas": "Ọ̀pẹ̀ òyìnbó",
+    "soja": "Ẹ̀wà sóyà",
+    "karite": "Òrí"
+  },
+  "tableau": {
+    "bonjour": "Ẹ n lẹ́, {{nom}}",
+    "mon_organisation": "Ẹgbẹ́ mi",
+    "mes_roles": "Ipa mi",
+    "deconnexion": "Jáde",
+    "filieres": "Àwọn èso",
+    "administration": "Ìṣàkóso"
+  },
+  "admin": {
+    "titre": "Ìṣàkóso",
+    "simulations": "Modules simulés",
+    "explication": "Liste honnête de ce qui est simulé.",
+    "disponible": "Ó wà",
+    "prevu": "{{phase}}",
+    "journal": "Ìwé ìṣẹ̀lẹ̀",
+    "sms": "SMS (SIMULÉ)"
+  },
+  "erreur": {
+    "telephone_existant": "Nọ́mbà yìí ti wà tẹ́lẹ̀.",
+    "inconnu": "Kò sí àkọọ́lẹ̀ fún nọ́mbà yìí.",
+    "otp_invalide": "Kóòdù kò tọ́.",
+    "otp_expire": "Kóòdù ti parí. Béèrè tuntun.",
+    "otp_bloque": "Ìgbìyànjú ti pọ̀ jù. Béèrè kóòdù tuntun.",
+    "trop_de_demandes": "Ìbéèrè ti pọ̀ jù. Dúró díẹ̀.",
+    "validation": "Ṣàyẹ̀wò ohun tí o kọ.",
+    "reseau": "Kò sí ìsopọ̀ sí olupin.",
+    "interdit": "A kò gbà ọ́ láàyè."
+  }
+}

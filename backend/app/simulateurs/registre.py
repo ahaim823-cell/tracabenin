@@ -1,0 +1,85 @@
+"""Registre honnête des modules simulés ou de démonstration (CLAUDE.md règle n° 4, A16.8).
+
+statut : "SIMULÉ" (intégration externe remplacée) ou "DÉMO" (modèle entraîné sur données simulées).
+disponible : False tant que la phase correspondante n'est pas livrée.
+"""
+
+MODULES = [
+    {
+        "module": "SMS / OTP",
+        "statut": "SIMULÉ",
+        "phase": "P0",
+        "disponible": True,
+        "description": "Les SMS (dont les codes OTP) sont enregistrés en base, jamais envoyés à un opérateur.",
+    },
+    {
+        "module": "WhatsApp, e-mail",
+        "statut": "SIMULÉ",
+        "phase": "P6",
+        "disponible": False,
+        "description": "Messages journalisés, non envoyés.",
+    },
+    {
+        "module": "Mobile money MTN / Moov / Celtiis, virements",
+        "statut": "SIMULÉ",
+        "phase": "P5",
+        "disponible": False,
+        "description": "Paiements fictifs avec statuts et webhook simulés.",
+    },
+    {
+        "module": "Imagerie satellite Sentinel (NDVI, déforestation)",
+        "statut": "SIMULÉ",
+        "phase": "P3",
+        "disponible": False,
+        "description": "Réflectances générées ; la formule NDVI est réelle.",
+    },
+    {
+        "module": "Météo et indice d'assurance",
+        "statut": "SIMULÉ",
+        "phase": "P3",
+        "disponible": False,
+        "description": "Séries de pluie générées.",
+    },
+    {
+        "module": "Capteurs IoT et GPS de transport",
+        "statut": "SIMULÉ",
+        "phase": "P1",
+        "disponible": False,
+        "description": "Température, humidité, chocs, ouverture et trajets générés.",
+    },
+    {
+        "module": "Laboratoires d'analyse",
+        "statut": "SIMULÉ",
+        "phase": "P4",
+        "disponible": False,
+        "description": "Résultats d'analyses fictifs.",
+    },
+    {
+        "module": "Documents d'export",
+        "statut": "SIMULÉ",
+        "phase": "P4",
+        "disponible": False,
+        "description": "Documents de démonstration, sans valeur officielle.",
+    },
+    {
+        "module": "USSD opérateur",
+        "statut": "SIMULÉ",
+        "phase": "P7",
+        "disponible": False,
+        "description": "Simulateur de téléphone basique dans le navigateur.",
+    },
+    {
+        "module": "Consensus multi-nœuds",
+        "statut": "SIMULÉ",
+        "phase": "P2",
+        "disponible": False,
+        "description": "Validateurs gérés par un contrat sur un seul nœud Hardhat.",
+    },
+    {
+        "module": "Modèles IA sur données simulées",
+        "statut": "DÉMO",
+        "phase": "P3",
+        "disponible": False,
+        "description": "Chaque modèle concerné est marqué DÉMO dans docs/MODELES.md.",
+    },
+]

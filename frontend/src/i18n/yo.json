@@ -109,5 +109,15 @@
   },
   "production": {
     "declarer_recolte": "Kéde ìkórè"
+  },
+  "scan": {
+    "statut": {
+      "verifie": "Orísun ti jẹ́rìí",
+      "non_conforme": "Kò bá òfin mu"
+    },
+    "parcours": "Ìrìn-àjò ọjà náà"
+  },
+  "verifier": {
+    "titre": "Ṣàyẹ̀wò ọjà"
   }
 }

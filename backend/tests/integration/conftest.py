@@ -1,6 +1,11 @@
 """Fixtures d'intégration : base PostgreSQL + PostGIS réelle, client HTTP, utilisateurs connectés."""
 
 import os
+import shutil
+import socket
+import subprocess
+import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -54,6 +59,42 @@ def base_propre(base_de_test):
         initialiser(s)
         s.commit()
     yield
+
+
+def _port_ouvert(port: int) -> bool:
+    with socket.socket() as s:
+        s.settimeout(0.5)
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
+
+@pytest.fixture(scope="session")
+def noeud_hardhat():
+    """Nœud Hardhat réel sur le port 8546 (démarré pour la session si besoin, arrêté à la fin)."""
+    from app.blockchain.client import Client
+
+    processus = None
+    if not _port_ouvert(8546):
+        npx = shutil.which("npx") or "npx"
+        processus = subprocess.Popen(
+            [npx, "hardhat", "node", "--hostname", "127.0.0.1", "--port", "8546"],
+            cwd=BACKEND.parent / "blockchain",
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        limite = time.time() + 90
+        while not _port_ouvert(8546):
+            if time.time() > limite:
+                processus.kill()
+                pytest.fail("Le nœud Hardhat de test n'a pas démarré")
+            time.sleep(0.5)
+    client = Client()
+    assert client.disponible()
+    yield client
+    if processus is not None:
+        if sys.platform == "win32":
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(processus.pid)], capture_output=True)
+        else:
+            processus.terminate()
 
 
 @pytest.fixture

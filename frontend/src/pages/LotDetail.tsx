@@ -15,6 +15,7 @@ import type {
 import { useDonnees } from "../api/useDonnees";
 import { useAuth } from "../auth/ContexteAuth";
 import { Alerte } from "../composants/Alerte";
+import { BlockchainLot } from "../composants/BlockchainLot";
 import { Bouton } from "../composants/Bouton";
 import { Champ, Liste } from "../composants/Champ";
 import { Icone } from "../composants/Icone";
@@ -141,6 +142,13 @@ export function LotDetail() {
       </Etat>
       {erreur && <Alerte ton="erreur">{erreur}</Alerte>}
       {message && <Alerte ton="succes">{message}</Alerte>}
+      {l && (
+        <BlockchainLot
+          code={l.code}
+          peutAgir={estDetenteur || estProprietaire || !!utilisateur?.roles.includes("admin")}
+          estProprietaire={estProprietaire || !!utilisateur?.roles.includes("admin")}
+        />
+      )}
 
       {l && estDetenteur && !clos && (
         <Section titre={t("lots.ajouter_evenement")} icone="ajouter">

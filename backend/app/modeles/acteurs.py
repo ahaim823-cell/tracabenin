@@ -61,5 +61,8 @@ class DidDocument(AvecId, AvecDates, Base):
     cle_privee_chiffree: Mapped[str] = mapped_column(String(4000))
     document: Mapped[dict] = mapped_column(JSONB)
     hash_document: Mapped[str] = mapped_column(String(64))
-    # Rempli en P2 lors de l'ancrage sur la blockchain
+    # Transaction d'ancrage de l'empreinte du document sur la blockchain (P2)
     hash_ancre: Mapped[str | None] = mapped_column(String(66))
+    # Compte Ethereum de l'organisation (détenteur de ses jetons ERC-721), clé chiffrée au repos
+    adresse_eth: Mapped[str | None] = mapped_column(String(42))
+    cle_eth_chiffree: Mapped[str | None] = mapped_column(String(500))

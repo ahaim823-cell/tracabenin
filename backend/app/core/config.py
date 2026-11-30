@@ -31,6 +31,13 @@ class Parametres(BaseSettings):
 
     blockchain_rpc_url: str = "http://hardhat:8545"
     blockchain_network: str = "local"
+    # Clé du compte de service (testnet). Vide en local : le compte 0 déverrouillé du nœud Hardhat est utilisé.
+    blockchain_private_key: str = ""
+    # Ancrage automatique en arrière-plan (désactivé dans les tests, qui déclenchent la file eux-mêmes)
+    blockchain_actif: bool = True
+    blockchain_quorum: int = 2
+    # Fonds (en ETH du réseau local) versés à chaque nœud validateur pour payer ses transactions
+    blockchain_fonds_noeud_eth: float = 10.0
 
     mobile_money_mode: str = "simulated"
     satellite_mode: str = "simulated"

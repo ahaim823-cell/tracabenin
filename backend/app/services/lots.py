@@ -61,6 +61,50 @@ STATUT_APRES = {
 EVENEMENTS_BILAN = ("export",)
 
 
+# Événements clés ancrés automatiquement sur la blockchain (SPEC §5.2) ; tout lot peut aussi être ancré à la demande
+EVENEMENTS_ANCRES = (
+    "recolte",
+    "collecte",
+    "transfert",
+    "transformation",
+    "livraison",
+    "export",
+    "fusion",
+    "division",
+    "rappel",
+)
+
+
+def contenu_evenement(
+    code_lot: str,
+    sequence: int,
+    type_: str,
+    horodatage: datetime,
+    acteur: str,
+    lieu: tuple[float, float] | None,
+    point_controle: str | None,
+    donnees: dict,
+    quantite_entree_kg: float | None,
+    quantite_sortie_kg: float | None,
+) -> dict:
+    """Contenu exact qui entre dans H_n : uniquement des types JSON simples, pour que tout tiers puisse le recalculer.
+
+    Le vérificateur le reconstruit à partir des colonnes de la base : toute modification d'une colonne est détectée.
+    """
+    return {
+        "lot": code_lot,
+        "sequence": sequence,
+        "type": type_,
+        "horodatage": horodatage.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "acteur": acteur,
+        "lieu": [round(lieu[0], 6), round(lieu[1], 6)] if lieu else None,
+        "point_controle": point_controle,
+        "donnees": donnees,
+        "quantite_entree_kg": quantite_entree_kg,
+        "quantite_sortie_kg": quantite_sortie_kg,
+    }
+
+
 def filiere_de(session: Session, code: str) -> Filiere:
     f = session.get(Filiere, code)
     if f is None or not f.actif:
@@ -165,18 +209,18 @@ def ajouter_evenement(
         + 1
     )
     # Contenu haché : uniquement des types JSON simples, pour que tout tiers puisse recalculer H_n
-    contenu = {
-        "lot": lot.code,
-        "sequence": sequence,
-        "type": type_,
-        "horodatage": h.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "acteur": acteur.did or str(acteur.id),
-        "lieu": [round(lieu[0], 6), round(lieu[1], 6)] if lieu else None,
-        "point_controle": nom_point,
-        "donnees": donnees or {},
-        "quantite_entree_kg": quantite_entree_kg,
-        "quantite_sortie_kg": quantite_sortie_kg,
-    }
+    contenu = contenu_evenement(
+        lot.code,
+        sequence,
+        type_,
+        h,
+        acteur.did or str(acteur.id),
+        lieu,
+        nom_point,
+        donnees or {},
+        quantite_entree_kg,
+        quantite_sortie_kg,
+    )
     precedent_hash = lot.hash_courant
     nouveau_hash = hash_evenement(contenu, precedent_hash)
     evt = Evenement(
@@ -225,6 +269,11 @@ def ajouter_evenement(
     session.flush()
     if type_ in EVENEMENTS_BILAN or (quantite_sortie_kg is not None):
         controler_bilan(session, lot, evaluer_perte=type_ in EVENEMENTS_BILAN)
+    if type_ in EVENEMENTS_ANCRES:
+        # Seul H_n (et la racine de Merkle des événements) part vers la blockchain (SPEC §5.2)
+        from app.blockchain.service import mettre_en_file_lot
+
+        mettre_en_file_lot(session, lot, type_, livraison=type_ == "livraison")
     return evt
 
 

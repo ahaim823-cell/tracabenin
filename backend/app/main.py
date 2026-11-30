@@ -1,10 +1,12 @@
 """Point d'entrée FastAPI. Documentation OpenAPI : /docs (Swagger) et /redoc."""
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-from app.api import acteurs, admin, auth, logistique, lots, organisations, parcelles, production
+from app.api import acteurs, admin, auth, blockchain, logistique, lots, organisations, parcelles, production
 from app.core.config import parametres
 from app.core.erreurs import installer_gestionnaires
 from app.core.logs import configurer_logs
@@ -14,7 +16,23 @@ PREFIXE = "/api/v1"
 
 configurer_logs()
 
+
+@asynccontextmanager
+async def cycle_de_vie(_: FastAPI):
+    """Démarre l'ancrage blockchain en arrière-plan (désactivable : BLOCKCHAIN_ACTIF=false)."""
+    travailleur = None
+    if parametres().blockchain_actif:
+        from app.blockchain.travailleur import Travailleur
+
+        travailleur = Travailleur()
+        travailleur.demarrer()
+    yield
+    if travailleur:
+        travailleur.arreter()
+
+
 app = FastAPI(
+    lifespan=cycle_de_vie,
     title="TraçaBénin API",
     version="0.1.0",
     description="Traçabilité agricole (anacarde, ananas, soja, karité) : blockchain + IA. "
@@ -29,7 +47,7 @@ app.add_middleware(
 )
 installer_gestionnaires(app)
 
-for module in (auth, organisations, acteurs, parcelles, production, lots, logistique, admin):
+for module in (auth, organisations, acteurs, parcelles, production, lots, logistique, blockchain, admin):
     app.include_router(module.routeur, prefix=PREFIXE)
 
 

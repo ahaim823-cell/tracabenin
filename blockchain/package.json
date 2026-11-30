@@ -5,9 +5,15 @@
   "scripts": {
     "noeud": "hardhat node --hostname 0.0.0.0",
     "compiler": "hardhat compile",
-    "test": "hardhat test"
+    "test": "hardhat test",
+    "couverture": "hardhat coverage",
+    "exporter-abi": "hardhat compile && node scripts/exporter_abi.js",
+    "deployer:local": "hardhat run scripts/deployer.js --network local",
+    "deployer:amoy": "hardhat run scripts/deployer.js --network amoy"
   },
   "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.6.1",
     "hardhat": "^2.30.0"
   }
 }

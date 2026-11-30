@@ -125,3 +125,22 @@ Alerte si la température dépasse **12 °C pendant plus de 30 min** (paramètre
 ### Péremption et rappels
 - Date de péremption = date de création du lot + durée de conservation de la filière (anacarde 365 j, ananas 14 j, soja 365 j, karité 270 j) ; alerte à J-7.
 - Rappel pesticide : la veille (J-1) de la date de récolte autorisée = date du traitement + délai avant récolte du produit.
+
+## Blockchain (P2)
+
+### Ancrage de H_n (formule 1, SPEC §5.2)
+`LotRegistry.ancrer(lotId, H_n, racine, n, livraison)` avec `lotId = keccak256(code du lot)` : le code lui-même n'est pas écrit sur la chaîne. Ancrage automatique aux événements clés (récolte, collecte, transfert, transformation, livraison, export, fusion, division, rappel) et à la demande. Horodatage de référence : `block.timestamp` du bloc.
+
+### Arbre de Merkle des événements (preuve sélective, A6.8)
+- feuille_i = SHA-256(JSON_canonique(événement_i)) (même JSON canonique RFC 8785 que le chaînage) ;
+- parent = SHA-256(gauche ‖ droite) sur les 32 octets bruts ; un niveau impair duplique son dernier élément ;
+- la racine des événements 1..n est ancrée avec H_n.
+Une preuve = le contenu d'UN événement + la liste des hash frères (avec leur position) : elle prouve que l'événement appartient à l'historique ancré sans révéler les autres. Valeurs de test vérifiées avec `sha256sum` (`backend/tests/unit/test_merkle.py`).
+
+### Vérification publique
+1. Le contenu de chaque événement est **reconstruit à partir des colonnes de la base** (pas de la copie stockée) ; H_0 → H_n est recalculé.
+2. Pour chaque ancrage on-chain (séquence k), on compare H_k et la racine de Merkle des événements 1..k recalculés.
+Statuts : `verifie` (tout ancré et conforme), `partiel` (dernières étapes pas encore ancrées), `non_ancre`, `non_conforme` (toute différence), `indisponible` (nœud injoignable : contrôle local seul).
+
+### Fichiers et DID
+Empreinte SHA-256 du contenu du fichier (`ancrerFichier`) ; document DID : `ancrerDid(SHA-256(did), SHA-256(JSON_canonique(document)))`.

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { api } from "../api/client";
 import { Bouton } from "../composants/Bouton";
 import { BoutonEcouter } from "../composants/BoutonEcouter";
 import { ChoixLangue } from "../composants/ChoixLangue";
@@ -34,6 +35,20 @@ export function Accueil() {
         ))}
       </ul>
       <div className="mt-auto flex flex-col gap-3">
+        <Bouton icone="bouclier" variante="secondaire" onClick={() => naviguer("/verifier")}>
+          {t("accueil.verifier")}
+        </Bouton>
+        <Bouton
+          icone="qr"
+          variante="discret"
+          onClick={() =>
+            api<{ code: string }>("GET", "/public/lot-vedette")
+              .then((r) => naviguer(`/scan/${r.code}`))
+              .catch(() => undefined)
+          }
+        >
+          {t("accueil.lot_vedette")}
+        </Bouton>
         <Bouton icone="entrer" onClick={() => naviguer("/connexion")}>
           {t("accueil.connexion")}
         </Bouton>

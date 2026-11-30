@@ -72,6 +72,10 @@ def creer_did(session: Session, organisation: Organisation) -> DidDocument:
     session.add(enregistrement)
     organisation.did = did
     session.flush()
+    # L'empreinte du document DID est ancrée sur la blockchain (A1.2)
+    from app.blockchain.service import mettre_en_file_did
+
+    mettre_en_file_did(session, enregistrement)
     return enregistrement
 
 

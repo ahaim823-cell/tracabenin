@@ -2,7 +2,7 @@
 
 Plateforme de traçabilité agricole (blockchain + IA) pour l'**anacarde**, l'**ananas**, le **soja** et le **karité** au Bénin, de la parcelle à l'export.
 
-> État : phases **P0 Fondations** et **P1 Cœur métier** livrées (acteurs, KYC, DID, parcelles PostGIS, production, lots et QR, chaîne d'événements chaînés, transferts signés, transports simulés, alertes, données de démonstration). Voir [PROGRESS.md](PROGRESS.md) et [PLAN.md](PLAN.md).
+> État : phases **P0 Fondations**, **P1 Cœur métier** et **P2 Blockchain** livrées (acteurs, KYC, DID, parcelles PostGIS, production, lots et QR, chaîne d'événements chaînés, transferts signés, transports simulés, alertes, données de démonstration). Voir [PROGRESS.md](PROGRESS.md) et [PLAN.md](PLAN.md).
 > Tout ce qui est **SIMULÉ** (SMS, mobile money, satellite…) est listé honnêtement dans PROGRESS.md et dans la console d'administration.
 
 ## Démarrer en 3 commandes (Docker)
@@ -46,6 +46,21 @@ npm run dev
 
 Dans `.env`, faites pointer `DATABASE_URL` et `DATABASE_URL_TEST` vers votre PostgreSQL (`127.0.0.1` plutôt que `db`).
 
+## Blockchain
+
+En local, rien à configurer : l'API déploie les contrats sur le nœud Hardhat au démarrage et ancre les empreintes en arrière-plan. Sans Docker : `cd blockchain && npx hardhat node` dans un terminal séparé.
+
+Déploiement sur le testnet public **Polygon Amoy** (facultatif, non vérifié faute de clé) :
+
+```bash
+cd blockchain
+export AMOY_RPC_URL=https://rpc-amoy.polygon.technology
+export BLOCKCHAIN_PRIVATE_KEY=0x...   # compte de test approvisionné en POL : https://faucet.polygon.technology
+npm run deployer:amoy                 # adresses écrites dans blockchain/deploiements/amoy.json
+```
+
+Puis, dans `.env` : `BLOCKCHAIN_NETWORK=amoy`, `BLOCKCHAIN_RPC_URL=<URL Amoy>`, `BLOCKCHAIN_PRIVATE_KEY=<même clé>`. Ne jamais commiter de clé.
+
 ## Tests et qualité
 
 ```bash
@@ -57,6 +72,7 @@ bash scripts/tout_tester.sh --sans-e2e # sans le navigateur
 - `backend/tests/integration` : API contre une vraie base PostgreSQL + PostGIS (base `tracabenin_test`, recréée à chaque lancement).
 - `frontend/src/tests` : Vitest (composants, traductions, parcours de connexion).
 - `frontend/e2e` : Playwright sur écran mobile, contre l'API réelle.
+- `blockchain/test` : tests Hardhat des contrats, couverture des lignes ≥ 90 % exigée (`npm run couverture`).
 
 ## Documentation
 

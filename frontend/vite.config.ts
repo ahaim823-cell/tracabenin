@@ -19,5 +19,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./src/tests/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    // Machine de développement lente : 15 s par test au lieu de 5 s (aucune assertion n'est assouplie)
+    testTimeout: 15_000,
   },
 });

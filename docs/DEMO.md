@@ -31,3 +31,18 @@ Volume : 200 producteurs, 12 coopératives (une par commune imposée), 400 parce
 4. **Trajet simulé avec déviation** : sur la fiche du lot → « Organiser le transport » → itinéraire Savalou → Port de Cotonou → « Simuler le trajet » avec une déviation de 10 km : l'alerte de déviation apparaît (trajet réel en orange, itinéraire prévu en pointillés).
 5. **Rupture de froid** : même chose avec un lot d'ananas et la case « Simuler une rupture de froid ».
 6. **Transfert à double signature** : le producteur transfère la propriété à sa coopérative ; le transfert n'a aucun effet tant que la coopérative n'a pas signé (Lots → « Transferts reçus à signer »).
+
+## Scénarios P2
+
+7. **Scanner le QR du lot vedette** : depuis l'accueil, « Voir un exemple » (ou scanner le QR de l'étiquette) → page publique sans compte : bandeau vert « Origine vérifiée », histoire du producteur, parcours, carte, transactions et horodatage des blocs.
+8. **Falsifier la base en direct** :
+   ```bash
+   cd backend
+   python -m app.scripts.demo_alteration <code du lot vedette>      # gonfle la récolte de 500 kg en base
+   ```
+   Recharger la page de scan : bandeau rouge « Non conforme ». Remettre en ordre :
+   ```bash
+   python -m app.scripts.demo_alteration <code> --restaurer
+   ```
+9. **Vérification express** : accueil → « Vérifier un produit » → saisir ou scanner un code → feu vert / rouge en quelques secondes.
+10. **Console blockchain** (admin) : Administration → contrats déployés, file d'ancrage, nœuds validateurs (ajouter une coopérative), export CSV du journal et des ancrages.

@@ -22,6 +22,7 @@ from app.schemas.identite import (
 )
 from app.services.acces import ROLES_LECTURE_GLOBALE, exiger_gestion_organisation, exiger_lecture_organisation
 from app.services.auth import creer_utilisateur
+from app.services.identite_numerique import creer_did
 from app.services.journal import journaliser
 
 routeur = APIRouter(tags=["Organisations"])
@@ -85,6 +86,7 @@ def creer(
     )
     session.add(org)
     session.flush()
+    creer_did(session, org)
     journaliser(session, "organisation_creee", ctx.utilisateur, "organisation", org.id, ip=ip_client(request))
     return org
 

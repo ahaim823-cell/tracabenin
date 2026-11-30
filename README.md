@@ -2,7 +2,7 @@
 
 Plateforme de traçabilité agricole (blockchain + IA) pour l'**anacarde**, l'**ananas**, le **soja** et le **karité** au Bénin, de la parcelle à l'export.
 
-> État : phase **P0 Fondations** livrée (authentification, rôles, base de données, formules, design system, i18n). Voir [PROGRESS.md](PROGRESS.md) et [PLAN.md](PLAN.md).
+> État : phases **P0 Fondations** et **P1 Cœur métier** livrées (acteurs, KYC, DID, parcelles PostGIS, production, lots et QR, chaîne d'événements chaînés, transferts signés, transports simulés, alertes, données de démonstration). Voir [PROGRESS.md](PROGRESS.md) et [PLAN.md](PLAN.md).
 > Tout ce qui est **SIMULÉ** (SMS, mobile money, satellite…) est listé honnêtement dans PROGRESS.md et dans la console d'administration.
 
 ## Démarrer en 3 commandes (Docker)
@@ -21,6 +21,8 @@ docker compose up --build
 
 **Premier compte administrateur** : le numéro `ADMIN_TELEPHONE` du `.env` (par défaut `+22990000000`). Sur l'écran de connexion, saisissez-le : en mode démo le code OTP reçu par « SMS » est **affiché à l'écran** (SMS SIMULÉ).
 
+Avec `SEED_ON_START=true` (valeur de `.env.example`), les données de démonstration sont chargées au démarrage : 200 producteurs, 400 parcelles, le lot vedette Savalou → Cotonou. Comptes et scénarios : [docs/DEMO.md](docs/DEMO.md).
+
 Pour la production : remplacez `JWT_SECRET`, `POSTGRES_PASSWORD` et définissez `CHIFFREMENT_CLE` (voir `.env.example`).
 
 ## Développement sans Docker
@@ -33,6 +35,7 @@ cd backend
 uv sync --python 3.11
 uv run alembic upgrade head
 uv run python -m app.scripts.initialiser
+uv run python -m app.scripts.seed        # données de démonstration (≈ 3 min, idempotent)
 uv run uvicorn app.main:app --reload --port 8000
 
 # Frontend (autre terminal) : http://localhost:5173, /api est relayé vers le port 8000
@@ -61,4 +64,5 @@ bash scripts/tout_tester.sh --sans-e2e # sans le navigateur
 - [PLAN.md](PLAN.md) : phases P0 → P7
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) : architecture technique
 - [docs/FORMULES.md](docs/FORMULES.md) : formules et paramètres
+- [docs/DEMO.md](docs/DEMO.md) : comptes de démonstration et scénarios
 - [PROGRESS.md](PROGRESS.md) : avancement, éléments simulés, décisions, problèmes connus

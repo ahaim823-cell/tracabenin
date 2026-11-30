@@ -19,6 +19,7 @@ from app.core.securite import (
 from app.modeles import Organisation, Otp, RoleUtilisateur, SessionUtilisateur, Utilisateur
 from app.modeles.referentiels import ROLE_PAR_DEFAUT
 from app.schemas.identite import Inscription
+from app.services.identite_numerique import creer_did
 from app.services.journal import journaliser
 from app.simulateurs.sms import envoyer_sms
 
@@ -74,6 +75,8 @@ def inscrire(session: Session, donnees: Inscription, ip: str | None = None) -> U
     )
     session.add(organisation)
     session.flush()
+    # Chaque organisation reçoit son identité décentralisée et sa clé de signature (A1.2)
+    creer_did(session, organisation)
     utilisateur = creer_utilisateur(
         session, tel, donnees.nom, donnees.langue, organisation, [ROLE_PAR_DEFAUT[donnees.type_acteur]]
     )

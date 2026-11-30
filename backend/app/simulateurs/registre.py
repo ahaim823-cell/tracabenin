@@ -44,8 +44,17 @@ MODULES = [
         "module": "Capteurs IoT et GPS de transport",
         "statut": "SIMULÉ",
         "phase": "P1",
-        "disponible": False,
-        "description": "Température, humidité, chocs, ouverture et trajets générés.",
+        "disponible": True,
+        "description": "Température, humidité, chocs, ouverture et trajets générés par le simulateur "
+        "(POST /simulateurs/transports/{id}/trajet) ; aucun capteur ni GPS réel n'est connecté.",
+    },
+    {
+        "module": "Signatures des transferts",
+        "statut": "SIMULÉ",
+        "phase": "P1",
+        "disponible": True,
+        "description": "Les signatures ECDSA sont réelles et vérifiables, mais les clés des acteurs sont "
+        "conservées (chiffrées) par le serveur au lieu d'un portefeuille personnel.",
     },
     {
         "module": "Laboratoires d'analyse",

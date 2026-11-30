@@ -1,6 +1,6 @@
 # Architecture de TraçaBénin
 
-Document vivant, complété à chaque phase. État : **P0 Fondations**.
+Document vivant, complété à chaque phase. État : **P1 Cœur métier**.
 
 ## Vue d'ensemble
 
@@ -31,7 +31,23 @@ API FastAPI (Python 3.11) ── SQLAlchemy 2 / Alembic ──► PostgreSQL 16 
 | `services/` | logique métier (auth, contrôle d'accès, journal) |
 | `formules/` | les 9 formules de docs/FORMULES.md, **fonctions pures** testées à la main |
 | `simulateurs/` | intégrations SIMULÉES (SMS…) et registre des modules simulés |
-| `scripts/` | initialisation (filières, paramètres, admin) ; seed de démo en P1/P7 |
+| `scripts/` | initialisation (filières, paramètres, points de contrôle, admin) ; `seed.py` : données de démonstration |
+
+### Modules métier (P1)
+
+| Module | Routes | Service |
+|---|---|---|
+| Acteurs | `/organisations/{id}/kyc`, `/kyc`, `/kyc/{id}/valider`, `/organisations/{id}/did`, `/did/{did}`, `/adhesions`, `/fichiers` | `identite_numerique.py` (DID W3C, clés ECDSA P-256 chiffrées, signatures) |
+| Parcelles | `/exploitations`, `/parcelles` (GeoJSON ou marche GPS), `/parcelles/verifier-chevauchement`, `/parcelles/carte`, `/photos` (EXIF ou navigateur) | `geo.py` (PostGIS : superficie, chevauchement) |
+| Production | `/parcelles/{id}/activites`, `/intrants`, `/recoltes`, `/historique`, `/calendrier`, `/rappels/verifier` | `regles.py`, `alertes.py` |
+| Lots | `/lots`, `/lots/fusion`, `/lots/{id}/division`, `/qr.png`, `/etiquette.pdf`, `/bilan-matiere`, `/origine`, `/evenements`, `/integrite` | `lots.py` (chaînage H_n, ordre des étapes, chronologie, généalogie), `etiquettes.py` |
+| Logistique | `/entrepots`, `/mouvements`, `/transferts`, `/transports`, `/transports/{id}/gps`, `/iot/mesures`, `/transports/{id}/livraison`, `/simulateurs/transports/{id}/trajet`, `/points-controle`, `/alertes` | `chaine.py`, `simulateurs/trajet.py` (SIMULÉ) |
+
+**Événements chaînés** : chaque événement stocke le contenu exact haché (`contenu_hache`), `hash_precedent` et `hash` = H_n. Un trigger PostgreSQL interdit toute modification (sauf les champs d'ancrage remplis en P2) et toute suppression. `GET /lots/{id}/integrite` recalcule la chaîne depuis H_0.
+
+**Transferts** : le cédant signe à la proposition, le cessionnaire à l'acceptation ; le message signé contient le H_n courant du lot (si le lot change entre-temps, la signature est refusée). Le transfert n'a d'effet qu'après vérification des deux signatures avec les clés publiques des DID.
+
+**Périmètre de visibilité** : une organisation voit ses objets, ceux de ses adhérents en cours (coopérative) et de ses organisations filles ; admin et auditeur voient tout. Un lot reste visible des acteurs qui y ont inscrit un événement.
 
 ### Authentification et sessions
 1. `POST /auth/inscription` crée l'organisation et son premier utilisateur (rôle par défaut selon le type d'acteur).
@@ -55,9 +71,9 @@ API FastAPI (Python 3.11) ── SQLAlchemy 2 / Alembic ──► PostgreSQL 16 
 |---|---|
 | `api/` | client HTTP (jetons en localStorage, renouvellement automatique sur 401) |
 | `auth/` | contexte d'authentification |
-| `composants/` | design system : `Bouton` (≥ 56 px, icône + texte), `Champ`, `Alerte`, `BadgeSimule`, `BoutonEcouter` (synthèse vocale), `ChoixLangue`, `Page` |
+| `composants/` | `Carte` (Leaflet, rendu Canvas), `Signature`, `ScanQr` (BarcodeDetector), `Ui` ; design system : `Bouton` (≥ 56 px, icône + texte), `Champ`, `Alerte`, `BadgeSimule`, `BoutonEcouter` (synthèse vocale), `ChoixLangue`, `Page` |
 | `i18n/` | fr (référence), en (complet), fon et yoruba (libellés clés, **à faire relire**) |
-| `pages/` | accueil, connexion OTP, inscription, tableau de bord, administration |
+| `pages/` | accueil, connexion OTP, inscription, tableau de bord, administration ; P1 : parcelles (carte, marche GPS), production, lots (QR, étiquette, historique, bilan, transferts), transports (carte, simulateur, signature, scan QR), stocks, alertes, dossier KYC/DID, validation KYC, carte des parcelles |
 
 Principes : mobile d'abord (largeur max 480 px), police de base 18 px, libellés toujours visibles, couleur par filière, lecture vocale des titres.
 

@@ -4,9 +4,39 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth/ContexteAuth";
 import { Accueil } from "./pages/Accueil";
 import { Administration } from "./pages/Administration";
+import { Alertes } from "./pages/Alertes";
+import { CarteParcelles } from "./pages/CarteParcelles";
 import { Connexion } from "./pages/Connexion";
+import { Dossier } from "./pages/Dossier";
 import { Inscription } from "./pages/Inscription";
+import { LotDetail } from "./pages/LotDetail";
+import { Lots } from "./pages/Lots";
+import { NouveauLot } from "./pages/NouveauLot";
+import { NouvelleParcelle } from "./pages/NouvelleParcelle";
+import { ParcelleDetail } from "./pages/ParcelleDetail";
+import { Parcelles } from "./pages/Parcelles";
+import { Stocks } from "./pages/Stocks";
 import { TableauDeBord } from "./pages/TableauDeBord";
+import { TransportDetail } from "./pages/TransportDetail";
+import { Transports } from "./pages/Transports";
+import { ValidationKyc } from "./pages/ValidationKyc";
+
+// Écrans protégés (P1) : chemin → composant (l'accès fin est contrôlé par l'API)
+const ECRANS: [string, () => ReactNode][] = [
+  ["/parcelles", () => <Parcelles />],
+  ["/parcelles/nouvelle", () => <NouvelleParcelle />],
+  ["/parcelles/:id", () => <ParcelleDetail />],
+  ["/lots", () => <Lots />],
+  ["/lots/nouveau", () => <NouveauLot />],
+  ["/lots/:code", () => <LotDetail />],
+  ["/transports", () => <Transports />],
+  ["/transports/:id", () => <TransportDetail />],
+  ["/stocks", () => <Stocks />],
+  ["/alertes", () => <Alertes />],
+  ["/carte", () => <CarteParcelles />],
+  ["/dossier", () => <Dossier />],
+  ["/validation", () => <ValidationKyc />],
+];
 
 /** Route protégée : redirige vers la connexion si aucune session n'est ouverte. */
 function Protege({ children, roles }: { children: ReactNode; roles?: string[] }) {
@@ -40,6 +70,9 @@ export function App() {
           </Protege>
         }
       />
+      {ECRANS.map(([chemin, ecran]) => (
+        <Route key={chemin} path={chemin} element={<Protege>{ecran()}</Protege>} />
+      ))}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

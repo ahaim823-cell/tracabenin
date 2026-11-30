@@ -6,6 +6,8 @@ interface ValeurAuth {
   chargement: boolean;
   ouvrirSession: (jetons: Jetons) => Promise<void>;
   fermerSession: () => Promise<void>;
+  /** Relit le profil (après une validation KYC, un changement de rôle…). */
+  recharger: () => Promise<void>;
 }
 
 const ContexteAuth = createContext<ValeurAuth | null>(null);
@@ -50,6 +52,7 @@ export function FournisseurAuth({ children }: { children: ReactNode }) {
         setChargement(true);
         await chargerMoi();
       },
+      recharger: chargerMoi,
       fermerSession: async () => {
         try {
           await api("POST", "/auth/logout");

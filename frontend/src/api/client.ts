@@ -102,3 +102,34 @@ export async function api<T>(methode: string, chemin: string, corps?: unknown): 
   }
   return lireReponse<T>(r);
 }
+
+/** Requête qui renvoie un fichier (QR, PDF, photo) : le jeton est envoyé, le résultat est un Blob. */
+export async function apiBinaire(chemin: string): Promise<Blob> {
+  const appeler = () => {
+    const jeton = lireJetons()?.jeton_acces;
+    return fetch(PREFIXE + chemin, { headers: jeton ? { Authorization: `Bearer ${jeton}` } : {} }).catch(() => {
+      throw new ErreurApi(0, "reseau", "Pas de connexion au serveur");
+    });
+  };
+  let r = await appeler();
+  if (r.status === 401 && lireJetons() && (await renouveler())) r = await appeler();
+  if (!r.ok) await lireReponse(r);
+  return r.blob();
+}
+
+/** Envoi multipart (fichiers : pièces KYC, photos). */
+export async function apiFormulaire<T>(chemin: string, formulaire: FormData): Promise<T> {
+  const appeler = () => {
+    const jeton = lireJetons()?.jeton_acces;
+    return fetch(PREFIXE + chemin, {
+      method: "POST",
+      headers: jeton ? { Authorization: `Bearer ${jeton}` } : {},
+      body: formulaire,
+    }).catch(() => {
+      throw new ErreurApi(0, "reseau", "Pas de connexion au serveur");
+    });
+  };
+  let r = await appeler();
+  if (r.status === 401 && lireJetons() && (await renouveler())) r = await appeler();
+  return lireReponse<T>(r);
+}

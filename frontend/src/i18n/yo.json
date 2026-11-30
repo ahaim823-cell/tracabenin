@@ -101,5 +101,13 @@
     "validation": "Ṣàyẹ̀wò ohun tí o kọ.",
     "reseau": "Kò sí ìsopọ̀ sí olupin.",
     "interdit": "A kò gbà ọ́ láàyè."
+  },
+  "menu": {
+    "parcelles": "Ilẹ̀ oko mi",
+    "lots": "Àwọn àpò ọjà",
+    "alertes": "Ìkìlọ̀"
+  },
+  "production": {
+    "declarer_recolte": "Kéde ìkórè"
   }
 }

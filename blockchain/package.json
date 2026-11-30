@@ -1,0 +1,13 @@
+{
+  "name": "tracabenin-blockchain",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "noeud": "hardhat node --hostname 0.0.0.0",
+    "compiler": "hardhat compile",
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "hardhat": "^2.30.0"
+  }
+}

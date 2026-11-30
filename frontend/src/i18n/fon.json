@@ -1,0 +1,105 @@
+{
+  "_avertissement": "Traduction fon provisoire, à faire relire par un locuteur natif avant la démo.",
+  "app": {
+    "nom": "TraçaBénin",
+    "slogan": "Sín glé mɛ jɛ gbɛ̀ ɖevo lɛ ji, nǔ ɖokpo ɖokpo ɖɔ tan tɔn"
+  },
+  "langue": {
+    "choisir": "Sɔ́ gbè",
+    "fr": "Français",
+    "en": "English",
+    "fon": "Fɔngbè",
+    "yo": "Yorùbá"
+  },
+  "commun": {
+    "ecouter": "Sè",
+    "chargement": "É ɖò jijɛ…",
+    "retour": "Lɛ́kɔ",
+    "erreur": "Nǔ ɖé gbà",
+    "simule": "SIMULÉ",
+    "demo": "DÉMO",
+    "a_valider": "Traduction à valider"
+  },
+  "accueil": {
+    "titre": "Kúɖéwù",
+    "connexion": "Byɔ́ mɛ",
+    "inscription": "Wlán nyikɔ"
+  },
+  "connexion": {
+    "titre": "Byɔ́ mɛ",
+    "telephone": "Kánnyinkɔ telefɔ̀nu",
+    "aide_telephone": "Ðìɖé : 97 00 00 01",
+    "envoyer_code": "Yí kɔ́dù",
+    "code": "Kɔ́dù e a yí ɖò SMS mɛ é",
+    "aide_code": "Kánnyinkɔ 6",
+    "valider": "Ðó ɖó",
+    "code_simule": "SMS SIMULÉ (démo) : kɔ́dù towe wɛ nyí",
+    "changer_numero": "Ðyɔ̌ kánnyinkɔ",
+    "essais_restants": "Tetetɛn e kpò lɛ : {{n}}"
+  },
+  "inscription": {
+    "titre": "Wlán nyikɔ",
+    "nom": "Nyikɔ towe",
+    "type_acteur": "Mɛ̌ wɛ a nyí",
+    "organisation": "Nyikɔ kplékplé ɔ tɔn",
+    "commune": "Tò",
+    "creer": "Wlán nyikɔ ce",
+    "succes": "É wlán nyikɔ towe. Byɔ́ mɛ kpo telefɔ̀nu towe kpo."
+  },
+  "acteur": {
+    "producteur": "Glesi",
+    "cooperative": "Kplékplé glesi lɛ tɔn",
+    "transformateur": "Mɛ e nɔ ɖyɔ̌ nǔ é",
+    "transporteur": "Mɛ e nɔ hɛn nǔ é",
+    "exportateur": "Mɛ e nɔ sɛ́ nǔ dó tò ɖevo é",
+    "laboratoire": "Laboratoire",
+    "certificateur": "Certificateur",
+    "acheteur": "Nǔxɔmɛ",
+    "banque": "Gbɛtakwɛ̀xwé",
+    "institution": "Institution"
+  },
+  "role": {
+    "producteur": "Glesi",
+    "agent_terrain": "Agent de terrain",
+    "gestionnaire_org": "Gǎn",
+    "validateur": "Validateur",
+    "auditeur": "Auditeur",
+    "financeur": "Mɛ e nɔ na akwɛ́ é",
+    "acheteur": "Nǔxɔmɛ",
+    "admin": "Administrateur"
+  },
+  "filiere": {
+    "anacarde": "Akajú",
+    "ananas": "Ananá",
+    "soja": "Sojá",
+    "karite": "Limú"
+  },
+  "tableau": {
+    "bonjour": "A fɔ́n ganjí à, {{nom}}",
+    "mon_organisation": "Kplékplé ce",
+    "mes_roles": "Azɔ̌ ce lɛ",
+    "deconnexion": "Tɔ́n",
+    "filieres": "Nǔ e mǐ nɔ ɖ'ayi é lɛ",
+    "administration": "Administration"
+  },
+  "admin": {
+    "titre": "Administration",
+    "simulations": "Modules simulés",
+    "explication": "Liste honnête de ce qui est simulé.",
+    "disponible": "É ɖò",
+    "prevu": "{{phase}}",
+    "journal": "Journal",
+    "sms": "SMS (SIMULÉ)"
+  },
+  "erreur": {
+    "telephone_existant": "Kánnyinkɔ elɔ ko ɖò wema mɛ.",
+    "inconnu": "Nyikɔ ɖě ma ɖò kánnyinkɔ elɔ ji ǎ.",
+    "otp_invalide": "Kɔ́dù ɔ ma jɛ ǎ.",
+    "otp_expire": "Kɔ́dù ɔ ko yì. Byɔ́ yɔ̌yɔ́ ɖé.",
+    "otp_bloque": "A tetɛn gbɔn. Byɔ́ kɔ́dù yɔ̌yɔ́ ɖé.",
+    "trop_de_demandes": "A byɔ́ gbɔn. Nɔte bɔ lɛ́ tetɛn.",
+    "validation": "Kpɔ́n nǔ e a wlán lɛ.",
+    "reseau": "Séwù ɔ ma ɖò ǎ.",
+    "interdit": "A sixu byɔ́ ǎ."
+  }
+}

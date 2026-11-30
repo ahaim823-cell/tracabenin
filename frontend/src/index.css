@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Design system TraçaBénin : mobile d'abord, gros boutons (≥ 48 px), contraste AA, couleurs par filière. */
+@theme {
+  --color-foret: #0b6b3a;
+  --color-foret-fonce: #084d2a;
+  --color-soleil: #f4c430;
+  --color-terre: #8a4b2a;
+  --color-alerte: #b3261e;
+  --color-papier: #fbf8f1;
+  --color-encre: #1d1b16;
+
+  --color-anacarde: #c8621b;
+  --color-ananas: #d9a400;
+  --color-soja: #5a8f29;
+  --color-karite: #7a5230;
+
+  --font-sans: "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  font-size: 18px; /* lisibilité sur petits écrans */
+}
+
+body {
+  @apply bg-papier text-encre font-sans antialiased;
+  min-height: 100dvh;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-soleil);
+  outline-offset: 2px;
+}

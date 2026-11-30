@@ -35,3 +35,55 @@ def exiger_gestion_organisation(ctx: Contexte, organisation_id: uuid.UUID) -> No
     ):
         return
     raise interdit("Seul le gestionnaire de l'organisation peut la modifier")
+
+
+# --- P1 : périmètre d'une coopérative --------------------------------------------------------------
+
+ROLES_SAISIE = ("producteur", "agent_terrain", "gestionnaire_org")
+
+
+def organisations_rattachees(session, organisation_id: uuid.UUID) -> set[uuid.UUID]:
+    """Organisation + producteurs adhérents en cours + organisations filles (groupements → coopérative)."""
+    from sqlalchemy import select
+
+    from app.modeles import Adhesion, Organisation
+
+    ids = {organisation_id}
+    ids.update(
+        session.scalars(
+            select(Adhesion.producteur_org_id).where(
+                Adhesion.cooperative_id == organisation_id, Adhesion.date_fin.is_(None)
+            )
+        ).all()
+    )
+    ids.update(
+        session.scalars(select(Organisation.id).where(Organisation.parent_id == organisation_id)).all()
+    )
+    return ids
+
+
+def organisations_visibles(session, ctx: Contexte) -> set[uuid.UUID] | None:
+    """None = tout est visible (admin, auditeur) ; sinon l'ensemble des organisations lisibles."""
+    if ctx.roles.intersection(ROLES_LECTURE_GLOBALE):
+        return None
+    if ctx.utilisateur.organisation_id is None:
+        return set()
+    return organisations_rattachees(session, ctx.utilisateur.organisation_id)
+
+
+def exiger_visible(session, ctx: Contexte, organisation_id: uuid.UUID, objet: str = "cet objet") -> None:
+    visibles = organisations_visibles(session, ctx)
+    if visibles is not None and organisation_id not in visibles:
+        raise interdit(f"Vous n'avez pas accès à {objet}")
+
+
+def exiger_saisie_pour(session, ctx: Contexte, organisation_id: uuid.UUID) -> None:
+    """Saisie pour une organisation : la sienne, ou celle d'un adhérent (agent de terrain de la coopérative)."""
+    if "admin" in ctx.roles:
+        return
+    if not ctx.roles.intersection(ROLES_SAISIE):
+        raise interdit("Rôle requis : producteur, agent de terrain ou gestionnaire")
+    org = ctx.utilisateur.organisation_id
+    if org is not None and organisation_id in organisations_rattachees(session, org):
+        return
+    raise interdit("Vous ne pouvez saisir que pour votre organisation ou ses adhérents")

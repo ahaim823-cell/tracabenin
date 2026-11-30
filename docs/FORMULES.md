@@ -83,3 +83,45 @@ Interprétation : pour l'anacarde, un écart entre 0 % et 10 % est normal ; au-d
 | Karité | humidité ≤ 7 %, défauts ≤ 5 %, matière grasse ≥ 45 % | humidité ≤ 10 %, défauts ≤ 10 %, matière grasse ≥ 40 % |
 
 Valeurs indicatives inspirées des pratiques commerciales courantes (KOR pour l'anacarde, Brix pour l'ananas), à confirmer avec les acheteurs et les normes visées.
+
+## Application des formules dans la chaîne (P1)
+
+### Bilan matière d'un lot (formule 3)
+- **Σ entrées** = quantité initiale du lot (somme des quantités prélevées sur les parcelles, ou somme des parents pour un lot issu d'une fusion, ou part reçue pour un lot issu d'une division).
+- **Σ sorties** = quantité courante (dernière pesée) + quantités transmises aux lots enfants (fusion, division).
+- Les pesées sont saisies à chaque étape (`quantite_entree_kg`, `quantite_sortie_kg`) ; le détail des pertes par étape est affiché.
+- **Quand une alerte est levée** : un écart négatif (plus de sorties que d'entrées) est signalé **immédiatement**. La comparaison à la perte normale `|écart − p_f| > τ` est faite **à l'export** (fin de chaîne) : en cours de chaîne, la perte normale n'est pas encore atteinte et chaque lot frais serait signalé à tort. Le bilan reste consultable à tout moment (`GET /lots/{id}/bilan-matiere`).
+
+### Distance à l'itinéraire (formule 2)
+Alerte de déviation quand un point GPS est à plus de **D = 5 km** (paramètre `deviation_itineraire_km`) de l'itinéraire prévu. Une seule alerte ouverte par transport, mise à jour avec la distance maximale atteinte.
+
+### Superficie des parcelles
+Valeur de référence calculée par PostGIS sur l'ellipsoïde WGS84 : `ST_Area(geom::geography) / 10 000` (ha). L'aperçu hors ligne (navigateur) utilise une projection équivalente locale `x = R·λ·cos φ_moyen, y = R·φ` et la formule du lacet, précise à mieux que 1 % pour des parcelles agricoles (testé sur un carré de 0,001° à Savalou : référence 1,2195 ha).
+
+### Chevauchement de parcelles
+`part = ST_Area(ST_Intersection(existante, nouvelle)) / ST_Area(nouvelle)` (sur l'ellipsoïde) ; refus si `part > 5 %` (paramètre `chevauchement_max`) avec une parcelle d'un **autre** producteur.
+
+### Composante environnementale s_env (formule 6) à partir des pratiques durables
+`s_env = clamp( min(1, nb de pratiques durables distinctes / 3) − 0,1 × nb de traitements chimiques , 0, 1 )`.
+Pratiques reconnues : compost, agroforesterie, rotation, paillage, lutte biologique, zéro brûlis, haie vive, économie d'eau. Convention simple et explicable, à calibrer en P4 (déforestation, carbone).
+
+### Délais maximaux par étape (A5.7)
+Durée d'une étape = temps entre l'événement de cette étape et l'événement de l'étape suivante. Valeurs initiales (heures), modifiables par filière :
+
+| Étape | Anacarde, soja, karité | Ananas (produit frais) |
+|---|---|---|
+| Récolte → étape suivante | 72 | 24 |
+| Collecte | 72 | 24 |
+| Séchage | 240 | — |
+| Stockage | 2 160 (90 jours) | 72 |
+| Transformation | 168 | 48 |
+| Conditionnement | 72 | 24 |
+| Transport | 48 | 24 |
+| Douane | 120 | 48 |
+
+### Chaîne du froid (ananas)
+Alerte si la température dépasse **12 °C pendant plus de 30 min** (paramètre `chaine_froid`) : une période commence à la première mesure au-dessus du seuil et se termine à la première mesure revenue sous le seuil.
+
+### Péremption et rappels
+- Date de péremption = date de création du lot + durée de conservation de la filière (anacarde 365 j, ananas 14 j, soja 365 j, karité 270 j) ; alerte à J-7.
+- Rappel pesticide : la veille (J-1) de la date de récolte autorisée = date du traitement + délai avant récolte du produit.

@@ -4,14 +4,19 @@ import { useAuth } from "../auth/ContexteAuth";
 import { Bouton } from "../composants/Bouton";
 import { Icone } from "../composants/Icone";
 import { Page } from "../composants/Page";
+import { Tuile } from "../composants/Ui";
 
-/** Socle du tableau de bord (P0) : identité, organisation, rôles. Les modules métier arrivent en P1+. */
+const SAISIE = ["producteur", "agent_terrain", "gestionnaire_org", "admin"];
+
+/** Tableau de bord : identité, organisation, rôles et accès aux modules selon les rôles. */
 export function TableauDeBord() {
   const { t } = useTranslation();
   const { utilisateur, fermerSession } = useAuth();
   const naviguer = useNavigate();
   if (!utilisateur) return null;
   const estAdmin = utilisateur.roles.includes("admin") || utilisateur.roles.includes("auditeur");
+  const a = (...roles: string[]) => utilisateur.roles.some((r) => roles.includes(r));
+  const saisie = a(...SAISIE);
 
   return (
     <Page titre={t("tableau.bonjour", { nom: utilisateur.nom })}>
@@ -39,6 +44,16 @@ export function TableauDeBord() {
           ))}
         </ul>
       </section>
+      <nav aria-label={t("tableau.modules")} className="grid grid-cols-2 gap-3" data-testid="menu">
+        {saisie && <Tuile vers="/parcelles" icone="feuille" libelle={t("menu.parcelles")} />}
+        <Tuile vers="/lots" icone="colis" libelle={t("menu.lots")} />
+        {saisie && <Tuile vers="/transports" icone="camion" libelle={t("menu.transports")} />}
+        {a("gestionnaire_org", "producteur", "admin") && <Tuile vers="/stocks" icone="entrepot" libelle={t("menu.stocks")} />}
+        <Tuile vers="/alertes" icone="cloche" libelle={t("menu.alertes")} />
+        {a(...SAISIE, "auditeur") && <Tuile vers="/carte" icone="carte" libelle={t("menu.carte")} />}
+        {a("validateur", "admin") && <Tuile vers="/validation" icone="coche" libelle={t("menu.validation_kyc")} />}
+        {utilisateur.organisation && <Tuile vers="/dossier" icone="document" libelle={t("menu.dossier")} />}
+      </nav>
       <div className="mt-auto flex flex-col gap-3">
         {estAdmin && (
           <Bouton icone="liste" variante="secondaire" onClick={() => naviguer("/admin")}>

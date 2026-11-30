@@ -3,13 +3,13 @@
 import uuid
 
 from fastapi import APIRouter, Depends, Query, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.auth import utilisateur_sortie
 from app.api.deps import Contexte, contexte_courant, exiger_roles, ip_client
-from app.core.erreurs import introuvable
+from app.core.erreurs import ErreurMetier, introuvable
 from app.db import obtenir_session
 from app.modeles import Filiere, JournalActivite, Parametre, RoleUtilisateur, SmsSimule, Utilisateur
 from app.schemas.identite import EntreeJournal, RolesModification, UtilisateurSortie
@@ -29,6 +29,9 @@ class FiliereSchema(BaseModel):
     seuils_grade: dict = {}
     duree_conservation_jours: int
     actif: bool = True
+    # Abréviation des codes de lot (3 lettres) ; déduite du code si absente
+    code_court: str | None = Field(default=None, pattern=r"^[A-Za-z]{3}$")
+    delais_etapes_h: dict = {}
 
     model_config = {"from_attributes": True}
 
@@ -117,8 +120,13 @@ def ecrire_filiere(
     session: Session = Depends(obtenir_session),
 ):
     f = session.get(Filiere, code) or Filiere(code=code)
-    for champ, valeur in donnees.model_dump(exclude={"code"}).items():
+    for champ, valeur in donnees.model_dump(exclude={"code", "code_court"}).items():
         setattr(f, champ, valeur)
+    code_court = (donnees.code_court or f.code_court or code[:3]).upper()
+    autre = session.scalar(select(Filiere).where(Filiere.code_court == code_court, Filiere.code != code))
+    if autre is not None:
+        raise ErreurMetier(409, "code_court_existant", f"L'abréviation {code_court} est déjà utilisée")
+    f.code_court = code_court
     session.add(f)
     journaliser(session, "filiere_ecrite", ctx.utilisateur, "filiere", code)
     session.flush()

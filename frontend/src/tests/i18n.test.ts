@@ -56,3 +56,28 @@ describe("traductions", () => {
     expect(ressources.yo._avertissement).toMatch(/relire/);
   });
 });
+
+describe("clés utilisées dans le code", () => {
+  it("chaque t(\"…\") littéral existe en français", async () => {
+    const { readdirSync, readFileSync, statSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const fichiers: string[] = [];
+    const parcourir = (dossier: string) => {
+      for (const nom of readdirSync(dossier)) {
+        const chemin = join(dossier, nom);
+        if (statSync(chemin).isDirectory()) {
+          if (nom !== "tests") parcourir(chemin);
+        } else if (/\.tsx?$/.test(nom)) fichiers.push(chemin);
+      }
+    };
+    parcourir(join(__dirname, ".."));
+    const connues = new Set(cles(ressources.fr));
+    const manquantes = new Set<string>();
+    for (const f of fichiers) {
+      for (const m of readFileSync(f, "utf-8").matchAll(/\bt\(\s*"([a-z_]+(?:\.[a-z_]+)+)"/g)) {
+        if (!connues.has(m[1])) manquantes.add(`${m[1]} (${f.split(/[\\/]/).pop()})`);
+      }
+    }
+    expect([...manquantes]).toEqual([]);
+  });
+});

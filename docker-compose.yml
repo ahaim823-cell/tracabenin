@@ -28,6 +28,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      hardhat:
+        condition: service_started
     ports:
       - "8000:8000"
     healthcheck:

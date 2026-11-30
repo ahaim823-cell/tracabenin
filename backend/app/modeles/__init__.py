@@ -2,6 +2,7 @@
 
 from app.modeles.acteurs import Adhesion, DidDocument, Fichier, KycDocument
 from app.modeles.base import Base
+from app.modeles.blockchain import Ancrage, ContratBlockchain, Jeton, Noeud, QrScan
 from app.modeles.chaine import (
     Alerte,
     Entrepot,
@@ -37,6 +38,11 @@ from app.modeles.production import (
 )
 
 __all__ = [
+    "Ancrage",
+    "ContratBlockchain",
+    "Jeton",
+    "Noeud",
+    "QrScan",
     "ActiviteCulturale",
     "Adhesion",
     "Alerte",

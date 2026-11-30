@@ -23,7 +23,9 @@
   "accueil": {
     "titre": "Bienvenue",
     "connexion": "Se connecter",
-    "inscription": "Créer un compte"
+    "inscription": "Créer un compte",
+    "verifier": "Vérifier un produit",
+    "lot_vedette": "Voir un exemple : anacarde de Savalou"
   },
   "connexion": {
     "titre": "Connexion",
@@ -404,5 +406,55 @@
     "parcelles_affichees": "{{n}} parcelles affichées",
     "toutes": "Toutes les filières",
     "charge_en": "Chargée en {{n}} ms"
+  },
+  "scan": {
+    "de": "de",
+    "recolte": "Récolté le",
+    "parcelles": "Parcelles d'origine",
+    "carte": "Carte de l'origine et du trajet",
+    "parcours": "Le parcours du produit",
+    "blockchain": "Preuves sur la blockchain",
+    "aucun_ancrage": "Pas encore d'ancrage sur la blockchain.",
+    "ancrage": "Empreinte des étapes 1 à {{n}}",
+    "bloc": "Bloc n° {{n}}",
+    "validations": "{{n}} validation(s) du consortium",
+    "reseau": "Réseau {{nom}} (chaîne {{id}})",
+    "contrefacon": "Attention : contrefaçon possible.",
+    "statut": {
+      "verifie": "Origine vérifiée",
+      "partiel": "Vérifié en partie",
+      "non_ancre": "Pas encore ancré",
+      "indisponible": "Vérification incomplète",
+      "non_conforme": "Non conforme",
+      "inconnu": "Code inconnu"
+    }
+  },
+  "verifier": {
+    "titre": "Vérifier un produit",
+    "aide": "Scannez le QR du sac ou saisissez son code : le résultat s'affiche en quelques secondes.",
+    "verifier": "Vérifier",
+    "duree": "Vérifié en {{n}} ms",
+    "voir_histoire": "Voir l'histoire du produit"
+  },
+  "blockchain": {
+    "titre": "Blockchain",
+    "ancrer": "Ancrer maintenant",
+    "ancre": "Empreinte ancrée (transaction {{tx}}…)",
+    "jeton": "Créer le jeton numérique du lot",
+    "jeton_emis": "Jeton n° {{id}} émis",
+    "page_publique": "Voir la page publique (scan)",
+    "connecte": "Réseau {{reseau}} connecté (chaîne {{id}})",
+    "injoignable": "Nœud blockchain injoignable",
+    "file": "File d'ancrage",
+    "statuts": {
+      "en_attente": "en attente",
+      "confirme": "confirmés",
+      "echec": "en échec"
+    },
+    "noeuds": "Nœuds validateurs",
+    "ajouter_noeud": "Ajouter un nœud validateur",
+    "traiter": "Ancrer la file maintenant",
+    "export_journal": "Journal (CSV)",
+    "export_ancrages": "Ancrages (CSV)"
   }
 }

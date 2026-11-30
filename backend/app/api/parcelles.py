@@ -1,7 +1,6 @@
 """Exploitations et parcelles (PostGIS) : polygone GeoJSON ou marche GPS, chevauchement, carte, photos."""
 
 import io
-import json
 import uuid
 from datetime import UTC, date, datetime
 from typing import Literal
@@ -372,34 +371,20 @@ def carte(
     if filiere:
         conditions.append("p.filiere = :filiere")
         valeurs["filiere"] = filiere
-    # Une seule requête SQL : la carte des 400 parcelles de démo se charge en une fraction de seconde (A2.4)
-    lignes = session.execute(
+    # Une seule requête SQL qui produit directement le GeoJSON : la carte des 400 parcelles de démo se charge
+    # en quelques dizaines de millisecondes (A2.4), sans conversion intermédiaire en objets Python
+    collection = session.scalar(
         text(
-            "SELECT p.id, p.nom, p.filiere, p.commune, p.superficie_ha, p.mode, o.nom, "
-            "ST_AsGeoJSON(p.geom, 6) FROM parcelle p JOIN organisation o ON o.id = p.organisation_id "
-            f"WHERE {' AND '.join(conditions)} LIMIT 5000"
+            "SELECT json_build_object('type', 'FeatureCollection', 'features', COALESCE(json_agg(json_build_object("
+            "'type', 'Feature', 'geometry', ST_AsGeoJSON(p.geom, 6)::json, 'properties', json_build_object("
+            "'id', p.id, 'nom', p.nom, 'filiere', p.filiere, 'commune', p.commune, "
+            "'superficie_ha', round(p.superficie_ha::numeric, 3), 'mode', p.mode, 'producteur', o.nom))), '[]'::json))::text"
+            " FROM (SELECT * FROM parcelle p WHERE " + " AND ".join(conditions) + " LIMIT 5000) p"
+            " JOIN organisation o ON o.id = p.organisation_id"
         ),
         valeurs,
-    ).all()
-    return {
-        "type": "FeatureCollection",
-        "features": [
-            {
-                "type": "Feature",
-                "geometry": json.loads(g),
-                "properties": {
-                    "id": str(i),
-                    "nom": nom,
-                    "filiere": fil,
-                    "commune": commune,
-                    "superficie_ha": round(sup, 3),
-                    "mode": mode,
-                    "producteur": prod,
-                },
-            }
-            for i, nom, fil, commune, sup, mode, prod, g in lignes
-        ],
-    }
+    )
+    return Response(content=collection, media_type="application/json")
 
 
 @routeur.get(

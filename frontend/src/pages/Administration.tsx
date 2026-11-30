@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { api } from "../api/client";
 import { useAuth } from "../auth/ContexteAuth";
 import { Alerte, BadgeSimule } from "../composants/Alerte";
+import { BlockchainAdmin } from "../composants/BlockchainAdmin";
 import { messageErreur } from "../composants/messageErreur";
 import { Page } from "../composants/Page";
 
@@ -54,6 +55,7 @@ export function Administration() {
   return (
     <Page titre={t("admin.titre")} retour="/tableau">
       {erreur && <Alerte ton="erreur">{erreur}</Alerte>}
+      <BlockchainAdmin estAdmin={estAdmin} />
       <section aria-labelledby="titre-simulations">
         <h2 id="titre-simulations" className="text-xl font-bold">
           {t("admin.simulations")}

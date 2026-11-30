@@ -6,7 +6,7 @@
 - [x] Étape 0 : SPEC.md et PLAN.md validés le 30/11/2026
 - [x] P0 Fondations (30/11/2026) — voir le détail ci-dessous
 - [x] P1 Cœur métier (30/11/2026) — voir le détail ci-dessous
-- [ ] P2 Blockchain
+- [x] P2 Blockchain (30/11/2026) — voir le détail ci-dessous
 - [ ] P3 IA
 - [ ] P4 Conformité
 - [ ] P5 Valeur économique
@@ -71,15 +71,88 @@
 - Bundle JavaScript de 174 Ko compressés (Leaflet inclus) : découpage par écran (chargement différé) à faire en P7 pour la PWA.
 - Total après P1 : 172 tests pytest (59 unitaires, 113 d'intégration), 22 tests Vitest, 5 tests Playwright.
 
+## P2 Blockchain : fait
+- **Contrats Solidity** (`blockchain/contracts`, OpenZeppelin 5, EVM Cancun) :
+  - `Gouvernance` : validateurs du consortium, quorum, propositions et votes ;
+  - `LotRegistry` : ancrage de H_n et de la racine de Merkle avec `block.timestamp`, validations par les validateurs, livraison confirmée, empreintes de fichiers et de DID, lecture de l'historique en un appel ;
+  - `Sequestre` : paiement conditionnel libéré à la livraison validée et ancrée, remboursement après échéance ;
+  - `CertificatNFT` : ERC-721 lot / certification, badge non transférable.
+- **Déploiement** : automatique par l'API sur le nœud local (et redéploiement + réancrage complet si le nœud est réinitialisé ou si la version des contrats change) ; script Polygon Amoy fourni et documenté (`npm run deployer:amoy`).
+- **File d'ancrage** avec reprise : événements clés, fichiers déposés et documents DID mis en file ; travailleur d'arrière-plan ; nouveaux essais à intervalle croissant ; une transaction envoyée mais non enregistrée est retrouvée sur la chaîne (pas de doublon).
+- **Vérificateur public** :
+  - recalcul de la chaîne à partir des colonnes de la base, puis comparaison avec chaque ancrage on-chain ;
+  - statuts vert / orange / rouge ;
+  - preuve de Merkle d'un événement sans révéler les autres ;
+  - vérification d'un fichier par son empreinte, y compris par un tiers qui détient le fichier.
+- **Nœuds validateurs** : l'admin inscrit une coopérative, une institution ou un laboratoire ; chaque nœud signe lui-même ses validations ; un compte non inscrit est refusé par le contrat.
+- **Jeton ERC-721 d'un lot**, émis au compte de son organisation propriétaire.
+- **Export CSV** du journal d'audit et des ancrages.
+- **Page publique de scan v1** (`/scan/:code`, sans compte) :
+  - origine, producteur et coopérative (histoire, pratiques), parcours ;
+  - carte (zone des parcelles arrondie à ~1 km, trajets) ;
+  - transactions et horodatage des blocs, bandeau de vérification ;
+  - aucune donnée privée ni prix ;
+  - scans enregistrés (IP et navigateur en empreinte), alerte de contrefaçon au-delà de N scans par heure ou si le lot est rappelé.
+- **Vérification express** (`/verifier`) : saisie ou scan → feu vert / orange / rouge.
+- **Démonstration de falsification** : `python -m app.scripts.demo_alteration <code>` puis `--restaurer`.
+
+### Tests P2
+- Hardhat : 19 tests, couverture des lignes 99 % (seuil 90 % vérifié par `scripts/verifier_couverture.js` dans `tout_tester.sh`).
+- Backend : 13 tests unitaires Merkle (valeurs vérifiées avec `sha256sum`) ; 15 tests d'intégration contre un vrai nœud Hardhat lancé par pytest sur le port 8546 :
+  - seuls des hash partent sur la chaîne, horodatage = bloc ;
+  - ancrage automatique et vérification verte ;
+  - altération en base détectée, y compris quand l'attaquant recalcule toute la chaîne ;
+  - preuve de Merkle, fichiers, DID ;
+  - reprise sur échec et redéploiement, transaction retrouvée ;
+  - validateurs et livraison, jeton ERC-721, export CSV ;
+  - page de scan sans données privées, contrefaçon, vérification express, blockchain injoignable.
+- Frontend : 3 tests Vitest (page de scan verte et rouge, vérification express).
+- Bout en bout (Playwright) :
+  - scan du lot vedette → « Origine vérifiée » ; falsification en base → « Non conforme » sur la page et feu rouge ; restauration → vert ;
+  - vérification express en moins de 5 s et page en yoruba.
+
+- Total après P2 : 200 tests pytest, 19 tests Hardhat (99 % des lignes), 25 tests Vitest, 7 tests Playwright (exécutés un par un : ils partagent la base, le nœud blockchain et les limites OTP).
+- Ajustements de la machine lente : délai Vitest porté à 15 s par test (aucune assertion modifiée) ; les tests P1 se connectent avec les comptes de démo validateur et auditeur pour respecter la limite de 3 codes OTP par numéro et par 10 minutes.
+- Le bout en bout suppose le seed chargé (`python -m app.scripts.seed`) et le nœud Hardhat démarré.
+
+### Vérification des critères (SPEC §6, A9.1-A9.3, A19.3)
+| Critère | État |
+|---|---|
+| A6.1 seuls des hash, aucune donnée personnelle | Fait (H, I : contenu de la transaction contrôlé) |
+| A6.2 4 contrats, couverture ≥ 90 % | Fait (99 %) |
+| A6.3 horodatage = block.timestamp affiché | Fait (I, page de scan) |
+| A6.4 réseau local par défaut, script Amoy | Fait ; **déploiement Amoy non exécuté** (pas de clé ni de POL de test) |
+| A6.5 journal d'audit CSV | Fait (I) |
+| A6.6 fichiers hors chaîne, empreinte ancrée, altération détectée | Fait (I) |
+| A6.7 consortium, non-validateur refusé | Fait (H, I) ; multi-nœuds réel **SIMULÉ** |
+| A6.8 vérificateur public, preuve de Merkle | Fait (U, I, E) |
+| A6.9 jetons ERC-721 et badge non transférable | Fait (H, I) |
+| A1.2 hash du DID ancré | Fait (I) |
+| A9.1 fiche publique < 2 s | Fait : ≈ 1 s (vérification express ≈ 0,5 s) mesuré sur la machine de développement (lente) |
+| A9.2 carte de l'itinéraire, A9.3 histoire du producteur | Fait (E) |
+| A19.3 vérification express < 5 s | Fait (E) |
+
+### Écarts restants de P2 (signalés honnêtement)
+- **Polygon Amoy** : script et procédure fournis, mais déploiement réel non effectué (A6.4 « non garanti sans clé de l'utilisateur »).
+- **Consensus multi-nœuds SIMULÉ** : un seul nœud Hardhat ; les validateurs sont des comptes inscrits dans `Gouvernance`.
+- **Séquestre** : contrat réel et testé, mais pas encore relié aux contrats commerciaux ni au mobile money (P5).
+- **Débit d'ancrage local** : environ 2 transactions par seconde sur cette machine. Après un `docker compose up`, l'ancrage des ≈ 1 600 empreintes de démonstration prend donc une quinzaine de minutes en arrière-plan. Le lot vedette, créé en premier par le seed, est ancré dans les premières secondes (la file respecte l'ordre de création).
+- **Pays du scan** : pas de géolocalisation IP (pas de base GeoIP). La règle « pays incohérent » de §5.14 sera faite en P4 avec la conformité export.
+- **Jetons** : ils restent sur le compte de l'organisation émettrice ; leur transfert lors d'une vente arrive avec la place de marché (P5).
+- **Nœud local non persistant** : à chaque redémarrage du nœud Hardhat, l'API redéploie les contrats et réancre tout l'historique automatiquement.
+
 ## Éléments SIMULÉS (à lister honnêtement)
 Livrés :
 - **SMS / OTP** (P0) : les SMS sont enregistrés dans la table `sms_simule`, visibles dans la console admin ; en mode `SMS_MODE=simulated` le code OTP est aussi renvoyé par l'API et affiché à l'écran avec l'étiquette SIMULÉ.
 - **GPS et capteurs IoT** (P1) : trajets et mesures (température, humidité, chocs, ouverture) générés par `app/simulateurs/trajet.py` (`POST /simulateurs/transports/{id}/trajet`) ; mesures et points GPS marqués `simule`. Aucun capteur ni traceur réel.
 - **Signatures des transferts** (P1) : signatures ECDSA réelles et vérifiables, mais clés conservées (chiffrées) par le serveur au lieu d'un portefeuille personnel de chaque acteur.
+- **Consensus multi-nœuds** (P2) : un seul nœud ; les validateurs du consortium sont des comptes inscrits dans le contrat `Gouvernance`, leurs clés sont conservées (chiffrées) par le serveur.
+- **Montants du séquestre** (P2) : monnaie de test du réseau local.
+- **Fonds des comptes validateurs** (P2) : 10 ETH de test versés par le compte 0 du nœud local.
 - **Données de démonstration** (P1) : organisations, personnes, pièces KYC (images neutres), conteneur, déclaration en douane et navire du lot vedette sont fictifs.
 
 Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la console admin) :
-- WhatsApp, e-mail (P6) ; mobile money MTN / Moov / Celtiis et virements (P5) ; imagerie Sentinel, météo, indice d'assurance (P3) ; laboratoires et documents d'export (P4) ; USSD (P7) ; consensus multi-nœuds (P2) ; modèles IA sur données simulées, marqués DÉMO (P3).
+- WhatsApp, e-mail (P6) ; mobile money MTN / Moov / Celtiis et virements (P5) ; imagerie Sentinel, météo, indice d'assurance (P3) ; laboratoires et documents d'export (P4) ; USSD (P7) ; modèles IA sur données simulées, marqués DÉMO (P3).
 
 ## Décisions techniques
 - JSON canonique du chaînage = RFC 8785 (bibliothèque `rfc8785`) ; concaténation avec H_(n−1) en hexadécimal minuscule.
@@ -100,6 +173,11 @@ Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la consol
 - P1 : fichiers déposés stockés en base (simple, portable avec docker compose) ; 10 Mo maximum, JPEG/PNG/WebP/PDF.
 - P1 : un événement antérieur au dernier événement du lot est refusé (tolérance de 5 min entre horloges).
 - P1 : `SEED_ON_START=true` par défaut dans `.env.example` pour que la démo soit prête après `docker compose up`.
+- P2 : l'API déploie elle-même les contrats (ABI et bytecode versionnés dans `backend/app/blockchain/contrats/`), plutôt qu'un conteneur de déploiement séparé : un seul point de vérité, redéploiement automatique.
+- P2 : identifiant de lot sur la chaîne = keccak256(code) ; un ancrage par événement clé, sans regroupement : l'historique on-chain montre chaque étape.
+- P2 : le vérificateur reconstruit le contenu de chaque événement depuis les colonnes de la base (et non depuis la copie hachée stockée) ; toute modification d'une colonne est détectée.
+- P2 : position des parcelles publiée arrondie à 0,01° (≈ 1 km) sur la page publique (protection des producteurs).
+- P2 : web3.py 8 ; client blockchain partagé entre les requêtes.
 - Chatbot TF-IDF, conseils agronomiques par règles, ZK limité à la divulgation sélective (Merkle), vision anacarde d'abord, SARIMA avant Prophet (décisions de l'étape 0).
 
 ## Problèmes connus

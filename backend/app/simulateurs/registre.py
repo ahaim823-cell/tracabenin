@@ -57,6 +57,14 @@ MODULES = [
         "conservées (chiffrées) par le serveur au lieu d'un portefeuille personnel.",
     },
     {
+        "module": "Paiements du séquestre",
+        "statut": "SIMULÉ",
+        "phase": "P2",
+        "disponible": True,
+        "description": "Le contrat Sequestre est réel et testé ; les montants sont en monnaie de test du réseau local "
+        "(branchement au mobile money en P5).",
+    },
+    {
         "module": "Laboratoires d'analyse",
         "statut": "SIMULÉ",
         "phase": "P4",
@@ -81,8 +89,9 @@ MODULES = [
         "module": "Consensus multi-nœuds",
         "statut": "SIMULÉ",
         "phase": "P2",
-        "disponible": False,
-        "description": "Validateurs gérés par un contrat sur un seul nœud Hardhat.",
+        "disponible": True,
+        "description": "Un seul nœud Hardhat : le consortium (coopératives, ministère, laboratoires) est représenté par "
+        "des comptes validateurs inscrits dans le contrat Gouvernance (quorum), pas par des nœuds réels.",
     },
     {
         "module": "Modèles IA sur données simulées",

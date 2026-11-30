@@ -11,6 +11,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import Contexte, contexte_courant, exiger_roles, ip_client
+from app.blockchain.service import mettre_en_file_fichier
 from app.core.erreurs import ErreurMetier, interdit, introuvable
 from app.db import obtenir_session
 from app.modeles import Adhesion, DidDocument, Fichier, KycDocument, Organisation, Utilisateur
@@ -44,6 +45,8 @@ def enregistrer_fichier(session: Session, fichier: UploadFile, utilisateur: Util
     )
     session.add(f)
     session.flush()
+    # Fichier stocké hors chaîne ; seule son empreinte SHA-256 est ancrée (A6.6)
+    mettre_en_file_fichier(session, f)
     return f
 
 

@@ -20,3 +20,8 @@ data/raw/
 test-results/
 playwright-report/
 node_modules/.tmp/
+
+# Hardhat : couverture et déploiements locaux (régénérés)
+blockchain/coverage/
+blockchain/coverage.json
+blockchain/deploiements/local.json

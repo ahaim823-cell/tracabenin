@@ -105,5 +105,14 @@
   "menu": {
     "parcelles": "Glè ce lɛ",
     "lots": "Akpò lɛ"
+  },
+  "scan": {
+    "statut": {
+      "verifie": "Fí é gosin é kpé",
+      "non_conforme": "É ma sɔgbe ó"
+    }
+  },
+  "verifier": {
+    "titre": "Kpɔ́n nǔ ɔ"
   }
 }

@@ -14,6 +14,8 @@ import { Lots } from "./pages/Lots";
 import { NouveauLot } from "./pages/NouveauLot";
 import { NouvelleParcelle } from "./pages/NouvelleParcelle";
 import { ParcelleDetail } from "./pages/ParcelleDetail";
+import { Scan } from "./pages/Scan";
+import { Verifier } from "./pages/Verifier";
 import { Parcelles } from "./pages/Parcelles";
 import { Stocks } from "./pages/Stocks";
 import { TableauDeBord } from "./pages/TableauDeBord";
@@ -54,6 +56,8 @@ export function App() {
       <Route path="/" element={<Accueil />} />
       <Route path="/connexion" element={<Connexion />} />
       <Route path="/inscription" element={<Inscription />} />
+      <Route path="/scan/:code" element={<Scan />} />
+      <Route path="/verifier" element={<Verifier />} />
       <Route
         path="/tableau"
         element={

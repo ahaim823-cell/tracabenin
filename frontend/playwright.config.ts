@@ -8,6 +8,8 @@ export default defineConfig({
   testDir: "./e2e",
   timeout: 30_000,
   retries: 0,
+  // Un seul navigateur à la fois : les parcours partagent la base, le nœud blockchain et les limites OTP
+  workers: 1,
   reporter: [["list"]],
   use: { baseURL, trace: "retain-on-failure" },
   // Mobile d'abord : écran de petit smartphone Android

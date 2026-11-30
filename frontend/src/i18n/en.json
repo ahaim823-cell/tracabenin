@@ -23,7 +23,9 @@
   "accueil": {
     "titre": "Welcome",
     "connexion": "Sign in",
-    "inscription": "Create an account"
+    "inscription": "Create an account",
+    "verifier": "Check a product",
+    "lot_vedette": "See an example: Savalou cashew"
   },
   "connexion": {
     "titre": "Sign in",
@@ -404,5 +406,55 @@
     "parcelles_affichees": "{{n}} plots shown",
     "toutes": "All crops",
     "charge_en": "Loaded in {{n}} ms"
+  },
+  "scan": {
+    "de": "from",
+    "recolte": "Harvested on",
+    "parcelles": "Source plots",
+    "carte": "Map of origin and route",
+    "parcours": "The product's journey",
+    "blockchain": "Blockchain proofs",
+    "aucun_ancrage": "Not yet anchored on the blockchain.",
+    "ancrage": "Fingerprint of steps 1 to {{n}}",
+    "bloc": "Block #{{n}}",
+    "validations": "{{n}} consortium validation(s)",
+    "reseau": "Network {{nom}} (chain {{id}})",
+    "contrefacon": "Warning: possible counterfeit.",
+    "statut": {
+      "verifie": "Origin verified",
+      "partiel": "Partly verified",
+      "non_ancre": "Not yet anchored",
+      "indisponible": "Incomplete check",
+      "non_conforme": "Not compliant",
+      "inconnu": "Unknown code"
+    }
+  },
+  "verifier": {
+    "titre": "Check a product",
+    "aide": "Scan the bag's QR code or type its code: the result appears within seconds.",
+    "verifier": "Check",
+    "duree": "Checked in {{n}} ms",
+    "voir_histoire": "See the product's story"
+  },
+  "blockchain": {
+    "titre": "Blockchain",
+    "ancrer": "Anchor now",
+    "ancre": "Fingerprint anchored (transaction {{tx}}…)",
+    "jeton": "Create the lot's digital token",
+    "jeton_emis": "Token #{{id}} issued",
+    "page_publique": "Open the public page (scan)",
+    "connecte": "Network {{reseau}} connected (chain {{id}})",
+    "injoignable": "Blockchain node unreachable",
+    "file": "Anchoring queue",
+    "statuts": {
+      "en_attente": "pending",
+      "confirme": "confirmed",
+      "echec": "failed"
+    },
+    "noeuds": "Validator nodes",
+    "ajouter_noeud": "Add a validator node",
+    "traiter": "Anchor the queue now",
+    "export_journal": "Log (CSV)",
+    "export_ancrages": "Anchors (CSV)"
   }
 }

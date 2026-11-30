@@ -123,6 +123,8 @@ describe("écrans P1", () => {
         return reponse(200, { somme_entrees_kg: 2400, somme_sorties_kg: 2330, ecart: 0.029167, perte_normale_pf: 0.05, seuil_tau: 0.05, anomalie: false, sorties_superieures_aux_entrees: false, etapes: [], formule: "écart = …" });
       if (c.endsWith("/origine")) return reponse(200, { parcelles: [{ parcelle_id: "p1", parcelle: "Colline 1", commune: "Savalou", quantite_kg: 1200, via_lot: LOT.code }], parents: [], enfants: [] });
       if (c.endsWith("/filieres")) return reponse(200, [{ code: "anacarde", nom_i18n: { fr: "Anacarde" }, etapes: ["recolte", "collecte", "sechage", "stockage", "transport", "export"] }]);
+      if (c.includes("/verifier/"))
+        return reponse(200, { statut: "verifie", couleur: "vert", message: "ok", derniere_sequence_ancree: 2, nb_evenements: 2, ancrages: [] });
       if (c.includes("/lots/TB-ACJ-2026-NH3XH3")) return reponse(200, LOT);
       return reponse(200, []);
     });

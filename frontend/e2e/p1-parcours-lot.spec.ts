@@ -44,9 +44,11 @@ test("parcelle → récolte → lot → QR → transport → livraison", async (
     headers: { Authorization: `Bearer ${jeton}` },
     multipart: { type: "piece_identite", fichier: { name: "cni.png", mimeType: "image/png", buffer: PNG } },
   });
-  const admin = await jetonApi(request, process.env.ADMIN_TELEPHONE ?? "+22990000000");
+  // Validation par le validateur de démonstration (Bureau Certif Bénin) : l'OTP de l'admin reste disponible
+  // pour les autres parcours (3 codes par numéro et par 10 minutes, A17.2)
+  const validateur = await jetonApi(request, "+22997000006");
   expect(
-    (await request.post(`/api/v1/kyc/${(await piece.json()).id}/valider`, { headers: { Authorization: `Bearer ${admin}` }, data: { decision: "verifie" } })).ok(),
+    (await request.post(`/api/v1/kyc/${(await piece.json()).id}/valider`, { headers: { Authorization: `Bearer ${validateur}` }, data: { decision: "verifie" } })).ok(),
   ).toBeTruthy();
 
   await seConnecter(page, tel);
@@ -120,8 +122,8 @@ test("parcelle → récolte → lot → QR → transport → livraison", async (
   await expect(page.getByTestId("liste-alertes")).toContainText("Déviation d'itinéraire");
 });
 
-test("l'administrateur affiche la carte des 400 parcelles de démonstration en moins de 2 s", async ({ page }) => {
-  await seConnecter(page, process.env.ADMIN_TELEPHONE ?? "+22990000000");
+test("l'auditeur (ministère) affiche la carte des 400 parcelles de démonstration en moins de 2 s", async ({ page }) => {
+  await seConnecter(page, "+22997000009");
   await page.getByRole("link", { name: "Carte des parcelles" }).click();
   const info = page.getByTestId("nb-parcelles-carte");
   await expect(info).toBeVisible();

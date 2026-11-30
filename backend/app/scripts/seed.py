@@ -24,6 +24,7 @@ from PIL import Image
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
+from app.blockchain.service import mettre_en_file_fichier
 from app.db import FabriqueSession
 from app.modeles import (
     ActiviteCulturale,
@@ -116,6 +117,7 @@ def _fichier(session: Session, nom: str, couleur=(40, 120, 60)) -> Fichier:
     )
     session.add(f)
     session.flush()
+    mettre_en_file_fichier(session, f)
     return f
 
 

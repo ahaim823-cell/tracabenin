@@ -1,6 +1,6 @@
 # Architecture de TraçaBénin
 
-Document vivant, complété à chaque phase. État : **P1 Cœur métier**.
+Document vivant, complété à chaque phase. État : **P2 Blockchain**.
 
 ## Vue d'ensemble
 
@@ -79,3 +79,18 @@ Principes : mobile d'abord (largeur max 480 px), police de base 18 px, libellés
 
 ## Tests
 Voir README, section « Tests et qualité ».
+
+## Blockchain (P2)
+
+| Contrat (`blockchain/contracts`) | Rôle |
+|---|---|
+| `Gouvernance` | Consortium : liste des validateurs (coopératives, ministère, laboratoires), quorum, propositions et votes d'entrée/sortie. Multi-nœuds réel **SIMULÉ** (un seul nœud). |
+| `LotRegistry` | Historique des ancrages par lot (H_n, racine de Merkle, séquence, `block.timestamp`), validations par les validateurs, livraison confirmée, empreintes de fichiers et de DID. |
+| `Sequestre` | Paiement conditionnel : fonds libérés au vendeur quand la livraison validée est ancrée, remboursement après échéance (montants SIMULÉS jusqu'à P5). |
+| `CertificatNFT` | ERC-721 : jetons de lot, de certification et badges non transférables. |
+
+- **Déploiement** : l'API déploie elle-même les contrats sur le nœud local au démarrage (ABI et bytecode exportés dans `backend/app/blockchain/contrats/` par `npm run exporter-abi`) et les **redéploie** si le nœud a été réinitialisé, puis réancre tout l'historique. Testnet Polygon Amoy : `npm run deployer:amoy` (voir README).
+- **File d'ancrage** (`ancrage`) : alimentée par les événements clés, les fichiers déposés et les DID ; vidée par un travailleur d'arrière-plan (`app/blockchain/travailleur.py`) toutes les 3 s ; essais répétés avec attente exponentielle (2, 4, 8, 16 s ; échec définitif après 5 essais) ; une transaction partie sans avoir été enregistrée est retrouvée sur la chaîne (pas de doublon).
+- **Comptes** : compte de service = compte 0 déverrouillé du nœud local (ou `BLOCKCHAIN_PRIVATE_KEY` sur testnet) ; chaque nœud validateur et chaque organisation détentrice de jetons a un compte dont la clé est chiffrée au repos.
+- **Public, sans compte** : `GET /scan/{code}` (fiche, parcours, carte, vérification), `GET /scan/{code}/verification-express`, `GET /verifier/{code}`, `GET /verifier/{code}/evenements/{n}/preuve`, `POST /verifier/preuve`, `POST /verifier/fichier`, `GET /did/{did}`, `GET /noeuds`.
+- **Pages publiques** : `/scan/:code` (ouverte par le QR), `/verifier` (feu vert/rouge).

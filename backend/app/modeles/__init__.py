@@ -18,6 +18,7 @@ from app.modeles.chaine import (
     Transport,
 )
 from app.modeles.filiere import Filiere, Parametre
+from app.modeles.ia import AnalyseQualite, Anomalie, Conversation, NdviMesure, Prevision, Score
 from app.modeles.identite import (
     JournalActivite,
     Organisation,
@@ -38,6 +39,12 @@ from app.modeles.production import (
 )
 
 __all__ = [
+    "AnalyseQualite",
+    "Anomalie",
+    "Conversation",
+    "NdviMesure",
+    "Prevision",
+    "Score",
     "Ancrage",
     "ContratBlockchain",
     "Jeton",

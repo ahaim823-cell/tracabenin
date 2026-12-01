@@ -11,6 +11,7 @@
     "yo": "Yorùbá"
   },
   "commun": {
+    "filtrer": "Filter by type",
     "ecouter": "Listen",
     "chargement": "Loading…",
     "retour": "Back",
@@ -25,7 +26,8 @@
     "connexion": "Sign in",
     "inscription": "Create an account",
     "verifier": "Check a product",
-    "lot_vedette": "See an example: Savalou cashew"
+    "lot_vedette": "See an example: Savalou cashew",
+    "assistant": "Ask a question"
   },
   "connexion": {
     "titre": "Sign in",
@@ -128,7 +130,11 @@
     "dossier": "My file",
     "validation_kyc": "Review files",
     "transferts": "Transfers to sign",
-    "calendrier": "Calendar"
+    "calendrier": "Calendar",
+    "qualite": "Quality analysis",
+    "previsions": "Forecasts and advice",
+    "assistant": "Assistant",
+    "anomalies": "Anomalies"
   },
   "parcelles": {
     "titre": "My plots",
@@ -456,5 +462,132 @@
     "traiter": "Anchor the queue now",
     "export_journal": "Log (CSV)",
     "export_ancrages": "Anchors (CSV)"
+  },
+  "ia": {
+    "demo": "DEMO",
+    "simule": "SIMULATED",
+    "qualite": {
+      "titre": "Quality analysis",
+      "mode_produit": "Product (grade)",
+      "mode_feuille": "Leaf disease",
+      "filiere": "Value chain",
+      "photo": "Sample photo",
+      "photo_aide": "A few nuts on a plain, well-lit background",
+      "photo_feuille": "Leaf photo",
+      "lot": "Lot code (optional)",
+      "humidite": "Measured moisture (%)",
+      "calibre": "Size or KOR (optional)",
+      "brix": "Brix (°)",
+      "matiere_grasse": "Fat content (%)",
+      "analyser": "Analyse the photo",
+      "analyse_en_cours": "Analysing…",
+      "resultat": "Result",
+      "grade": "Grade",
+      "classe": "Recognised class",
+      "defauts": "Defects",
+      "humidite_estimee": "Estimated moisture",
+      "estimations": "Estimated values",
+      "modele": "Model",
+      "confiance": "Confidence",
+      "manquants": "Unmeasured criteria: grade A or B cannot be granted without them",
+      "historique": "Recent analyses",
+      "aucune": "No analysis"
+    },
+    "anomalies": {
+      "titre": "Anomalies and fraud",
+      "analyser": "Run detection again",
+      "evaluation": "Detection of injected fraud (seed)",
+      "rappel": "Recall",
+      "faux_positifs": "False positives",
+      "total": "{{n}} anomalies",
+      "confirmer": "Confirm",
+      "rejeter": "Reject",
+      "score": "Score",
+      "aucune": "No anomaly",
+      "tous": "All types",
+      "statut": {
+        "ouverte": "Open",
+        "confirmee": "Confirmed",
+        "rejetee": "Rejected"
+      },
+      "types": {
+        "rendement": "Abnormal yield",
+        "bilan_matiere": "Mass balance",
+        "itineraire": "Route deviation",
+        "delai": "Delay exceeded",
+        "doublon_lot": "Duplicate lot",
+        "doublon_producteur": "Duplicate farmer",
+        "qr_duplique": "Suspicious QR",
+        "chaine_froid": "Cold chain"
+      }
+    },
+    "previsions": {
+      "titre": "Forecasts and advice",
+      "prix": "Price (FCFA/kg)",
+      "rendement": "Yield (t/ha)",
+      "vendre": "Advised selling month",
+      "mae": "Mean error (MAE)",
+      "mape": "Relative error (MAPE)",
+      "historique": "History",
+      "prevision": "Forecast",
+      "meteo": "Weather",
+      "commune": "Municipality",
+      "alertes_meteo": "Climate alerts",
+      "aucune_alerte": "No alert",
+      "pluie_30j": "Rain over 30 days",
+      "conseils": "Farming advice",
+      "demo_series": "Simulated series: indicative trend, not an official quote",
+      "chargement_long": "Fitting the model (up to a minute the first time)…"
+    },
+    "assistant": {
+      "titre": "Assistant",
+      "champ": "Your question",
+      "envoyer": "Send",
+      "parler": "Speak",
+      "accueil": "Ask a question (procedures, quality, prices…) or give a TB-… lot code to know its origin.",
+      "traduction": "No translation yet: answer in French",
+      "a_valider": "Translation to be reviewed",
+      "voir_lot": "Open the lot page",
+      "suggestions": "See also"
+    },
+    "ndvi": {
+      "titre": "Vegetation (NDVI)",
+      "eudr": "EUDR status",
+      "stress": "Water stress",
+      "baisse": "Change over 30 days",
+      "ndvi_2020": "2020 NDVI",
+      "ndvi_actuel": "Current NDVI",
+      "simule": "SIMULATED satellite imagery",
+      "statut": {
+        "conforme": "Compliant",
+        "a_verifier": "To be checked",
+        "non_conforme": "Non-compliant (deforested after 2020)"
+      },
+      "oui": "Yes",
+      "non": "No"
+    },
+    "scores": {
+      "conformite": "Compliance score",
+      "credit": "Credit score",
+      "risque": "Risk score",
+      "qualite": "Quality score",
+      "calculer": "Compute",
+      "variables": "Influential variables",
+      "favorable": "favourable",
+      "defavorable": "unfavourable",
+      "termes": {
+        "documents": "Documents",
+        "tracabilite": "Traceability",
+        "qualite": "Quality",
+        "environnement": "Environment",
+        "livraison": "Deliveries"
+      },
+      "aucune_anomalie": "No anomaly"
+    },
+    "admin": {
+      "modeles": "AI models (vision)",
+      "absent": "not trained",
+      "exactitude": "Accuracy (cross-validation)"
+    }
   }
 }

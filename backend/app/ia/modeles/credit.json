@@ -1,0 +1,68 @@
+{
+  "version": "credit-logistique-demo-1",
+  "demo": true,
+  "description": "Régression logistique entraînée sur 3 000 producteurs SIMULÉS, testée sur 1 000",
+  "variables": [
+    {
+      "nom": "superficie_ha",
+      "libelle": "Superficie cultivée (ha)"
+    },
+    {
+      "nom": "anciennete_ans",
+      "libelle": "Ancienneté dans la coopérative (années)"
+    },
+    {
+      "nom": "conformite",
+      "libelle": "Score de conformité C"
+    },
+    {
+      "nom": "campagnes",
+      "libelle": "Campagnes enregistrées"
+    },
+    {
+      "nom": "rendement_relatif",
+      "libelle": "Rendement / moyenne de la filière"
+    },
+    {
+      "nom": "risque",
+      "libelle": "Score de risque (anomalies)"
+    },
+    {
+      "nom": "livraisons",
+      "libelle": "Livraisons effectives (transferts signés)"
+    }
+  ],
+  "moyennes": [
+    3.268823,
+    7.493,
+    0.599876,
+    2.989667,
+    1.001241,
+    0.16621,
+    10.044333
+  ],
+  "ecarts_types": [
+    2.179632,
+    4.589839,
+    0.151136,
+    1.985,
+    0.249965,
+    0.164582,
+    6.051532
+  ],
+  "beta0": 2.584079,
+  "betas": [
+    0.351658,
+    0.615194,
+    0.411139,
+    0.509695,
+    0.220498,
+    -0.604817,
+    0.466509
+  ],
+  "metriques_test": {
+    "auc": 0.8061,
+    "exactitude": 0.895,
+    "taux_remboursement_simule": 0.8878
+  }
+}

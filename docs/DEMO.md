@@ -46,3 +46,16 @@ Volume : 200 producteurs, 12 coopératives (une par commune imposée), 400 parce
    ```
 9. **Vérification express** : accueil → « Vérifier un produit » → saisir ou scanner un code → feu vert / rouge en quelques secondes.
 10. **Console blockchain** (admin) : Administration → contrats déployés, file d'ancrage, nœuds validateurs (ajouter une coopérative), export CSV du journal et des ancrages.
+
+## Scénarios P3 (IA)
+
+Lot vedette du seed actuel : **TB-ACJ-2026-H9AN54** (le code change si la base est recréée ; il est toujours dans le paramètre `lot_vedette`).
+Le seed contient **34 fraudes injectées** connues (FICTIVES) pour mesurer la détection.
+
+11. **Grade par photo** : se connecter en agent de terrain (+22997000003) → « Analyse qualité » → filière anacarde → photo d'une amande (ex. `backend/tests/donnees/amande_240.png`) → saisir l'humidité (ou la laisser estimer, [DÉMO]) → grade A/B/C, défauts, probabilités. Choisir un lot : son grade est mis à jour et un événement « inspection » est chaîné.
+12. **Anomalies** : se connecter en auditeur (+22997000009) → « Anomalies » → « Relancer la détection » : rappel 100 % sur les 34 fraudes injectées, 0 faux positif ; confirmer ou rejeter une anomalie.
+13. **Déforestation et stress (SIMULÉS)** : admin → carte des parcelles → une parcelle des scénarios NDVI (paramètre `scenarios_ndvi`) → courbe NDVI, statut EUDR « Non conforme » ou alerte de stress hydrique.
+14. **Prévisions et conseils** : « Prévisions et conseils » → filière → prix prévus 12 mois [DÉMO], mois de vente conseillé, rendement, météo SIMULÉE de la commune et conseils agronomiques.
+15. **Assistant sans compte** : accueil → « Poser une question » → en fon ou en yoruba (« Comment s'inscrire ? »), ou « D'où vient TB-ACJ-2026-H9AN54 ? » → réponse construite à partir des données publiques du lot, avec lien vers sa fiche. Micro disponible si le navigateur gère la reconnaissance vocale.
+16. **Scores** : producteur (+22997000001) → « Mon dossier » → score de conformité (termes détaillés) et score de crédit [DÉMO] avec variables influentes.
+17. **Honnêteté** : admin → Administration → « Modèles d'IA (vision) » (source des données, métriques, badge DÉMO) et « Modules simulés ».

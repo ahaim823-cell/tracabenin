@@ -1,0 +1,874 @@
+{
+ "version": 1,
+ "avertissement_traductions": "Réponses fon et yoruba provisoires : à faire relire par des locuteurs (A7.e1).",
+ "entrees": [
+  {
+   "id": "inscription",
+   "categorie": "demarches",
+   "questions": {
+    "fr": [
+     "Comment m'inscrire ?",
+     "Créer un compte",
+     "Je veux m'enregistrer sur TraçaBénin"
+    ],
+    "en": [
+     "How do I sign up?",
+     "Create an account",
+     "How to register"
+    ],
+    "fon": [
+     "Nɛ̌ un na wlán nyikɔ ce gbɔn ?",
+     "inscription nyikɔ"
+    ],
+    "yo": [
+     "Báwo ni mo ṣe lè forúkọ sílẹ̀?",
+     "forúkọ sílẹ̀"
+    ]
+   },
+   "reponses": {
+    "fr": "Touchez « S'inscrire », saisissez votre numéro de téléphone, votre nom et votre commune, puis le code reçu par SMS. Votre coopérative peut aussi vous inscrire.",
+    "en": "Tap “Sign up”, enter your phone number, name and municipality, then the code received by SMS. Your cooperative can also register you.",
+    "fon": "Zìn « S'inscrire » jí, wlán nɔ́mɛ̀lò telefɔnu towe tɔn, nyikɔ towe kpo tò towe kpo, bo wlán kɔ́dù e a mɔ ɖò SMS mɛ é. Kooperativu towe sixu wlán nyikɔ towe lɔ ǎ.",
+    "yo": "Tẹ « S'inscrire », kọ nọ́ńbà fóònù rẹ, orúkọ rẹ àti ìlú rẹ, lẹ́yìn náà kọ kóòdù tí o gbà nínú SMS. Ẹgbẹ́ alájọṣepọ̀ rẹ náà lè forúkọ rẹ sílẹ̀."
+   }
+  },
+  {
+   "id": "otp",
+   "categorie": "demarches",
+   "questions": {
+    "fr": [
+     "Je n'ai pas reçu le code SMS",
+     "Le code ne marche pas",
+     "code OTP"
+    ],
+    "en": [
+     "I did not receive the SMS code",
+     "The code does not work",
+     "OTP code"
+    ],
+    "fon": [
+     "kɔ́dù SMS wá ǎ"
+    ],
+    "yo": [
+     "Kóòdù SMS kò dé"
+    ]
+   },
+   "reponses": {
+    "fr": "Le code est valable 5 minutes. Vous pouvez en demander 3 par tranche de 10 minutes. Vérifiez votre numéro, puis touchez « Recevoir un code » à nouveau.",
+    "en": "The code is valid for 5 minutes. You can request 3 codes every 10 minutes. Check your number, then tap “Receive a code” again.",
+    "fon": "Kɔ́dù ɔ nɔ wà azɔ̌ ɖò minuti 5 mɛ. A sixu byɔ́ kɔ́dù atɔn ɖò minuti 10 mɛ. Kpɔ́n nɔ́mɛ̀lò towe, bo zìn « Recevoir un code » jí ɖevo.",
+    "yo": "Kóòdù náà wà fún ìṣẹ́jú 5. O lè béèrè kóòdù mẹ́ta láàrin ìṣẹ́jú 10. Ṣàyẹ̀wò nọ́ńbà rẹ, kí o sì tẹ « Recevoir un code » lẹ́ẹ̀kan sí i."
+   }
+  },
+  {
+   "id": "verifier_produit",
+   "categorie": "consommateur",
+   "questions": {
+    "fr": [
+     "Comment vérifier un produit ?",
+     "Comment lire le QR code ?",
+     "Ce produit est-il authentique ?"
+    ],
+    "en": [
+     "How do I check a product?",
+     "How do I scan the QR code?",
+     "Is this product genuine?"
+    ],
+    "fon": [
+     "QR code",
+     "nǔ ɔ jɛ nugbǒ à ?"
+    ],
+    "yo": [
+     "Báwo ni mo ṣe lè ṣàyẹ̀wò ọjà?",
+     "QR code"
+    ]
+   },
+   "reponses": {
+    "fr": "Scannez le QR code de l'étiquette ou saisissez le code du lot (TB-…) dans « Vérifier un produit ». Un feu vert indique que l'historique correspond à l'empreinte enregistrée sur la blockchain.",
+    "en": "Scan the label's QR code or type the lot code (TB-…) in “Check a product”. A green light means the history matches the fingerprint recorded on the blockchain.",
+    "fon": "Scan QR code ɖé ɖò etikɛti ɔ jí, alǒ wlán kɔ́dù lɔ̀tu ɔ tɔn (TB-…) ɖò « Vérifier un produit » mɛ. Ayixa wewe ɖɔ tan ɔ jɛ nugbǒ.",
+    "yo": "Ṣe àyẹ̀wò QR code orí àmì náà, tàbí kọ kóòdù ẹrù náà (TB-…) sí « Vérifier un produit ». Iná aláwọ̀ ewé túmọ̀ sí pé ìtàn ẹrù náà jẹ́ òótọ́."
+   }
+  },
+  {
+   "id": "creer_lot",
+   "categorie": "producteur",
+   "questions": {
+    "fr": [
+     "Comment créer un lot ?",
+     "Déclarer un lot",
+     "Faire un lot avec ma récolte"
+    ],
+    "en": [
+     "How do I create a lot?",
+     "Declare a lot",
+     "Make a lot from my harvest"
+    ],
+    "fon": [
+     "lɔ̀tu",
+     "Nɛ̌ un na blo lɔ̀tu gbɔn ?"
+    ],
+    "yo": [
+     "Báwo ni mo ṣe lè ṣe ẹrù (lot)?"
+    ]
+   },
+   "reponses": {
+    "fr": "Déclarez d'abord votre récolte sur la parcelle, puis ouvrez « Lots » → « Nouveau lot », choisissez la ou les parcelles et la quantité. Le lot reçoit un code TB-… et un QR à imprimer.",
+    "en": "First declare your harvest on the plot, then open “Lots” → “New lot”, choose the plot(s) and the quantity. The lot gets a TB-… code and a QR label to print.",
+    "fon": "Ðò nukɔn ɔ, wlán jinkún towe ɖò glexwé ɔ jí, bo yì « Lots » → « Nouveau lot », sɔ́ glexwé ɔ kpo kilo nabi kpo. Lɔ̀tu ɔ na mɔ kɔ́dù TB-… ɖé kpo QR ɖé kpo.",
+    "yo": "Kọ́kọ́ kọ ìkórè rẹ sórí oko náà, lẹ́yìn náà ṣí « Lots » → « Nouveau lot », yan oko àti iye kílò. Ẹrù náà yóò gba kóòdù TB-… àti QR."
+   }
+  },
+  {
+   "id": "grade_anacarde",
+   "categorie": "qualite",
+   "questions": {
+    "fr": [
+     "Quelles sont les normes de qualité de l'anacarde ?",
+     "Qu'est-ce que le KOR ?",
+     "grade A anacarde"
+    ],
+    "en": [
+     "What are the cashew quality standards?",
+     "What is KOR?",
+     "cashew grade A"
+    ],
+    "fon": [
+     "kaju grade",
+     "anacarde KOR"
+    ],
+    "yo": [
+     "Ìdíwọ̀n dídára kaṣú",
+     "kaṣú grade"
+    ]
+   },
+   "reponses": {
+    "fr": "Grade A : KOR ≥ 48 lbs (rendement en amande pour 80 kg), humidité ≤ 8 %, défauts ≤ 5 %. Grade B : KOR ≥ 44 lbs, humidité ≤ 10 %, défauts ≤ 10 %. Sinon grade C. Une photo de l'échantillon donne une estimation dans « Analyse qualité ».",
+    "en": "Grade A: KOR ≥ 48 lbs (kernel output per 80 kg), moisture ≤ 8%, defects ≤ 5%. Grade B: KOR ≥ 44 lbs, moisture ≤ 10%, defects ≤ 10%. Otherwise grade C. A photo of the sample gives an estimate in “Quality analysis”.",
+    "fon": "Grade A : KOR ≥ 48 lbs, sìn ≤ 8 %, nǔ gblégblé ≤ 5 %. Grade B : KOR ≥ 44 lbs, sìn ≤ 10 %, nǔ gblégblé ≤ 10 %. Enyi mɔ̌ ǎ ɔ, grade C. Ðè foto ɖé ɖò « Analyse qualité » mɛ.",
+    "yo": "Grade A: KOR ≥ 48 lbs, omi ≤ 8 %, àbùkù ≤ 5 %. Grade B: KOR ≥ 44 lbs, omi ≤ 10 %, àbùkù ≤ 10 %. Bí bẹ́ẹ̀ kọ́, grade C. Ya fọ́tò nínú « Analyse qualité »."
+   }
+  },
+  {
+   "id": "humidite",
+   "categorie": "qualite",
+   "questions": {
+    "fr": [
+     "Quel taux d'humidité pour vendre ?",
+     "Comment sécher les noix ?",
+     "humidité des noix de cajou"
+    ],
+    "en": [
+     "What moisture level to sell?",
+     "How to dry the nuts?",
+     "cashew moisture"
+    ],
+    "fon": [
+     "sìn ɖò kaju mɛ",
+     "humidité"
+    ],
+    "yo": [
+     "omi inú kaṣú",
+     "gbígbẹ kaṣú"
+    ]
+   },
+   "reponses": {
+    "fr": "Séchez les noix au soleil sur une bâche 2 à 3 jours, en les retournant, jusqu'à 8 % d'humidité (anacarde). Soja : 13 % au plus ; amandes de karité : 7 % au plus.",
+    "en": "Dry the nuts in the sun on a tarpaulin for 2 to 3 days, turning them, down to 8% moisture (cashew). Soybean: 13% at most; shea kernels: 7% at most.",
+    "fon": "Sìn kaju ɔ ɖò hwesivɔ́ mɛ ɖò bàshi jí azǎn 2 jɛ 3, bo nɔ lilɛ́ yě, kaka sìn ɔ na jɛ 8 %. Soja : 13 % ; limú : 7 %.",
+    "yo": "Sá èso kaṣú sínú oòrùn lórí aṣọ fún ọjọ́ 2 sí 3, máa yí wọn padà, títí omi yóò fi dín sí 8 %. Sóyà: 13 %; òrí: 7 %."
+   }
+  },
+  {
+   "id": "prix",
+   "categorie": "marche",
+   "questions": {
+    "fr": [
+     "Quel est le prix de l'anacarde ?",
+     "prix du soja",
+     "Combien coûte le kilo ?"
+    ],
+    "en": [
+     "What is the cashew price?",
+     "soybean price",
+     "How much per kilo?"
+    ],
+    "fon": [
+     "akwɛ kaju",
+     "prix"
+    ],
+    "yo": [
+     "iye owó kaṣú",
+     "owó"
+    ]
+   },
+   "reponses": {
+    "fr": "Le prix plancher bord-champ de l'anacarde est fixé chaque campagne par le gouvernement : consultez les annonces officielles. La page « Prévisions » montre une tendance des prix et le mois de vente conseillé (séries [DÉMO], indicatives).",
+    "en": "The cashew farm-gate floor price is set each season by the government: check the official announcements. The “Forecasts” page shows a price trend and the advised selling month ([DEMO] series, indicative).",
+    "fon": "Akwɛ kaju tɔn ɔ, gǎn lɛ wɛ nɔ ɖó ɖò xwè ɖokpo ɖokpo mɛ. Kpɔ́n « Prévisions » bo mɔ sun e mɛ a sixu sà é (DÉMO).",
+    "yo": "Ìjọba ló ń fi iye owó kaṣú lélẹ̀ ní ọdọọdún. Wo « Prévisions » láti rí oṣù tí ó dára láti tà (DÉMO)."
+   }
+  },
+  {
+   "id": "eudr",
+   "categorie": "export",
+   "questions": {
+    "fr": [
+     "Qu'est-ce que l'EUDR ?",
+     "règlement européen déforestation",
+     "Puis-je vendre en Europe ?"
+    ],
+    "en": [
+     "What is EUDR?",
+     "European deforestation regulation",
+     "Can I sell to Europe?"
+    ],
+    "fon": [
+     "EUDR",
+     "zungbo"
+    ],
+    "yo": [
+     "EUDR",
+     "igbó"
+    ]
+   },
+   "reponses": {
+    "fr": "Le règlement européen EUDR interdit d'importer des produits issus de terres déboisées après le 31/12/2020. TraçaBénin compare le couvert végétal de 2020 et actuel de chaque parcelle (imagerie SIMULÉE en démonstration) et affiche son statut.",
+    "en": "The EU EUDR regulation bans products from land deforested after 31/12/2020. TraçaBénin compares each plot's 2020 and current vegetation cover (SIMULATED imagery in this demo) and shows its status.",
+    "fon": "Sɛ́n Eurǒpu tɔn EUDR glɔ́n nǔ e jɛ ayikúngban e jí è ko gbà zungbo ɖó sín 31/12/2020 é. TraçaBénin nɔ kpɔ́n glexwé ɖokpo ɖokpo.",
+    "yo": "Òfin EUDR ti Yúróòpù kò gba ọjà láti ilẹ̀ tí wọ́n gé igbó rẹ̀ lẹ́yìn 31/12/2020. TraçaBénin ń ṣàyẹ̀wò oko kọ̀ọ̀kan."
+   }
+  },
+  {
+   "id": "bio",
+   "categorie": "certification",
+   "questions": {
+    "fr": [
+     "Comment devenir bio ?",
+     "certification biologique",
+     "agriculture biologique"
+    ],
+    "en": [
+     "How do I become organic?",
+     "organic certification",
+     "organic farming"
+    ],
+    "fon": [],
+    "yo": []
+   },
+   "reponses": {
+    "fr": "Déclarez la parcelle « en conversion » : aucun produit chimique de synthèse pendant la conversion (en général 3 ans pour les cultures pérennes), notez chaque traitement et pratique dans l'application, puis demandez l'audit d'un organisme certificateur.",
+    "en": "Declare the plot “in conversion”: no synthetic chemicals during conversion (usually 3 years for perennial crops), record every treatment and practice in the app, then request an audit from a certification body."
+   }
+  },
+  {
+   "id": "documents_export",
+   "categorie": "export",
+   "questions": {
+    "fr": [
+     "Quels documents pour exporter ?",
+     "certificat d'origine",
+     "certificat phytosanitaire"
+    ],
+    "en": [
+     "Which documents to export?",
+     "certificate of origin",
+     "phytosanitary certificate"
+    ],
+    "fon": [],
+    "yo": []
+   },
+   "reponses": {
+    "fr": "En général : certificat d'origine, certificat phytosanitaire, certificat de qualité et liste de colisage, selon le pays d'arrivée. TraçaBénin préparera des modèles pré-remplis (phase P4) ; les documents officiels restent délivrés par les administrations.",
+    "en": "Usually: certificate of origin, phytosanitary certificate, quality certificate and packing list, depending on the destination. TraçaBénin will prepare pre-filled drafts (phase P4); official documents are still issued by the authorities."
+   }
+  },
+  {
+   "id": "cooperative",
+   "categorie": "demarches",
+   "questions": {
+    "fr": [
+     "Comment adhérer à une coopérative ?",
+     "rejoindre une coopérative",
+     "ma coopérative"
+    ],
+    "en": [
+     "How do I join a cooperative?",
+     "join a cooperative",
+     "my cooperative"
+    ],
+    "fon": [
+     "kooperativu"
+    ],
+    "yo": [
+     "ẹgbẹ́ alájọṣepọ̀"
+    ]
+   },
+   "reponses": {
+    "fr": "Demandez l'adhésion depuis votre profil, ou rendez-vous auprès de la coopérative de votre commune : son gestionnaire valide l'adhésion dans l'application.",
+    "en": "Request membership from your profile, or visit the cooperative of your municipality: its manager approves the membership in the app.",
+    "fon": "Byɔ́ ɖò profil towe mɛ, alǒ yì kooperativu tò towe tɔn gɔ́n : gǎn tɔn na kpɔ́n bo yí.",
+    "yo": "Béèrè láti inú profil rẹ, tàbí lọ sí ẹgbẹ́ alájọṣepọ̀ ìlú rẹ: olùdarí rẹ̀ yóò fọwọ́ sí i."
+   }
+  },
+  {
+   "id": "parcelle",
+   "categorie": "producteur",
+   "questions": {
+    "fr": [
+     "Comment enregistrer ma parcelle ?",
+     "relever mon champ",
+     "superficie de mon champ"
+    ],
+    "en": [
+     "How do I register my plot?",
+     "map my field",
+     "area of my field"
+    ],
+    "fon": [
+     "glexwé",
+     "agblè"
+    ],
+    "yo": [
+     "oko mi",
+     "ìwọ̀n oko"
+    ]
+   },
+   "reponses": {
+    "fr": "Ouvrez « Mes parcelles » → « Nouvelle parcelle », puis faites le tour du champ en touchant « Ajouter ma position » à chaque coin. La superficie est calculée automatiquement.",
+    "en": "Open “My plots” → “New plot”, then walk around the field tapping “Add my position” at each corner. The area is computed automatically.",
+    "fon": "Yì « Mes parcelles » → « Nouvelle parcelle », bo lɛ́ kɔ glexwé ɔ, bo nɔ zìn « Ajouter ma position » ɖò akpáxwé ɖokpo ɖokpo. È na lɛ́n gaa tɔn.",
+    "yo": "Ṣí « Mes parcelles » → « Nouvelle parcelle », kí o rìn yí oko náà ká, kí o tẹ « Ajouter ma position » ní igun kọ̀ọ̀kan. Ìwọ̀n oko yóò jáde fúnra rẹ̀."
+   }
+  },
+  {
+   "id": "pesticide",
+   "categorie": "agronomie",
+   "questions": {
+    "fr": [
+     "Quand récolter après un traitement ?",
+     "délai avant récolte pesticide",
+     "traitement chimique"
+    ],
+    "en": [
+     "When can I harvest after spraying?",
+     "pre-harvest interval",
+     "chemical treatment"
+    ],
+    "fon": [
+     "amasin",
+     "pesticide"
+    ],
+    "yo": [
+     "oògùn kòkòrò",
+     "pesticide"
+    ]
+   },
+   "reponses": {
+    "fr": "Respectez le délai avant récolte indiqué sur l'emballage (souvent 7 à 21 jours). Saisissez le traitement dans l'application : elle vous rappelle la date à partir de laquelle la récolte est autorisée.",
+    "en": "Respect the pre-harvest interval on the label (often 7 to 21 days). Record the treatment in the app: it reminds you of the date from which harvesting is allowed.",
+    "fon": "Nɔ kpɔ́n azǎn e è wlán ɖò amasin ɔ jí é (azǎn 7 jɛ 21). Wlán amasin ɔ ɖò app ɔ mɛ : é na flín we azǎn e gbè a na kún é.",
+    "yo": "Tẹ̀lé iye ọjọ́ tí a kọ sórí oògùn náà (ọjọ́ 7 sí 21). Kọ oògùn náà sínú áàpù: yóò rán ọ létí ọjọ́ tí o lè kórè."
+   }
+  },
+  {
+   "id": "paiement",
+   "categorie": "marche",
+   "questions": {
+    "fr": [
+     "Comment suis-je payé ?",
+     "paiement mobile money",
+     "séquestre"
+    ],
+    "en": [
+     "How do I get paid?",
+     "mobile money payment",
+     "escrow"
+    ],
+    "fon": [
+     "akwɛ",
+     "mobile money"
+    ],
+    "yo": [
+     "owó sísan",
+     "mobile money"
+    ]
+   },
+   "reponses": {
+    "fr": "L'acheteur dépose le montant dans un séquestre ; l'argent est libéré automatiquement quand la livraison est confirmée et enregistrée. Mobile money (MTN, Moov, Celtiis) : SIMULÉ dans cette démonstration.",
+    "en": "The buyer deposits the amount in escrow; the money is released automatically when delivery is confirmed and recorded. Mobile money (MTN, Moov, Celtiis): SIMULATED in this demo.",
+    "fon": "Mɛ e xɔ̀ nǔ ɔ é nɔ ɖó akwɛ ɔ ɖò fí ɖé ; è nɔ sú we hwenu e nǔ ɔ wá tan é. Mobile money : SIMULÉ.",
+    "yo": "Olùrà ń fi owó sí ibi ìpamọ́ (séquestre); owó náà yóò jáde nígbà tí ọjà bá dé. Mobile money: SIMULÉ."
+   }
+  },
+  {
+   "id": "credit",
+   "categorie": "financement",
+   "questions": {
+    "fr": [
+     "Comment obtenir un crédit ?",
+     "score de crédit",
+     "prêt pour producteur"
+    ],
+    "en": [
+     "How do I get a loan?",
+     "credit score",
+     "farmer loan"
+    ],
+    "fon": [
+     "kredi",
+     "akwɛ hun"
+    ],
+    "yo": [
+     "kirẹ́dìtì",
+     "owó yíyá"
+    ]
+   },
+   "reponses": {
+    "fr": "Votre score de crédit (DÉMO) tient compte de votre superficie, ancienneté, conformité, livraisons et anomalies. Il n'est partagé avec une banque que si vous donnez votre consentement, révocable à tout moment.",
+    "en": "Your credit score (DEMO) uses your area, seniority, compliance, deliveries and anomalies. It is shared with a bank only with your consent, which you can withdraw at any time.",
+    "fon": "Kredi score towe (DÉMO) nɔ kpɔ́n glexwé towe, xwè e a ko ɖò kooperativu mɛ é, kpo nǔ ɖevo lɛ kpo. È ma na ɖè ɖó banku ǎ, enyi a yí gbè ǎ.",
+    "yo": "Ìwọ̀n kirẹ́dìtì rẹ (DÉMO) ń wo oko rẹ, ọdún rẹ nínú ẹgbẹ́, àti ìfijiṣẹ́ rẹ. A kò ní fi hàn ilé ìfowópamọ́ láìsí àṣẹ rẹ."
+   }
+  },
+  {
+   "id": "blockchain",
+   "categorie": "technique",
+   "questions": {
+    "fr": [
+     "À quoi sert la blockchain ?",
+     "Pourquoi la blockchain ?",
+     "empreinte blockchain"
+    ],
+    "en": [
+     "What is the blockchain for?",
+     "Why blockchain?",
+     "blockchain fingerprint"
+    ],
+    "fon": [
+     "blockchain"
+    ],
+    "yo": [
+     "blockchain"
+    ]
+   },
+   "reponses": {
+    "fr": "Chaque étape d'un lot produit une empreinte (hachage) enregistrée sur la blockchain : personne ne peut ensuite modifier l'historique sans que la vérification passe au rouge. Aucune donnée personnelle n'y est écrite.",
+    "en": "Every step of a lot produces a fingerprint (hash) recorded on the blockchain: nobody can then alter the history without the check turning red. No personal data is written there.",
+    "fon": "Afɔ ɖokpo ɖokpo lɔ̀tu ɔ tɔn nɔ ɖó alɔ̌ ɖé ɖò blockchain jí : mɛ ɖebǔ sixu diɖɛ ǎ. Nǔ e ɖò gbɛ̀ towe mɛ é ɖebǔ ɖò fínɛ́ ǎ.",
+    "yo": "Ìgbésẹ̀ kọ̀ọ̀kan ẹrù ń fi àmì sílẹ̀ lórí blockchain: kò sí ẹni tí ó lè yí ìtàn padà láìjẹ́ pé a rí i. Kò sí ìwífún ara ẹni níbẹ̀."
+   }
+  },
+  {
+   "id": "donnees",
+   "categorie": "technique",
+   "questions": {
+    "fr": [
+     "Qui voit mes données ?",
+     "confidentialité",
+     "mon numéro de téléphone est-il public ?"
+    ],
+    "en": [
+     "Who can see my data?",
+     "privacy",
+     "is my phone number public?"
+    ],
+    "fon": [],
+    "yo": []
+   },
+   "reponses": {
+    "fr": "Votre numéro est chiffré et n'est jamais affiché publiquement. La page de scan ne montre que la commune, la zone (à environ 1 km près) et l'histoire du lot. Votre coopérative et les autorités voient les données utiles à leur rôle.",
+    "en": "Your number is encrypted and never shown publicly. The scan page only shows the municipality, the area (to about 1 km) and the lot's story. Your cooperative and the authorities see the data needed for their role."
+   }
+  },
+  {
+   "id": "stockage",
+   "categorie": "agronomie",
+   "questions": {
+    "fr": [
+     "Comment bien stocker les noix ?",
+     "stockage anacarde",
+     "éviter les moisissures"
+    ],
+    "en": [
+     "How to store the nuts?",
+     "cashew storage",
+     "avoid mould"
+    ],
+    "fon": [
+     "Nɛ̌ un na ɖó kaju gbɔn ?"
+    ],
+    "yo": [
+     "Báwo ni mo ṣe lè tọ́jú kaṣú?"
+    ]
+   },
+   "reponses": {
+    "fr": "Stockez les noix bien sèches en sacs de jute, sur des palettes, dans un magasin aéré, à l'abri de la pluie et loin des produits chimiques. Contrôlez l'humidité chaque mois.",
+    "en": "Store well-dried nuts in jute bags, on pallets, in a ventilated warehouse, away from rain and chemicals. Check moisture every month.",
+    "fon": "Ðó kaju e xú ganji é ɖò akpɔ jute mɛ, ɖò atín jí, ɖò xɔ e mɛ jɔhɔn nɔ byɔ́ é mɛ, bo nɔ kpɔ́n sìn ɔ sun ɖokpo ɖokpo.",
+    "yo": "Tọ́jú èso tí ó gbẹ dáadáa sínú àpò jute, lórí pákó, nínú ilé tí afẹ́fẹ́ ń wọ̀, kúrò lọ́dọ̀ òjò."
+   }
+  },
+  {
+   "id": "maladies",
+   "categorie": "agronomie",
+   "questions": {
+    "fr": [
+     "Mes feuilles ont des taches",
+     "maladie de l'anacardier",
+     "anthracnose"
+    ],
+    "en": [
+     "My leaves have spots",
+     "cashew tree disease",
+     "anthracnose"
+    ],
+    "fon": [
+     "ama",
+     "azɔn ati"
+    ],
+    "yo": [
+     "àrùn igi kaṣú",
+     "ewé"
+    ]
+   },
+   "reponses": {
+    "fr": "Prenez une photo d'une feuille dans « Analyse qualité » → « Maladie des feuilles » : le modèle reconnaît l'anthracnose, la gommose, la mineuse et la rouille rouge. Confirmez toujours avec un conseiller agricole avant de traiter.",
+    "en": "Take a photo of a leaf in “Quality analysis” → “Leaf disease”: the model recognises anthracnose, gummosis, leaf miner and red rust. Always confirm with an extension officer before treating.",
+    "fon": "Ðè foto ama ɖokpo tɔn ɖò « Analyse qualité » mɛ : é na ɖɔ azɔn e ɖò ati ɔ jí é. Kanbyɔ́ mɛ e nyɔ́ agbletɔ́ azɔ̌ é ɖò nukɔn.",
+    "yo": "Ya fọ́tò ewé kan nínú « Analyse qualité »: yóò dá àrùn igi náà mọ̀. Bá olùdámọ̀ràn àgbẹ̀ sọ̀rọ̀ kí o tó lo oògùn."
+   }
+  },
+  {
+   "id": "ananas_froid",
+   "categorie": "qualite",
+   "questions": {
+    "fr": [
+     "Comment transporter les ananas ?",
+     "chaîne du froid ananas",
+     "température ananas"
+    ],
+    "en": [
+     "How to transport pineapples?",
+     "pineapple cold chain",
+     "pineapple temperature"
+    ],
+    "fon": [],
+    "yo": []
+   },
+   "reponses": {
+    "fr": "Gardez les ananas sous 12 °C du conditionnement à l'export. Une alerte est levée si la température dépasse 12 °C plus de 30 minutes (capteurs SIMULÉS en démonstration).",
+    "en": "Keep pineapples below 12 °C from packing to export. An alert is raised if the temperature exceeds 12 °C for more than 30 minutes (SIMULATED sensors in this demo)."
+   }
+  },
+  {
+   "id": "soja_qualite",
+   "categorie": "qualite",
+   "questions": {
+    "fr": [
+     "Normes de qualité du soja",
+     "grade du soja",
+     "impuretés soja"
+    ],
+    "en": [
+     "Soybean quality standards",
+     "soybean grade",
+     "soybean impurities"
+    ],
+    "fon": [],
+    "yo": []
+   },
+   "reponses": {
+    "fr": "Soja grade A : humidité ≤ 13 % et défauts (grains cassés, impuretés) ≤ 2 % ; grade B : humidité ≤ 14 % et défauts ≤ 5 %. Vannez et triez avant la vente.",
+    "en": "Soybean grade A: moisture ≤ 13% and defects (broken grains, impurities) ≤ 2%; grade B: moisture ≤ 14% and defects ≤ 5%. Winnow and sort before selling."
+   }
+  },
+  {
+   "id": "karite_qualite",
+   "categorie": "qualite",
+   "questions": {
+    "fr": [
+     "Normes de qualité du karité",
+     "amandes de karité",
+     "beurre de karité qualité"
+    ],
+    "en": [
+     "Shea quality standards",
+     "shea kernels",
+     "shea butter quality"
+    ],
+    "fon": [],
+    "yo": []
+   },
+   "reponses": {
+    "fr": "Amandes de karité grade A : humidité ≤ 7 %, défauts ≤ 5 %, matière grasse ≥ 45 %. Bouillez puis séchez les amandes à l'abri de la fumée pour limiter l'acidité.",
+    "en": "Shea kernels grade A: moisture ≤ 7%, defects ≤ 5%, fat content ≥ 45%. Boil then dry the kernels away from smoke to limit acidity."
+   }
+  },
+  {
+   "id": "alerte_deviation",
+   "categorie": "logistique",
+   "questions": {
+    "fr": [
+     "Que signifie une alerte de déviation ?",
+     "le camion a dévié",
+     "alerte itinéraire"
+    ],
+    "en": [
+     "What does a deviation alert mean?",
+     "the truck deviated",
+     "route alert"
+    ],
+    "fon": [],
+    "yo": []
+   },
+   "reponses": {
+    "fr": "Une alerte de déviation signale qu'une position GPS du véhicule est à plus de 5 km de l'itinéraire prévu. Contactez le transporteur et vérifiez les scellés à l'arrivée.",
+    "en": "A deviation alert means a GPS position of the vehicle is more than 5 km from the planned route. Contact the carrier and check the seals on arrival."
+   }
+  },
+  {
+   "id": "rappel",
+   "categorie": "logistique",
+   "questions": {
+    "fr": [
+     "Qu'est-ce qu'un rappel de lot ?",
+     "rappel produit",
+     "lot rappelé"
+    ],
+    "en": [
+     "What is a lot recall?",
+     "product recall",
+     "recalled lot"
+    ],
+    "fon": [],
+    "yo": []
+   },
+   "reponses": {
+    "fr": "Un rappel bloque un lot jugé dangereux ou non conforme, ainsi que les lots qui en proviennent ; tous les détenteurs sont prévenus. La page de scan affiche alors un avertissement.",
+    "en": "A recall blocks a lot found dangerous or non-compliant, and the lots derived from it; all holders are notified. The scan page then shows a warning."
+   }
+  },
+  {
+   "id": "hors_ligne",
+   "categorie": "technique",
+   "questions": {
+    "fr": [
+     "L'application marche-t-elle sans internet ?",
+     "hors ligne",
+     "pas de réseau"
+    ],
+    "en": [
+     "Does the app work offline?",
+     "offline",
+     "no network"
+    ],
+    "fon": [],
+    "yo": []
+   },
+   "reponses": {
+    "fr": "Le mode hors ligne (saisie sans réseau puis synchronisation) est prévu dans la dernière phase du projet. En attendant, une connexion est nécessaire pour enregistrer.",
+    "en": "Offline mode (entry without network, then synchronisation) is planned for the final phase of the project. Until then, a connection is needed to save."
+   }
+  },
+  {
+   "id": "langue",
+   "categorie": "technique",
+   "questions": {
+    "fr": [
+     "Comment changer de langue ?",
+     "parler fon",
+     "yoruba"
+    ],
+    "en": [
+     "How do I change the language?",
+     "speak Fon",
+     "Yoruba"
+    ],
+    "fon": [
+     "fɔngbe",
+     "gbè"
+    ],
+    "yo": [
+     "èdè Yorùbá",
+     "èdè"
+    ]
+   },
+   "reponses": {
+    "fr": "Touchez le choix de langue en haut de l'écran : français, anglais, fon ou yoruba. Les traductions fon et yoruba sont provisoires et en cours de relecture.",
+    "en": "Tap the language selector at the top of the screen: French, English, Fon or Yoruba. The Fon and Yoruba translations are provisional and being reviewed.",
+    "fon": "Zìn gbè e ɖò aga ɔ jí : flansegbe, glɛ̌sigbe, fɔngbe alǒ yorubagbe. Fɔngbe kpo yorubagbe kpo ɖò gbɔn ǎ jɛ̌ ; è ɖò kpɔ́n wɛ.",
+    "yo": "Tẹ ibi èdè lókè ojú-ìwé: Faransé, Gẹ̀ẹ́sì, Fọ̀n tàbí Yorùbá. Ìtumọ̀ Fọ̀n àti Yorùbá kò tíì parí."
+   }
+  },
+  {
+   "id": "contact",
+   "categorie": "demarches",
+   "questions": {
+    "fr": [
+     "Comment contacter un conseiller ?",
+     "j'ai besoin d'aide",
+     "parler à quelqu'un"
+    ],
+    "en": [
+     "How do I contact an adviser?",
+     "I need help",
+     "talk to someone"
+    ],
+    "fon": [
+     "alɔdó",
+     "ylɔ́"
+    ],
+    "yo": [
+     "ìrànlọ́wọ́",
+     "mo nílò ìrànlọ́wọ́"
+    ]
+   },
+   "reponses": {
+    "fr": "Contactez le gestionnaire de votre coopérative ou le conseiller agricole de votre commune. La messagerie de l'application arrivera à la phase P6.",
+    "en": "Contact your cooperative's manager or your municipality's extension officer. In-app messaging arrives in phase P6.",
+    "fon": "Ylɔ́ gǎn kooperativu towe tɔn alǒ mɛ e nɔ ɖè ayixa nú agbletɔ́ lɛ ɖò tò towe mɛ é.",
+    "yo": "Pe olùdarí ẹgbẹ́ alájọṣepọ̀ rẹ tàbí olùdámọ̀ràn àgbẹ̀ ní ìlú rẹ."
+   }
+  },
+  {
+   "id": "meteo",
+   "categorie": "agronomie",
+   "questions": {
+    "fr": [
+     "Quel temps va-t-il faire ?",
+     "météo",
+     "pluie cette semaine"
+    ],
+    "en": [
+     "What will the weather be?",
+     "weather",
+     "rain this week"
+    ],
+    "fon": [
+     "jǐ",
+     "hwe"
+    ],
+    "yo": [
+     "ojú ọjọ́",
+     "òjò"
+    ]
+   },
+   "reponses": {
+    "fr": "La page « Prévisions » donne la météo à 7 jours de votre commune et les alertes (fortes pluies, chaleur, sécheresse). Météo SIMULÉE dans cette démonstration.",
+    "en": "The “Forecasts” page gives your municipality's 7-day weather and alerts (heavy rain, heat, drought). SIMULATED weather in this demo.",
+    "fon": "« Prévisions » nɔ ɖɔ jǐ kpo hwe kpo e na ɖò tò towe mɛ ɖò azǎn 7 e ja é mɛ é. SIMULÉ.",
+    "yo": "« Prévisions » ń sọ ojú ọjọ́ ọjọ́ méje fún ìlú rẹ: òjò, ooru, ọ̀gbẹlẹ̀. SIMULÉ."
+   }
+  },
+  {
+   "id": "periode_vente",
+   "categorie": "marche",
+   "questions": {
+    "fr": [
+     "Quand vendre ma récolte ?",
+     "meilleur moment pour vendre",
+     "mois de vente"
+    ],
+    "en": [
+     "When should I sell my harvest?",
+     "best time to sell",
+     "selling month"
+    ],
+    "fon": [
+     "hwetɛnu un na sà",
+     "sà"
+    ],
+    "yo": [
+     "ìgbà wo ni kí n tà?",
+     "tà"
+    ]
+   },
+   "reponses": {
+    "fr": "La page « Prévisions » indique le mois où le prix prévu est le plus haut. Tenez compte du coût et des risques du stockage (humidité, moisissures) avant d'attendre.",
+    "en": "The “Forecasts” page shows the month with the highest forecast price. Weigh the cost and risks of storage (moisture, mould) before waiting.",
+    "fon": "« Prévisions » nɔ ɖɔ sun e mɛ akwɛ ɔ na ja kpo ɖò é. Lin nǔ ɖò akwɛ e a na zan bo ɖó jinkún ɔ é jí.",
+    "yo": "« Prévisions » ń fi oṣù tí iye owó yóò ga jù hàn. Ronú nípa ìnáwó ìpamọ́ kí o tó dúró."
+   }
+  },
+  {
+   "id": "anomalie",
+   "categorie": "technique",
+   "questions": {
+    "fr": [
+     "Pourquoi mon lot a une anomalie ?",
+     "anomalie détectée",
+     "fraude"
+    ],
+    "en": [
+     "Why does my lot have an anomaly?",
+     "anomaly detected",
+     "fraud"
+    ],
+    "fon": [],
+    "yo": []
+   },
+   "reponses": {
+    "fr": "Une anomalie signale une donnée inhabituelle (rendement très élevé, bilan matière négatif, détour, doublon). Elle n'est pas une accusation : un auditeur la vérifie, puis la confirme ou la rejette.",
+    "en": "An anomaly flags unusual data (very high yield, negative mass balance, detour, duplicate). It is not an accusation: an auditor checks it, then confirms or rejects it."
+   }
+  },
+  {
+   "id": "grade_photo",
+   "categorie": "qualite",
+   "questions": {
+    "fr": [
+     "Comment analyser la qualité avec une photo ?",
+     "photo de mes noix",
+     "analyse qualité"
+    ],
+    "en": [
+     "How do I check quality with a photo?",
+     "photo of my nuts",
+     "quality analysis"
+    ],
+    "fon": [],
+    "yo": []
+   },
+   "reponses": {
+    "fr": "Ouvrez « Analyse qualité », choisissez la filière, prenez en photo quelques noix sur un fond uni et bien éclairé, puis indiquez si possible l'humidité mesurée. Le grade A/B/C s'affiche avec les défauts détectés.",
+    "en": "Open “Quality analysis”, choose the value chain, photograph a few nuts on a plain, well-lit background, then enter the measured moisture if you can. Grade A/B/C is displayed with the detected defects."
+   }
+  },
+  {
+   "id": "salutation",
+   "categorie": "general",
+   "questions": {
+    "fr": [
+     "Bonjour",
+     "Salut",
+     "Bonsoir",
+     "Que sais-tu faire ?",
+     "aide"
+    ],
+    "en": [
+     "Hello",
+     "Hi",
+     "Good evening",
+     "What can you do?",
+     "help"
+    ],
+    "fon": [
+     "A fɔ̀n ganji à",
+     "kú dò"
+    ],
+    "yo": [
+     "Ẹ n lẹ́ o",
+     "Ẹ kú àárọ̀",
+     "Báwo ni"
+    ]
+   },
+   "reponses": {
+    "fr": "Bonjour ! Je réponds aux questions sur les démarches, la qualité, les prix, l'export et l'application. Pour connaître l'origine d'un produit, donnez-moi son code de lot (TB-…).",
+    "en": "Hello! I answer questions about procedures, quality, prices, export and the app. To know where a product comes from, give me its lot code (TB-…).",
+    "fon": "A fɔ̀n ganji à ! Un nɔ ɖɔ xósin nú kanbyɔ́ ɖò azɔ̌, nǔ ɖagbe, akwɛ kpo app ɔ kpo jí. Wlán kɔ́dù lɔ̀tu ɔ tɔn (TB-…) bo mɔ fí e é gosin é.",
+    "yo": "Ẹ n lẹ́ o! Mo ń dáhùn ìbéèrè nípa ìforúkọsílẹ̀, dídára ọjà, iye owó àti áàpù. Fún orísun ọjà, fún mi ní kóòdù ẹrù (TB-…)."
+   }
+  }
+ ]
+}

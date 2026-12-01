@@ -8,6 +8,7 @@ import { Alerte } from "../composants/Alerte";
 import { Bouton } from "../composants/Bouton";
 import { Liste } from "../composants/Champ";
 import { messageErreur } from "../composants/messageErreur";
+import { ScoresOrganisation } from "../composants/Ia";
 import { Page } from "../composants/Page";
 import { Etat, Pastille, Section, dateCourte } from "../composants/Ui";
 
@@ -55,6 +56,7 @@ export function Dossier() {
         </Pastille>
         {org.kyc_statut !== "verifie" && <p className="mt-2">{t("dossier.non_verifie")}</p>}
       </Section>
+      {org.type_acteur === "producteur" && <ScoresOrganisation organisationId={org.id} credit />}
       <Section titre={t("dossier.did")} icone="cle">
         <p className="text-sm text-encre/70">{t("dossier.did_aide")}</p>
         <p className="mt-2 font-mono text-sm break-all" data-testid="did">

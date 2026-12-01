@@ -6,7 +6,18 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-from app.api import acteurs, admin, auth, blockchain, logistique, lots, organisations, parcelles, production
+from app.api import (
+    acteurs,
+    admin,
+    auth,
+    blockchain,
+    ia,
+    logistique,
+    lots,
+    organisations,
+    parcelles,
+    production,
+)
 from app.core.config import parametres
 from app.core.erreurs import installer_gestionnaires
 from app.core.logs import configurer_logs
@@ -47,7 +58,7 @@ app.add_middleware(
 )
 installer_gestionnaires(app)
 
-for module in (auth, organisations, acteurs, parcelles, production, lots, logistique, blockchain, admin):
+for module in (auth, organisations, acteurs, parcelles, production, lots, logistique, blockchain, ia, admin):
     app.include_router(module.routeur, prefix=PREFIXE)
 
 

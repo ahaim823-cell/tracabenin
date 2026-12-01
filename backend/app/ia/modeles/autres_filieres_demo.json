@@ -1,0 +1,209 @@
+{
+  "nom": "autres_filieres_demo",
+  "titre": "Défauts ananas / soja / karité [DÉMO]",
+  "version": "autres_filieres_demo-mobilenetv3s-20261201",
+  "architecture": "MobileNetV3-Small (ImageNet, convolutions gelées) + tête 576→256→classes",
+  "classes": [
+    "ananas_meurtri",
+    "ananas_moisi",
+    "ananas_sain",
+    "karite_moisi",
+    "karite_parasite",
+    "karite_sain",
+    "soja_casse",
+    "soja_impuretes",
+    "soja_sain"
+  ],
+  "taille": 224,
+  "moyenne": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "ecart_type": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "source_donnees": "Images générées par ia/scripts/generer_images_demo.py (aucune donnée réelle)",
+  "demo": true,
+  "donnees": {
+    "fichiers": 1890,
+    "images_uniques": 1890,
+    "retenues_par_classe": {
+      "ananas_meurtri": 100,
+      "ananas_moisi": 100,
+      "ananas_sain": 100,
+      "karite_moisi": 100,
+      "karite_parasite": 100,
+      "karite_sain": 100,
+      "soja_casse": 100,
+      "soja_impuretes": 100,
+      "soja_sain": 100
+    }
+  },
+  "augmentation": "1 versions augmentées par image (fond, rotation, symétrie, luminosité, contraste)",
+  "metriques_test": {
+    "protocole": "validation croisée stratifiée en 5 plis sur 900 images uniques (sans doublon entre plis)",
+    "exactitude": 0.98,
+    "par_classe": {
+      "ananas_meurtri": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "ananas_moisi": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "ananas_sain": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "karite_moisi": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "support": 100
+      },
+      "karite_parasite": {
+        "precision": 1.0,
+        "rappel": 0.99,
+        "f1": 0.995,
+        "support": 100
+      },
+      "karite_sain": {
+        "precision": 0.9901,
+        "rappel": 1.0,
+        "f1": 0.995,
+        "support": 100
+      },
+      "soja_casse": {
+        "precision": 0.9706,
+        "rappel": 0.99,
+        "f1": 0.9802,
+        "support": 100
+      },
+      "soja_impuretes": {
+        "precision": 0.957,
+        "rappel": 0.89,
+        "f1": 0.9223,
+        "support": 100
+      },
+      "soja_sain": {
+        "precision": 0.9048,
+        "rappel": 0.95,
+        "f1": 0.9268,
+        "support": 100
+      }
+    },
+    "f1_macro": 0.9799,
+    "matrice_confusion": [
+      [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        99,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        99,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        89,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        4,
+        95
+      ]
+    ]
+  },
+  "duree_entrainement_s": 16490
+}

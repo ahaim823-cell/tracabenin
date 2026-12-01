@@ -13,7 +13,8 @@ API = "/api/v1"
 
 def test_seed_reduit_communes_lot_vedette_et_idempotence(client):
     with FabriqueSession() as s:
-        resultat = seeder(s, nb_producteurs=25)
+        # Données propres (sans les fraudes injectées, testées dans test_ia_anomalies.py)
+        resultat = seeder(s, nb_producteurs=25, fraudes=False)
         s.commit()
     assert resultat["deja_fait"] is False
     # 24 producteurs génériques × 2 parcelles + 2 parcelles vedettes
@@ -46,7 +47,7 @@ def test_seed_reduit_communes_lot_vedette_et_idempotence(client):
         assert "livraison" in types and types.count("transfert") == 4
         assert chainer([e.contenu_hache for e in evts])[-1] == vedette.hash_courant
         assert [e.horodatage for e in evts] == sorted(e.horodatage for e in evts)
-        # Aucune fausse alerte dans les données propres (les fraudes seront injectées au P7)
+        # Aucune fausse alerte dans les données propres
         assert s.scalar(select(func.count()).select_from(Alerte)) == 0
     # Idempotent
     with FabriqueSession() as s:

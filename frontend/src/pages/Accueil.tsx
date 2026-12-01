@@ -49,6 +49,9 @@ export function Accueil() {
         >
           {t("accueil.lot_vedette")}
         </Bouton>
+        <Bouton icone="bulle" variante="discret" onClick={() => naviguer("/assistant")}>
+          {t("accueil.assistant")}
+        </Bouton>
         <Bouton icone="entrer" onClick={() => naviguer("/connexion")}>
           {t("accueil.connexion")}
         </Bouton>

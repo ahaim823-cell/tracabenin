@@ -1,0 +1,134 @@
+{
+  "nom": "anacarde_amandes",
+  "titre": "Grade des amandes de cajou",
+  "version": "anacarde_amandes-mobilenetv3s-20261201",
+  "architecture": "MobileNetV3-Small (ImageNet, convolutions gelées) + tête 576→256→classes",
+  "classes": [
+    "240",
+    "Blackcashew",
+    "Rawcashew",
+    "SW",
+    "Split",
+    "White"
+  ],
+  "taille": 224,
+  "moyenne": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "ecart_type": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "source_donnees": "Kaggle muthumphil11/cashewnuts-datasets (« Cashewnuts Datasets »), licence CC0-1.0",
+  "demo": false,
+  "donnees": {
+    "fichiers": 7500,
+    "images_uniques": 93,
+    "retenues_par_classe": {
+      "240": 37,
+      "Blackcashew": 15,
+      "Rawcashew": 22,
+      "SW": 4,
+      "Split": 6,
+      "White": 9
+    }
+  },
+  "augmentation": "6 versions augmentées par image (fond, rotation, symétrie, luminosité, contraste)",
+  "metriques_test": {
+    "protocole": "validation croisée stratifiée en 4 plis sur 93 images uniques (sans doublon entre plis)",
+    "exactitude": 0.9355,
+    "par_classe": {
+      "240": {
+        "precision": 0.9474,
+        "rappel": 0.973,
+        "f1": 0.96,
+        "support": 37
+      },
+      "Blackcashew": {
+        "precision": 1.0,
+        "rappel": 0.8667,
+        "f1": 0.9286,
+        "support": 15
+      },
+      "Rawcashew": {
+        "precision": 0.9167,
+        "rappel": 1.0,
+        "f1": 0.9565,
+        "support": 22
+      },
+      "SW": {
+        "precision": 0.5,
+        "rappel": 0.5,
+        "f1": 0.5,
+        "support": 4
+      },
+      "Split": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "White": {
+        "precision": 1.0,
+        "rappel": 0.8889,
+        "f1": 0.9412,
+        "support": 9
+      }
+    },
+    "f1_macro": 0.881,
+    "matrice_confusion": [
+      [
+        36,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        13,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        22,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        8
+      ]
+    ]
+  },
+  "duree_entrainement_s": 4697
+}

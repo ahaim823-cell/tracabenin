@@ -565,3 +565,39 @@ def emettre_jeton_lot(session: Session, client: Client, lot: Lot, uri: str) -> J
     session.add(j)
     session.flush()
     return j
+
+
+def integrite_locale(session: Session, lot: Lot) -> bool:
+    """Contrôle local seul (sans blockchain) : la chaîne H_0 → H_n recalculée depuis les colonnes est intacte."""
+    h = H_0
+    for e, contenu in contenus_depuis_colonnes(session, lot):
+        h = hash_evenement(contenu, h)
+        if contenu != e.contenu_hache or h != e.hash:
+            return False
+    return h == lot.hash_courant
+
+
+def emettre_jeton_certification(
+    session: Session, client: Client, certification, empreinte_hex: str, uri: str
+) -> Jeton:
+    """Jeton ERC-721 de type Certification (enum 1) détenu par le titulaire ; empreinte = SHA-256 du certificat."""
+    adresses = assurer_deploiement(session, client)
+    org_id = certification.organisation_id or session.get(Lot, certification.lot_id).proprietaire_org_id
+    titulaire = session.get(Organisation, org_id)
+    destinataire = adresse_organisation(session, titulaire)
+    nft = client.contrat("CertificatNFT", adresses["CertificatNFT"])
+    recu = client.transaction(nft.functions.emettre(destinataire, 1, octets32(empreinte_hex), uri))
+    evenement = nft.events.JetonEmis().process_receipt(recu)[0]
+    j = Jeton(
+        type="certification",
+        token_id=evenement["args"]["tokenId"],
+        contrat=adresses["CertificatNFT"],
+        chain_id=client.chain_id,
+        objet_id=str(certification.id),
+        proprietaire=destinataire,
+        organisation_id=titulaire.id,
+        tx_hash=hex_tx(recu["transactionHash"]),
+    )
+    session.add(j)
+    session.flush()
+    return j

@@ -17,6 +17,18 @@ from app.modeles.chaine import (
     Transfert,
     Transport,
 )
+from app.modeles.conformite import (
+    AnalyseLabo,
+    Audit,
+    AvisProduit,
+    Certification,
+    DocumentExport,
+    EmpreinteCarbone,
+    NonConformite,
+    Notification,
+    Rappel,
+    Standard,
+)
 from app.modeles.filiere import Filiere, Parametre
 from app.modeles.ia import AnalyseQualite, Anomalie, Conversation, NdviMesure, Prevision, Score
 from app.modeles.identite import (
@@ -39,6 +51,16 @@ from app.modeles.production import (
 )
 
 __all__ = [
+    "AnalyseLabo",
+    "Audit",
+    "AvisProduit",
+    "Certification",
+    "DocumentExport",
+    "EmpreinteCarbone",
+    "NonConformite",
+    "Notification",
+    "Rappel",
+    "Standard",
     "AnalyseQualite",
     "Anomalie",
     "Conversation",

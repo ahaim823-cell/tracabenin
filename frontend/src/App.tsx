@@ -9,15 +9,21 @@ import { AnalyseQualite } from "./pages/AnalyseQualite";
 import { Anomalies } from "./pages/Anomalies";
 import { Assistant } from "./pages/Assistant";
 import { CarteParcelles } from "./pages/CarteParcelles";
+import { Certifications } from "./pages/Certifications";
 import { Connexion } from "./pages/Connexion";
 import { Dossier } from "./pages/Dossier";
 import { Inscription } from "./pages/Inscription";
 import { LotDetail } from "./pages/LotDetail";
 import { Lots } from "./pages/Lots";
 import { NouveauLot } from "./pages/NouveauLot";
+import { NonConformites } from "./pages/NonConformites";
+import { Notifications } from "./pages/Notifications";
 import { NouvelleParcelle } from "./pages/NouvelleParcelle";
+import { CertificatPublic, DocumentPublic, Passeport } from "./pages/PagesPubliques";
 import { ParcelleDetail } from "./pages/ParcelleDetail";
 import { Previsions } from "./pages/Previsions";
+import { RappelDetail, Rappels } from "./pages/Rappels";
+import { SaisieLabo } from "./pages/SaisieLabo";
 import { Scan } from "./pages/Scan";
 import { Verifier } from "./pages/Verifier";
 import { Parcelles } from "./pages/Parcelles";
@@ -45,6 +51,12 @@ const ECRANS: [string, () => ReactNode][] = [
   ["/ia/qualite", () => <AnalyseQualite />],
   ["/ia/anomalies", () => <Anomalies />],
   ["/ia/previsions", () => <Previsions />],
+  ["/certifications", () => <Certifications />],
+  ["/non-conformites", () => <NonConformites />],
+  ["/rappels", () => <Rappels />],
+  ["/rappels/:id", () => <RappelDetail />],
+  ["/notifications", () => <Notifications />],
+  ["/laboratoire", () => <SaisieLabo />],
 ];
 
 /** Route protégée : redirige vers la connexion si aucune session n'est ouverte. */
@@ -66,6 +78,9 @@ export function App() {
       <Route path="/scan/:code" element={<Scan />} />
       <Route path="/verifier" element={<Verifier />} />
       <Route path="/assistant" element={<Assistant />} />
+      <Route path="/document/:id" element={<DocumentPublic />} />
+      <Route path="/certificat/:id" element={<CertificatPublic />} />
+      <Route path="/passeport/:code" element={<Passeport />} />
       <Route
         path="/tableau"
         element={

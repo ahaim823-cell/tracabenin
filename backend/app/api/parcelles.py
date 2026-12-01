@@ -178,6 +178,9 @@ class ParcelleModification(BaseModel):
     date_conversion: date | None = None
     geojson: dict | None = None
     points_marche: list[tuple[float, float]] | None = None
+    # Agroforesterie et biodiversité (A13.2, A13.5)
+    arbres_par_ha: float | None = Field(default=None, ge=0, le=2000)
+    especes_arbres: list[str] | None = Field(default=None, max_length=30)
 
 
 class ParcelleSortie(BaseModel):
@@ -194,6 +197,8 @@ class ParcelleSortie(BaseModel):
     mode: str
     date_conversion: date | None
     methode_saisie: str
+    arbres_par_ha: float | None = None
+    especes_arbres: list[str] = []
     geojson: dict | None = None
 
 
@@ -212,6 +217,8 @@ def sortie_parcelle(session: Session, p: Parcelle, avec_geometrie: bool = True) 
         mode=p.mode,
         date_conversion=p.date_conversion,
         methode_saisie=p.methode_saisie,
+        arbres_par_ha=p.arbres_par_ha,
+        especes_arbres=list(p.especes_arbres or []),
         geojson=geojson(session, p.geom) if avec_geometrie else None,
     )
 

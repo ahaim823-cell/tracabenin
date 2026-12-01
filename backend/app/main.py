@@ -11,6 +11,7 @@ from app.api import (
     admin,
     auth,
     blockchain,
+    conformite,
     ia,
     logistique,
     lots,
@@ -58,7 +59,19 @@ app.add_middleware(
 )
 installer_gestionnaires(app)
 
-for module in (auth, organisations, acteurs, parcelles, production, lots, logistique, blockchain, ia, admin):
+for module in (
+    auth,
+    organisations,
+    acteurs,
+    parcelles,
+    production,
+    lots,
+    logistique,
+    blockchain,
+    ia,
+    conformite,
+    admin,
+):
     app.include_router(module.routeur, prefix=PREFIXE)
 
 

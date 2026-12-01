@@ -49,13 +49,41 @@ Volume : 200 producteurs, 12 coopératives (une par commune imposée), 400 parce
 
 ## Scénarios P3 (IA)
 
-Lot vedette du seed actuel : **TB-ACJ-2026-H9AN54** (le code change si la base est recréée ; il est toujours dans le paramètre `lot_vedette`).
+Lot vedette du seed actuel : **TB-ACJ-2026-GEQEJP** (le code change si la base est recréée ; il est toujours dans le paramètre `lot_vedette`).
 Le seed contient **34 fraudes injectées** connues (FICTIVES) pour mesurer la détection.
 
 11. **Grade par photo** : se connecter en agent de terrain (+22997000003) → « Analyse qualité » → filière anacarde → photo d'une amande (ex. `backend/tests/donnees/amande_240.png`) → saisir l'humidité (ou la laisser estimer, [DÉMO]) → grade A/B/C, défauts, probabilités. Choisir un lot : son grade est mis à jour et un événement « inspection » est chaîné.
 12. **Anomalies** : se connecter en auditeur (+22997000009) → « Anomalies » → « Relancer la détection » : rappel 100 % sur les 34 fraudes injectées, 0 faux positif ; confirmer ou rejeter une anomalie.
 13. **Déforestation et stress (SIMULÉS)** : admin → carte des parcelles → une parcelle des scénarios NDVI (paramètre `scenarios_ndvi`) → courbe NDVI, statut EUDR « Non conforme » ou alerte de stress hydrique.
 14. **Prévisions et conseils** : « Prévisions et conseils » → filière → prix prévus 12 mois [DÉMO], mois de vente conseillé, rendement, météo SIMULÉE de la commune et conseils agronomiques.
-15. **Assistant sans compte** : accueil → « Poser une question » → en fon ou en yoruba (« Comment s'inscrire ? »), ou « D'où vient TB-ACJ-2026-H9AN54 ? » → réponse construite à partir des données publiques du lot, avec lien vers sa fiche. Micro disponible si le navigateur gère la reconnaissance vocale.
+15. **Assistant sans compte** : accueil → « Poser une question » → en fon ou en yoruba (« Comment s'inscrire ? »), ou « D'où vient TB-ACJ-2026-GEQEJP ? » → réponse construite à partir des données publiques du lot, avec lien vers sa fiche. Micro disponible si le navigateur gère la reconnaissance vocale.
 16. **Scores** : producteur (+22997000001) → « Mon dossier » → score de conformité (termes détaillés) et score de crédit [DÉMO] avec variables influentes.
 17. **Honnêteté** : admin → Administration → « Modèles d'IA (vision) » (source des données, métriques, badge DÉMO) et « Modules simulés ».
+
+## Scénarios P4 (conformité et environnement)
+
+Données FICTIVES du seed : certificat Fairtrade de la coopérative de Savalou, certificat HACCP de l'exportateur qui
+expire dans 20 jours (rappel J-30), certificat bio expiré d'un transformateur de karité, analyses du laboratoire de
+démonstration [SIMULÉ] sur le lot vedette, prix payé au producteur (400 FCFA/kg) et prix FOB (750 FCFA/kg).
+
+18. **Certificat d'origine du lot vedette** : se connecter en exportateur (+22997000005) → Lots → lot vedette →
+    bloc « Conformité à l'export » (marché UE : exigences sanitaires, Fairtrade et HACCP valides) → « Générer :
+    Certificat d'origine » → PDF « NON OFFICIEL » avec QR → « Vérifier » : page publique, empreinte ancrée ; déposer le
+    PDF reçu pour le comparer (un PDF modifié est signalé « DIFFÉRENT »). Même chose pour les 3 autres documents.
+19. **Passeport numérique** : depuis la page de scan ou la fiche du lot → « Passeport numérique du produit » (JSON-LD
+    téléchargeable : origine, carbone, preuve zéro déforestation, certifications, documents).
+20. **Workflow de certification** : producteur (+22997000001) → Certifications → demander « Agriculture biologique »
+    au Bureau Certif Bénin (joindre un PDF) ; certificateur (+22997000006) → Certifications → Commencer l'inspection
+    → Valider → Émettre (certificat PDF non officiel, QR vers la page publique de validité).
+21. **Analyse hors limite** : sur un lot, « Demander une analyse (laboratoire SIMULÉ) » ; ou en laboratoire
+    (+22997000010) → tuile « Laboratoire » → code du lot → « Enregistrer le résultat » (aflatoxines 9 µg/kg) → non-conformité critique ouverte
+    automatiquement, notification et alerte ; suivi dans « Non-conformités » (action corrective puis clôture par
+    l'auditeur +22997000009).
+22. **Rappel** : administrateur ou auditeur → « Rappels de produits » → code d'un lot → « Voir les lots concernés »
+    (généalogie et même parcelle, durée de sélection affichée) → motif → rappeler. Les détenteurs et propriétaires
+    reçoivent la notification (tuile « Notifications ») et un SMS SIMULÉ (console d'administration). Scanner un lot
+    rappelé : bandeau « PRODUIT RAPPELÉ ».
+23. **Page de scan enrichie** : certifications valides, empreinte carbone, zéro déforestation (imagerie SIMULÉE),
+    arbres par hectare, part du producteur (53 % pour le lot vedette), avis 1 à 5 étoiles (un par appareil et par jour).
+24. **Expirations** : administrateur → Administration → « Vérifier les expirations de certificats » : le certificat bio
+    expiré passe au statut « expirée », le HACCP de l'exportateur déclenche le rappel J-30 (notification + SMS SIMULÉ).

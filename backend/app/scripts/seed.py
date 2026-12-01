@@ -21,7 +21,7 @@ import random
 from datetime import UTC, date, datetime, timedelta
 
 from PIL import Image
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 from app.blockchain.service import mettre_en_file_fichier
@@ -29,6 +29,7 @@ from app.db import FabriqueSession
 from app.modeles import (
     ActiviteCulturale,
     Adhesion,
+    Certification,
     CultureHistorique,
     Entrepot,
     Exploitation,
@@ -36,6 +37,7 @@ from app.modeles import (
     Intrant,
     KycDocument,
     Lot,
+    NonConformite,
     Organisation,
     Parametre,
     Parcelle,
@@ -457,6 +459,8 @@ def _lot_vedette(session: Session, orgs: dict[str, Organisation]) -> Lot:
             mode="conversion_bio",
             date_conversion=date(2024, 3, 1),
             statut_foncier="certificat_foncier_rural",
+            arbres_par_ha=100,
+            especes_arbres=["anacardier", "néré"],
         )
         session.add(p)
         parcelles.append(p)
@@ -516,7 +520,8 @@ def _lot_vedette(session: Session, orgs: dict[str, Organisation]) -> Lot:
         lieu=(7.928, 1.976),
         quantite_entree_kg=2400,
         quantite_sortie_kg=2392,
-        donnees={"centre": "Centre de collecte de Savalou"},
+        # Prix FICTIF payé au producteur (part de revenu affichée sur la page de scan, A9.5)
+        donnees={"centre": "Centre de collecte de Savalou", "prix_producteur_fcfa_kg": 400},
     )
     lots.ajouter_evenement(
         session,
@@ -634,7 +639,12 @@ def _lot_vedette(session: Session, orgs: dict[str, Organisation]) -> Lot:
         point_controle_id=port.id,
         quantite_entree_kg=2325,
         quantite_sortie_kg=2318,
-        donnees={"navire": "MV Démo Atlantique (fictif)", "destination": "Rotterdam, Pays-Bas"},
+        donnees={
+            "navire": "MV Démo Atlantique (fictif)",
+            "destination": "Rotterdam, Pays-Bas",
+            "pays_destination": "NL",
+            "prix_fob_fcfa_kg": 750,  # prix FICTIF
+        },
     )
     # Le code du lot vedette est publié dans les paramètres : l'accueil et le script de démo le retrouvent
     session.merge(
@@ -646,6 +656,115 @@ def _lot_vedette(session: Session, orgs: dict[str, Organisation]) -> Lot:
     return lot
 
 
+# Densité d'arbres par filière (arbres/ha) et espèces associées : valeurs de démonstration plausibles
+ARBRES = {
+    "anacarde": ((70, 140), ["anacardier"]),
+    "karite": ((15, 45), ["karité", "néré"]),
+    "ananas": ((0, 12), ["palmier à huile", "manguier"]),
+    "soja": ((0, 15), ["karité", "néré"]),
+}
+
+
+def _environnement_demo(session: Session) -> None:
+    """Arbres par hectare (agroforesterie) et engrais minéraux (empreinte carbone) sur les parcelles du volume.
+
+    Générateur aléatoire séparé : les tirages du reste du seed (et donc la détection des fraudes) ne changent pas."""
+    aleas = random.Random(GRAINE + 7)
+    parcelles = session.scalars(
+        select(Parcelle).where(Parcelle.arbres_par_ha.is_(None)).order_by(Parcelle.commune, Parcelle.nom)
+    ).all()
+    for p in parcelles:
+        (bas, haut), especes = ARBRES[p.filiere]
+        p.arbres_par_ha = round(aleas.uniform(bas, haut))
+        p.especes_arbres = especes if p.arbres_par_ha else []
+        if p.filiere not in ("soja", "ananas") or p.mode == "bio" or aleas.random() > 0.5:
+            continue
+        recolte = session.scalar(select(func.min(Recolte.date)).where(Recolte.parcelle_id == p.id))
+        if recolte is None:
+            continue
+        a = ActiviteCulturale(
+            parcelle_id=p.id,
+            type="entretien",
+            date=recolte - timedelta(days=75),
+            details={"operation": "fertilisation"},
+        )
+        session.add(a)
+        session.flush()
+        engrais = [("NPK 15-15-15", round(aleas.uniform(100, 200)))]
+        if p.filiere == "ananas" and aleas.random() < 0.5:
+            engrais.append(("Urée 46 %", 50))
+        for nom, dose in engrais:
+            session.add(
+                Intrant(
+                    activite_id=a.id,
+                    nom=nom,
+                    categorie="engrais",
+                    dose=dose,
+                    unite="kg/ha",
+                    fournisseur="Agro-Intrants Bénin (fictif)",
+                )
+            )
+    session.flush()
+
+
+def _conformite_demo(session: Session, orgs: dict[str, Organisation], vedette: Lot) -> None:
+    """Certificats, analyses de laboratoire [SIMULÉ] et non-conformité de démonstration (données FICTIVES)."""
+    from app.conformite import labo
+    from app.conformite.regles import date_expiration
+
+    aujourd_hui = date.today()
+    certificateur = orgs["certificateur"]
+
+    def certificat(standard: str, org: Organisation, emise: date, duree_mois: int, numero: str) -> None:
+        session.add(
+            Certification(
+                standard=standard,
+                organisation_id=org.id,
+                statut="emise",
+                certificateur_org_id=certificateur.id,
+                numero=numero,
+                emise_le=emise,
+                expire_le=date_expiration(emise, duree_mois),
+            )
+        )
+
+    # Coopérative de Savalou : Fairtrade valide ; exportateur : HACCP qui expire dans 20 jours (rappel J-30)
+    certificat("fairtrade", orgs["cooperative"], date(2025, 6, 1), 36, "TB-CERT-FAIRTRADE-2025-DEMO01")
+    haccp = aujourd_hui + timedelta(days=20)
+    certificat("haccp", orgs["exportateur"], date(haccp.year - 1, haccp.month, 1), 12, "TB-CERT-HACCP-DEMO02")
+    session.flush()
+    hacc = session.scalar(select(Certification).where(Certification.numero == "TB-CERT-HACCP-DEMO02"))
+    hacc.expire_le = haccp
+    # Karité : certificat bio expiré (passera au statut « expiree » à la prochaine vérification)
+    certificat("bio", orgs["transformateur"], date(2024, 1, 15), 12, "TB-CERT-BIO-2024-DEMO03")
+    # Analyses du lot vedette par le laboratoire de démonstration [SIMULÉ], toutes conformes
+    for type_, valeur in (("aflatoxines", 1.2), ("residus_pesticides", 0.004), ("humidite", 7.6)):
+        labo.enregistrer_analyse(
+            session,
+            vedette,
+            orgs["laboratoire"],
+            type_,
+            valeur,
+            utilisateur=None,
+            simule=True,
+            preleve_le=date(2026, 3, 19),
+        )
+    # Non-conformité mineure en cours de traitement
+    session.add(
+        NonConformite(
+            objet_type="organisation",
+            objet_id=str(orgs["transformateur"].id),
+            organisation_id=orgs["transformateur"].id,
+            description="Registre des températures de l'unité de transformation incomplet (audit interne).",
+            gravite="mineure",
+            action_corrective="Relevé quotidien affiché et signé par le chef d'équipe.",
+            statut="en_cours",
+            echeance=aujourd_hui + timedelta(days=45),
+            origine="audit",
+        )
+    )
+
+
 def seeder(session: Session, nb_producteurs: int = 200, fraudes: bool = True) -> dict:
     initialiser(session)
     if session.scalar(select(Organisation).where(Organisation.nom == MARQUEUR)) is not None:
@@ -653,6 +772,9 @@ def seeder(session: Session, nb_producteurs: int = 200, fraudes: bool = True) ->
     orgs = _comptes_demo(session)
     vedette = _lot_vedette(session, orgs)
     _volume(session, orgs, nb_producteurs)
+    session.flush()
+    _environnement_demo(session)
+    _conformite_demo(session, orgs, vedette)
     session.flush()
     injection = {"fraudes": 0, "ndvi": 0}
     if fraudes:

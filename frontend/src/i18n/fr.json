@@ -134,7 +134,12 @@
     "qualite": "Analyse qualité",
     "previsions": "Prévisions et conseils",
     "assistant": "Assistant",
-    "anomalies": "Anomalies"
+    "anomalies": "Anomalies",
+    "notifications": "Notifications",
+    "certifications": "Certifications",
+    "non_conformites": "Non-conformités",
+    "rappels": "Rappels de produits",
+    "laboratoire": "Laboratoire"
   },
   "parcelles": {
     "titre": "Mes parcelles",
@@ -433,7 +438,25 @@
       "indisponible": "Vérification incomplète",
       "non_conforme": "Non conforme",
       "inconnu": "Code inconnu"
-    }
+    },
+    "rappel": "PRODUIT RAPPELÉ : ne pas consommer",
+    "certifications": "Certifications",
+    "aucune_certification": "Aucune certification en cours de validité.",
+    "jusqu_au": "valable jusqu'au {{date}}",
+    "environnement": "Environnement",
+    "arbres": "{{n}} arbres par hectare en moyenne sur les parcelles",
+    "social": "Producteurs",
+    "nb_producteurs": "{{n}} producteur(s) à l'origine de ce produit",
+    "part_producteur": "{{n}} % du prix export payé au producteur",
+    "part_inconnue": "Part du producteur non renseignée.",
+    "avis": "Avis des consommateurs",
+    "note_moyenne": "{{n}} / 5 ({{total}} avis)",
+    "aucun_avis": "Pas encore d'avis.",
+    "merci": "Merci pour votre avis !",
+    "votre_note": "Votre note",
+    "etoiles": "{{n}} étoile(s)",
+    "commentaire": "Commentaire (facultatif)",
+    "donner_avis": "Donner mon avis"
   },
   "verifier": {
     "titre": "Vérifier un produit",
@@ -589,5 +612,205 @@
       "absent": "non entraîné",
       "exactitude": "Exactitude (validation croisée)"
     }
+  },
+  "conformite": {
+    "checklist": "Conformité à l'export",
+    "marche": "Marché de destination",
+    "marches": {
+      "UE": "Union européenne",
+      "USA": "États-Unis",
+      "ASIE": "Asie"
+    },
+    "conforme": "Conforme",
+    "non_conforme": "Non conforme",
+    "obligatoire": "Obligatoire",
+    "volontaire": "Volontaire",
+    "hors_champ": "Hors champ pour ce lot",
+    "documents": "Documents d'export",
+    "non_officiel": "NON OFFICIEL",
+    "generer": "Générer : {{libelle}}",
+    "verifier": "Vérifier",
+    "passeport": "Passeport numérique du produit",
+    "analyses": "Analyses de laboratoire",
+    "aucune_analyse": "Aucune analyse enregistrée.",
+    "depassement": "Dépassement",
+    "types_analyse": {
+      "residus_pesticides": "Résidus de pesticides",
+      "aflatoxines": "Aflatoxines",
+      "humidite": "Humidité"
+    },
+    "limite": "limite",
+    "demander_analyse": "Demander une analyse (laboratoire SIMULÉ)",
+    "lancer_rappel": "Lancer un rappel de ce lot",
+    "carbone": "Empreinte carbone",
+    "par_kg": "soit {{n}} kg CO₂e par kg de produit",
+    "intrants": "Intrants",
+    "transport": "Transport",
+    "transformation": "Transformation",
+    "detail_postes": "Détail des postes et sources",
+    "environnement": "Environnement",
+    "eau": "Eau d'irrigation (12 mois)",
+    "pesticides": "Traitements pesticides",
+    "engrais": "Engrais minéraux",
+    "arbres": "Arbres par hectare",
+    "agroforesterie": "Agroforesterie",
+    "classes": {
+      "verger": "Verger (densité normale)",
+      "verger_trop_dense": "Verger trop dense",
+      "verger_clairseme": "Verger clairsemé",
+      "parc_agroforestier": "Parc agroforestier",
+      "parc_degrade": "Parc dégradé",
+      "parc_dense": "Parc dense",
+      "association_agroforestiere": "Association agroforestière",
+      "culture_sans_arbres": "Culture sans arbres",
+      "non_renseigne": "Non renseigné"
+    },
+    "zero_deforestation": "Zéro déforestation (après 2020)",
+    "saisir_arbres": "Nombre d'arbres par hectare",
+    "enregistrer": "Enregistrer",
+    "referentiel": "Référentiel de conformité (7 normes)",
+    "verifier_expirations": "Vérifier les expirations de certificats",
+    "expirations_verifiees": "{{expirees}} certificat(s) expiré(s), {{rappels}} rappel(s) J-30 envoyé(s).",
+    "types_documents": {
+      "certificat_origine": "Certificat d'origine",
+      "phytosanitaire": "Certificat phytosanitaire",
+      "fiche_tracabilite": "Fiche de traçabilité",
+      "declaration_conformite": "Déclaration de conformité"
+    },
+    "type_analyse": "Type d'analyse",
+    "resultat": "Résultat (unité de la limite)",
+    "enregistrer_resultat": "Enregistrer le résultat",
+    "laboratoire": "Saisir un résultat d'analyse"
+  },
+  "certifications": {
+    "titre": "Certifications",
+    "demander": "Demander une certification",
+    "demande_envoyee": "Demande envoyée au certificateur.",
+    "norme": "Norme",
+    "standards": {
+      "bio": "Agriculture biologique",
+      "fairtrade": "Fairtrade (commerce équitable)",
+      "globalgap": "GLOBALG.A.P.",
+      "haccp": "HACCP",
+      "iso22000": "ISO 22000",
+      "eudr": "Règlement déforestation UE (EUDR)",
+      "ue_sanitaire": "Exigences sanitaires UE"
+    },
+    "certificateur": "Organisme certificateur",
+    "lot_optionnel": "Code du lot (facultatif)",
+    "certificat_existant": "Certificat existant (PDF ou photo, facultatif)",
+    "envoyer": "Envoyer la demande",
+    "liste": "Mes certifications",
+    "aucune": "Aucune certification.",
+    "statuts": {
+      "demandee": "Demandée",
+      "inspection": "En inspection",
+      "validee": "Validée",
+      "emise": "Émise",
+      "expiree": "Expirée",
+      "suspendue": "Suspendue",
+      "refusee": "Refusée"
+    },
+    "a_renouveler": "À renouveler (J-30)",
+    "telecharger": "Télécharger le certificat",
+    "actions": {
+      "inspecter": "Commencer l'inspection",
+      "valider": "Valider (rapport conforme)",
+      "refuser": "Refuser",
+      "emettre": "Émettre le certificat",
+      "suspendre": "Suspendre",
+      "retablir": "Rétablir"
+    },
+    "actions_ok": {
+      "inspecter": "Inspection commencée",
+      "valider": "Demande validée",
+      "refuser": "Demande refusée",
+      "emettre": "Certificat émis",
+      "suspendre": "Certificat suspendu",
+      "retablir": "Certificat rétabli"
+    }
+  },
+  "nc": {
+    "titre": "Non-conformités",
+    "ouvrir": "Ouvrir une non-conformité",
+    "lot": "Code du lot",
+    "description": "Constat",
+    "gravite": "Gravité",
+    "gravites": {
+      "mineure": "Mineure",
+      "majeure": "Majeure",
+      "critique": "Critique"
+    },
+    "enregistrer": "Enregistrer",
+    "liste": "Suivi des non-conformités",
+    "aucune": "Aucune non-conformité.",
+    "statuts": {
+      "ouverte": "Ouverte",
+      "en_cours": "En cours",
+      "cloturee": "Clôturée"
+    },
+    "en_retard": "En retard",
+    "echeance": "échéance {{date}}",
+    "action": "Action corrective",
+    "proposer": "Enregistrer l'action corrective",
+    "cloturer": "Clôturer après vérification"
+  },
+  "rappels": {
+    "titre": "Rappels de produits",
+    "lancer": "Lancer un rappel",
+    "lot": "Code du lot en cause",
+    "apercu": "Voir les lots concernés",
+    "lots_concernes": "{{n}} lot(s) concerné(s) (sélection en {{ms}} ms)",
+    "raisons": {
+      "lot_origine": "lot en cause",
+      "ascendant": "lot source",
+      "meme_parcelle": "même parcelle, même campagne",
+      "descendant": "lot issu"
+    },
+    "motif": "Motif du rappel",
+    "confirmer": "Rappeler les {{n}} lot(s) et prévenir les acteurs",
+    "lance": "Rappel lancé : {{n}} lot(s), {{orgs}} organisation(s) prévenue(s).",
+    "historique": "Historique des rappels",
+    "aucun": "Aucun rappel.",
+    "statuts": {
+      "lance": "En cours",
+      "clos": "Clos"
+    },
+    "resume": "{{n}} lot(s)",
+    "detail": "Rappel",
+    "origine": "Lot en cause",
+    "notifiees": "{{n}} organisation(s) prévenue(s)"
+  },
+  "notifications": {
+    "titre": "Notifications",
+    "non_lues": "{{n}} non lue(s)",
+    "tout_lu": "Tout marquer comme lu",
+    "aucune": "Aucune notification.",
+    "nouveau": "Nouveau",
+    "ouvrir": "Ouvrir",
+    "marquer_lu": "Marquer comme lu"
+  },
+  "publiques": {
+    "document": "Vérifier un document",
+    "lot": "Lot",
+    "ancre_le": "Empreinte ancrée sur la blockchain le {{date}}",
+    "pas_encore_ancre": "Empreinte pas encore ancrée (file d'attente).",
+    "deposer": "Déposez le PDF reçu pour le comparer",
+    "identique": "Document identique à l'original.",
+    "different": "Document DIFFÉRENT de l'original : il a été modifié.",
+    "certificat": "Vérifier un certificat",
+    "valide": "Certificat valide",
+    "invalide": "Certificat non valide ({{statut}})",
+    "titulaire": "Titulaire",
+    "numero": "Numéro",
+    "validite": "Validité",
+    "passeport": "Passeport numérique",
+    "origine": "Origine",
+    "categorie": "Catégorie douanière",
+    "exportateur": "Exportateur",
+    "chaine": "Chaîne d'événements",
+    "integre": "intègre",
+    "alteree": "ALTÉRÉE",
+    "telecharger_jsonld": "Télécharger le passeport (JSON-LD)"
   }
 }

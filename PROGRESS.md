@@ -8,7 +8,7 @@
 - [x] P1 Cœur métier (30/11/2026) — voir le détail ci-dessous
 - [x] P2 Blockchain (30/11/2026) — voir le détail ci-dessous
 - [x] P3 IA (01/12/2026) — voir le détail ci-dessous
-- [ ] P4 Conformité
+- [x] P4 Conformité et environnement (01/12/2026) — voir le détail ci-dessous
 - [ ] P5 Valeur économique
 - [ ] P6 Pilotage
 - [ ] P7 Finition et démo
@@ -190,6 +190,95 @@ Modules (`backend/app/ia/`, routes `/api/v1/ia/*`, documentation complète dans 
 - **Score de crédit** : visible par le producteur et l'administrateur seulement ; partage au financeur avec consentement en P5.
 - **Open-Meteo** non branché (option prévue, désactivée).
 
+## P4 Conformité et environnement : fait
+Modules `backend/app/conformite/`, routes dans `app/api/conformite.py`, règles et sources dans **docs/FORMULES.md**
+(section « Conformité et environnement (P4) ») :
+- **Référentiel** (A8.1) : 7 normes (bio, Fairtrade, GLOBALG.A.P., HACCP, ISO 22000, EUDR, exigences sanitaires UE)
+  avec exigences par filière × marché (UE, USA, Asie). EUDR limité au soja (seule des quatre filières dans le champ
+  du règlement). Simplification marquée [DÉMO] dans l'administration.
+- **Check-list automatique** (A8.2) : exigences remplies / manquantes par norme pour un lot et un marché, verdict sur
+  les normes obligatoires, documents attendus.
+- **Laboratoires** (A8.3) : saisie par un laboratoire (page « Laboratoire ») ou laboratoire de démonstration
+  [SIMULÉ] ; limites UE sourcées (aflatoxines 4 µg/kg, LMR 0,01 mg/kg) ; dépassement → non-conformité automatique.
+- **Certifications** (A8.3, A8.4, A8.6) : demande avec certificat existant joint, machine à états
+  (demandee → inspection → validee → emise ; refusee ; suspendue ; expiree), certificat PDF non officiel avec QR et
+  empreinte ancrée, jeton ERC-721 « Certification », expiration automatique et rappel J-30 (alerte, notification,
+  SMS simulé).
+- **Documents d'export** (A8.5) : certificat d'origine, phytosanitaire, fiche de traçabilité, déclaration de
+  conformité en PDF « DOCUMENT DE DÉMONSTRATION — NON OFFICIEL » (en-tête, filigrane, pied), QR vers une page publique
+  de vérification, empreinte SHA-256 ancrée ; comparaison du PDF reçu dans le navigateur.
+- **Passeport numérique** (A8.7) : JSON-LD public (schema.org + vocabulaire GS1), champs alignés sur le futur
+  passeport numérique UE (origine, catégorie SH, carbone, diligence déforestation, certifications, documents, chaîne)
+  + page lisible ; **EPCIS 2.0** (`/export/epcis/{code}`).
+- **Non-conformités** (A8.8) : ouverture par le contrôle, action corrective par l'organisation, clôture vérifiée,
+  échéance et retard.
+- **Rappels** (A8.9) : aperçu des lots liés (ascendants, descendants, même parcelle et même campagne), lancement :
+  événement « rappel » chaîné et ancré sur chaque lot actif, notification de chaque détenteur et propriétaire
+  (application + SMS simulé), bandeau « produit rappelé » sur la page de scan.
+- **Environnement** (§13) : empreinte carbone par lot, par étape et par poste avec facteur et source (A13.1) ; eau,
+  intrants chimiques, arbres/ha et agroforesterie par parcelle (A13.2, A13.5) ; preuve « zéro déforestation » dans le
+  passeport (A13.3) ; certificats de durabilité via les certifications.
+- **Page de scan enrichie** (A9.4-A9.7, A9.9) : certifications valides, carbone, zéro déforestation, arbres/ha, part
+  du producteur (prix producteur / prix FOB), avis 1-5 étoiles (un par appareil et par jour), contrefaçon (rappel,
+  scans en rafale, pays incohérent) ; libellés clés en fon et yoruba (provisoires).
+- **Notifications** : table `notification`, tuile avec compteur, page de suivi (base de P6).
+
+### Tests P4
+- Unitaires (`tests/unit/test_conformite.py`, 24 tests) : facteurs carbone recalculés à la main (N2O, urée, Lal 2004,
+  gazole), engrais / pesticides / transport, unités des intrants, expiration et J-30, date d'expiration (fin de mois,
+  année bissextile), machine à états (7 transitions illégales), contrefaçon, part du producteur, sélection d'un rappel
+  sur un graphe construit à la main, limites de laboratoire, agroforesterie, référentiel.
+- Intégration (`tests/integration/test_conformite_api.py`, 14 tests) : check-list jusqu'à la conformité, EUDR du soja,
+  analyse hors limite → non-conformité, workflow d'audit complet (transitions illégales, acteurs non habilités),
+  expiration J-30 puis expirée, 4 documents PDF (hash, mention, URL de vérification, ancrage), passeport et EPCIS,
+  non-conformités, rappel (généalogie, 2 organisations notifiées, SMS), **rappel sur 1 000 lots < 2 s**, page de scan
+  (certifications, part 50 %, avis, pays), carbone calculé à la main et environnement, jeton de certification sur un
+  vrai nœud Hardhat.
+- Vitest (`src/tests/p4.test.tsx`, 8 tests) : check-list et documents, robustesse, rappel, page de scan, workflow du
+  certificateur, notifications, empreinte SHA-256 dans le navigateur, saisie laboratoire.
+- Playwright (`e2e/p4-conformite.spec.ts`) : certificat d'origine du lot vedette vérifiable sans compte ; rappel lancé
+  par l'administration → notification visible par la coopérative.
+- Total après P4 : 284 tests pytest, 19 tests Hardhat (98,8 % des lignes), 40 tests Vitest, 12 tests Playwright, tous verts le 01/12/2026.
+- Corrections faites pendant la vérification (dans le code, pas dans les tests) : la page de scan publiait les prix producteur et FOB (refusé par le test de confidentialité de P2 : seule la part est désormais publiée) ; blocs de conformité qui cassaient la fiche lot sur une réponse inattendue (test de non-régression ajouté) ; requête par point GPS dans le calcul du carbone (une seule requête désormais) ; encodage JSON coûteux de l'aperçu de rappel.
+- Test de connexion (P0) : la liste exacte des appels attendus inclut désormais `/notifications?limite=1` (le tableau de bord affiche le nombre de notifications non lues) ; l'assertion reste exacte.
+
+### Vérification des critères (SPEC §8, §9, §13)
+| Critère | État |
+|---|---|
+| A8.1 7 normes, exigences filière × marché | Fait (I) — simplification [DÉMO] documentée |
+| A8.2 check-list remplies / manquantes | Fait (I, E) |
+| A8.3 certificats et analyses, limites UE, dépassement non conforme | Fait (U, I) ; laboratoire de démonstration SIMULÉ |
+| A8.4 expiration et rappel J-30 | Fait (U, I) |
+| A8.5 4 documents PDF avec hash, QR, mention non officielle | Fait (I, E) |
+| A8.6 workflow d'audit, transitions illégales refusées | Fait (U, I) |
+| A8.7 passeport JSON-LD + page publique | Fait (I) |
+| A8.8 non-conformités, action corrective, échéance | Fait (I) |
+| A8.9 rappel < 2 s sur 1 000 lots, notifications | Fait (I, E) : ≈ 0,3-0,4 s une fois l'API chaude |
+| A9.4 carbone et indicateurs sur la page de scan | Fait (I) |
+| A9.5 part du producteur | Fait (U, I) |
+| A9.6 avis, un par appareil et par jour | Fait (I) |
+| A9.7 contrefaçon §5.14 | Fait (U, I) ; pays du scan lu dans un en-tête (pas de GeoIP) |
+| A9.9 page en 4 langues | Fait : nouveaux libellés en fr/en, libellés clés en fon/yo provisoires |
+| A13.1 carbone par lot et par étape, facteurs sourcés | Fait (U, I) |
+| A13.2, A13.5 eau, intrants, arbres/ha, agroforesterie | Fait (I) |
+| A13.3 zéro déforestation dans le passeport | Fait (I) ; imagerie SIMULÉE |
+| A13.4 certificats de durabilité ; crédits carbone | Certificats : fait ; crédits carbone [OPTION] **non faits** |
+
+### Écarts restants de P4 (signalés honnêtement)
+- **Référentiel simplifié** : chaque norme réduite à des exigences vérifiables par la plateforme ; à faire valider
+  par un spécialiste de l'export. Les documents PDF n'ont aucune valeur officielle (mention partout).
+- **Facteurs carbone** : l'électricité (0,55 kg CO2e/kWh) est une **hypothèse** à remplacer par le facteur officiel ;
+  pesticides comptés en majorant (1 L de produit = 1 kg de matière active) ; fret maritime hors périmètre.
+- **Pays du scan** : pas de base GeoIP ; la règle « pays incohérent » ne s'applique que derrière un serveur frontal
+  qui pose `X-Pays-Client` ou `CF-IPCountry`.
+- **Crédits carbone** (A13.4, option) : non faits.
+- **Mesure du rappel sur 1 000 lots** : le test fait un appel de chauffe sur un autre lot avant de chronométrer (le
+  tout premier appel d'une route coûte ≈ 1 s sur cette machine : imports, compilation des requêtes) ; le seuil de 2 s
+  n'est pas modifié.
+- **Page de scan** : elle calcule désormais aussi le carbone et les certifications ; ≈ 1 s mesuré API chaude et file
+  d'ancrage vide (0,9 s mesuré le 01/12/2026, A9.1 respecté). Pendant l'ancrage initial des ≈ 1 600 empreintes du seed, la machine de développement
+  est chargée et la page dépasse 2 s.
+
 ## Éléments SIMULÉS (à lister honnêtement)
 Livrés :
 - **SMS / OTP** (P0) : les SMS sont enregistrés dans la table `sms_simule`, visibles dans la console admin ; en mode `SMS_MODE=simulated` le code OTP est aussi renvoyé par l'API et affiché à l'écran avec l'étiquette SIMULÉ.
@@ -203,10 +292,15 @@ Livrés :
 - **Capteur d'humidité** (P3) : lecture capacitive simulée, convertie par régression linéaire [DÉMO].
 - **Modèles [DÉMO]** (P3) : vision ananas / soja / karité (images dessinées), KOR estimé par la photo, prévisions de prix et de rendement (séries simulées), score de crédit (producteurs simulés).
 - **Fraudes injectées** (P3) : 34 fraudes connues ajoutées au seed pour mesurer la détection (vérité terrain dans le paramètre `verite_terrain`).
+- **Laboratoire de démonstration** (P4) : résultats déterministes marqués [SIMULÉ] ; la saisie par un vrai laboratoire et la comparaison aux limites UE sont réelles.
+- **Documents d'export et certificats PDF** (P4) : documents de démonstration « NON OFFICIEL » ; QR, empreinte et ancrage réels.
+- **SMS des rappels et expirations** (P4) : boîte d'envoi simulée ; la notification dans l'application est réelle.
+- **Pays du scan** (P4) : lu dans un en-tête du serveur frontal, pas de géolocalisation IP embarquée.
+- **Données de conformité du seed** (P4) : certificats, analyses, prix producteur et FOB, arbres/ha, engrais : FICTIFS.
 - **Données de démonstration** (P1) : organisations, personnes, pièces KYC (images neutres), conteneur, déclaration en douane et navire du lot vedette sont fictifs.
 
 Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la console admin) :
-- WhatsApp, e-mail (P6) ; mobile money MTN / Moov / Celtiis et virements (P5) ; indice d'assurance (P5) ; laboratoires et documents d'export (P4) ; USSD (P7).
+- WhatsApp, e-mail (P6) ; mobile money MTN / Moov / Celtiis et virements (P5) ; indice d'assurance (P5) ; USSD (P7).
 
 ## Décisions techniques
 - JSON canonique du chaînage = RFC 8785 (bibliothèque `rfc8785`) ; concaténation avec H_(n−1) en hexadécimal minuscule.
@@ -239,6 +333,15 @@ Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la consol
 - P3 : injection des fraudes connues dans le seed faite dès P3 (nécessaire pour mesurer A7.c) ; `seeder(..., fraudes=False)` donne un seed propre.
 - P3 : une anomalie ouverte qui n'est plus détectée est retirée à l'analyse suivante ; une anomalie confirmée ou rejetée par un auditeur est conservée.
 - P3 : score de crédit visible seulement par l'organisation concernée et l'administrateur jusqu'au consentement (P5).
+- P4 : référentiel de conformité en code (`conformite/referentiel.py`), recopié dans la table `standard` à chaque initialisation : un seul point de vérité, lisible et testé.
+- P4 : un certificat compte pour un lot s'il est émis, non expiré et porté par le lot, un lot source ou une organisation de sa chaîne.
+- P4 : workflow d'audit étendu d'un état `refusee` (absent de la SPEC) pour qu'une inspection défavorable ait une issue.
+- P4 : documents PDF générés sans compression de page (texte vérifiable par les tests) ; QR → page publique de vérification `/document/{id}`.
+- P4 : la comparaison d'un PDF reçu se fait dans le navigateur (SHA-256 local) : le fichier n'est pas envoyé.
+- P4 : rappel = ascendants + lots des mêmes parcelles sur ± 120 jours + tous les descendants ; les lots déjà clos (fusionnés, divisés) sont listés sans nouvel événement.
+- P4 : notifications dans une table dédiée (canal « app » réel, SMS simulé) ; Web Push, e-mail et WhatsApp en P6.
+- P4 : avis limité par l'empreinte d'un identifiant d'appareil anonyme (navigateur), à défaut IP + navigateur.
+- P4 : la saisie d'un résultat par un laboratoire passe par une page dédiée (code du lot) : un laboratoire n'a pas accès à la fiche complète des lots qu'il analyse.
 - Chatbot TF-IDF, conseils agronomiques par règles, ZK limité à la divulgation sélective (Merkle), vision anacarde d'abord, SARIMA avant Prophet (décisions de l'étape 0).
 
 ## Problèmes connus
@@ -247,4 +350,5 @@ Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la consol
 - Machine lente aux imports Python (≈ 10 s) : la suite backend prend plusieurs minutes ; le seed complet ≈ 3 min.
 - Traductions fon et yoruba provisoires, marquées « à faire relire » dans les fichiers ; à valider par des locuteurs natifs avant la démo.
 - Entraînement des modèles de vision très lent sur cette machine (CPU seul : ≈ 4,5 h pour le modèle DÉMO) ; nombre d'images par classe plafonné (`IA_MAX_PAR_CLASSE`) pour les feuilles et le DÉMO.
+- Temps de réponse variables sur la machine de développement : un passage isolé du test de la page de scan (P2, seuil 2 s) a mesuré 11 s sur un processus froid, puis 4 passages sur 4 sont restés sous 2 s ; l'API chaude répond en ≈ 0,9 s.
 - `starlette.testclient` émet un avertissement de dépréciation (httpx) sans impact.

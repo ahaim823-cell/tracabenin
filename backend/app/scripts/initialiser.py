@@ -8,9 +8,10 @@ Les valeurs p_f et τ sont des valeurs initiales indicatives, justifiées dans d
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.conformite.referentiel import STANDARDS
 from app.core.config import parametres
 from app.db import FabriqueSession
-from app.modeles import Filiere, Organisation, Parametre, PointControle
+from app.modeles import Filiere, Organisation, Parametre, PointControle, Standard
 from app.services.auth import creer_utilisateur, trouver_par_telephone
 from app.services.identite_numerique import creer_did
 
@@ -137,6 +138,12 @@ PARAMETRES = [
     ("seuil_z_rendement", 3, "Seuil |z| d'anomalie de rendement"),
     ("alerte_peremption_jours", 7, "Nombre de jours avant péremption déclenchant une alerte"),
     ("choc_max_g", 4, "Accélération (g) au-delà de laquelle un choc est signalé (capteur SIMULÉ)"),
+    ("qr_scans_max_heure", 50, "Nombre de scans d'un même QR par heure au-delà duquel le scan est suspect"),
+    (
+        "rappel_fenetre_jours",
+        120,
+        "Rappel : lots d'une même parcelle créés à ± N jours du lot rappelé (même campagne)",
+    ),
 ]
 
 # Points de contrôle (A5.8) : coordonnées approximatives (WGS84), utilisables comme lieu d'événement
@@ -161,6 +168,16 @@ def initialiser(session: Session) -> None:
     for cle, valeur, description in PARAMETRES:
         if session.get(Parametre, cle) is None:
             session.add(Parametre(cle=cle, valeur=valeur, description=description))
+    # Référentiel de conformité (P4) : mis à jour à chaque initialisation depuis app/conformite/referentiel.py
+    for code, std in STANDARDS.items():
+        existant = session.get(Standard, code) or Standard(code=code)
+        existant.nom, existant.organisme, existant.description = (
+            std["nom"],
+            std["organisme"],
+            std["description"],
+        )
+        existant.exigences, existant.duree_validite_mois = std["exigences"], std["duree_validite_mois"]
+        session.add(existant)
     for nom, type_, commune, lat, lon in POINTS_CONTROLE:
         if session.scalar(select(PointControle).where(PointControle.nom == nom)) is None:
             session.add(

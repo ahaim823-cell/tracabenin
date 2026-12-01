@@ -19,6 +19,7 @@ from app.api.lots import lot_lisible
 from app.blockchain import merkle
 from app.blockchain import service as bc
 from app.blockchain.client import BlockchainIndisponible, Client, client_partage
+from app.conformite.public import enrichissement
 from app.core.erreurs import ErreurMetier, interdit, introuvable
 from app.db import obtenir_session
 from app.modeles import (
@@ -282,10 +283,13 @@ def lot_vedette(session: Session = Depends(obtenir_session)):
 )
 def scan(code: str, request: Request, session: Session = Depends(obtenir_session)):
     lot = _lot_public(session, code)
-    scan_ = enregistrer_scan(session, lot, ip_client(request), request.headers.get("user-agent"))
+    # Pays du visiteur : en-tête posé par le serveur frontal ou le CDN (pas de base GeoIP embarquée)
+    pays = request.headers.get("x-pays-client") or request.headers.get("cf-ipcountry")
+    scan_ = enregistrer_scan(session, lot, ip_client(request), request.headers.get("user-agent"), pays)
     verification = bc.verifier_lot(session, lot)
     return {
         **histoire(session, lot),
+        **enrichissement(session, lot),
         "verification": {
             "statut": verification["statut"],
             "couleur": COULEURS[verification["statut"]],

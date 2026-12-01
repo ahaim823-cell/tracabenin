@@ -5,6 +5,7 @@ import { Bouton } from "../composants/Bouton";
 import { Icone } from "../composants/Icone";
 import { Page } from "../composants/Page";
 import { Tuile } from "../composants/Ui";
+import { useDonnees } from "../api/useDonnees";
 
 const SAISIE = ["producteur", "agent_terrain", "gestionnaire_org", "admin"];
 
@@ -13,6 +14,8 @@ export function TableauDeBord() {
   const { t } = useTranslation();
   const { utilisateur, fermerSession } = useAuth();
   const naviguer = useNavigate();
+  // Compteur de notifications non lues (rappels, expirations, non-conformités)
+  const notifs = useDonnees<{ non_lues: number }>(utilisateur ? "/notifications?limite=1" : null);
   if (!utilisateur) return null;
   const estAdmin = utilisateur.roles.includes("admin") || utilisateur.roles.includes("auditeur");
   const a = (...roles: string[]) => utilisateur.roles.some((r) => roles.includes(r));
@@ -57,6 +60,11 @@ export function TableauDeBord() {
         <Tuile vers="/ia/previsions" icone="graphique" libelle={t("menu.previsions")} />
         {a("auditeur", "validateur", "gestionnaire_org", "admin") && <Tuile vers="/ia/anomalies" icone="alerte" libelle={t("menu.anomalies")} />}
         <Tuile vers="/assistant" icone="bulle" libelle={t("menu.assistant")} />
+        <Tuile vers="/notifications" icone="cloche" libelle={t("menu.notifications")} badge={notifs.donnees?.non_lues} />
+        <Tuile vers="/certifications" icone="bouclier" libelle={t("menu.certifications")} />
+        <Tuile vers="/non-conformites" icone="alerte" libelle={t("menu.non_conformites")} />
+        <Tuile vers="/rappels" icone="liste" libelle={t("menu.rappels")} />
+        {utilisateur.organisation?.type_acteur === "laboratoire" && <Tuile vers="/laboratoire" icone="balance" libelle={t("menu.laboratoire")} />}
       </nav>
       <div className="mt-auto flex flex-col gap-3">
         {estAdmin && (

@@ -56,7 +56,7 @@ Chaque facteur d'émission est documenté avec sa source.
 | 6. Conformité | `conformite.py` | Renvoie C et le détail w_i·s_i affiché à l'utilisateur. |
 | 7. Crédit | `credit.py` | Sigmoïde numériquement stable. |
 | 8. Grade | `qualite.py` | Premier grade (A puis B) dont toutes les bornes sont respectées, bornes incluses ; sinon C. Mesure manquante = condition non respectée. |
-| 9. Carbone | `carbone.py` | Facteurs d'émission et sources : complétés en phase P4. |
+| 9. Carbone | `carbone.py` | Facteurs d'émission et sources : section « Conformité et environnement (P4) » ci-dessous. |
 
 Chaque fonction est vérifiée par des valeurs calculées à la main dans `backend/tests/unit/test_formules.py`.
 
@@ -203,3 +203,93 @@ x_j standardisées : x_j = (valeur − moyenne) / écart-type (moyennes et écar
 ### Chatbot (A7.e1)
 TF-IDF : tf = 1 + ln(f), idf = ln((1 + N) / (1 + df)) + 1, vecteurs normalisés, similarité cosinus. Termes = mots et
 trigrammes de caractères (robustes aux fautes et aux accents). Seuil de réponse 0,35, sinon « je ne sais pas ».
+
+## Conformité et environnement (P4)
+
+### Empreinte carbone d'un lot (formule 9, `formules/carbone.py`, `conformite/carbone.py`)
+Périmètre : **du champ au port de Cotonou (FOB)** ; le fret maritime n'est pas compté.
+E = E_intrants + E_transport + E_transformation, chaque poste étant quantité × facteur.
+
+| Poste | Facteur | Source |
+|---|---|---|
+| Azote apporté (N2O direct au champ) | 0,01 × 44/28 × 273 = **4,29 kg CO2e / kg N** | GIEC 2019, vol. 4, chap. 11, tableau 11.1 (EF1 = 0,01) ; PRG100 du N2O = 273 (GIEC AR6, 2021) |
+| Urée (hydrolyse) | 0,20 × 44/12 = **0,733 kg CO2 / kg d'urée** (en plus de l'azote) | GIEC 2006, vol. 4, chap. 11, éq. 11.13 |
+| Teneur en azote | urée 46 %, NPK 15-15-15 15 %, sulfate d'ammonium 21 %, CAN 27 % ; engrais non reconnu : 15 % | composition des engrais |
+| Engrais organique (compost, fumier) | 0 | simplification (émissions non comptées) |
+| Herbicide / insecticide / fongicide (fabrication) | 6,3 / 5,1 / 3,9 kg C par kg m.a. × 44/12 = **23,1 / 18,7 / 14,3 kg CO2e / kg** | Lal R. (2004), *Carbon emission from farm operations*, Environment International 30, 981-990 |
+| Pesticide de type non précisé | valeur des insecticides (18,7) | proche de la moyenne des trois |
+| Camion (transport routier) | **0,107 kg CO2e / t·km** | facteurs GES du gouvernement britannique (DESNZ/DEFRA 2023), poids lourd diesel, chargement moyen, valeur arrondie |
+| Gazole (transformation) | 74 100 kg CO2/TJ × 36 MJ/L = **2,67 kg CO2 / L** | GIEC 2006, vol. 2, tableau 2.2 |
+| Électricité | **0,55 kg CO2e / kWh** — **HYPOTHÈSE** | ordre de grandeur d'un réseau thermique ; à remplacer par le facteur officiel du réseau béninois |
+| Bois de chauffe | 0 | CO2 biogénique (convention GIEC) ; CH4 et N2O négligés |
+
+Règles d'imputation :
+- **Intrants** : apports sur les parcelles d'origine pendant les 12 mois précédant la création du lot, multipliés
+  par la part de la récolte de la parcelle entrée dans le lot (`quantité du lot / récolte totale de la parcelle`).
+  Dose par hectare × superficie ; **1 L de produit commercial est compté comme 1 kg de matière active (majorant)**.
+- **Transport** : transports du lot et de ses lots parents directs (masse = quantité transférée) ; distance = trace
+  GPS (somme des distances haversine) si elle existe, sinon longueur de l'itinéraire prévu.
+- **Transformation** : énergie déclarée dans les événements (`electricite_kwh`, `diesel_l`, `bois_kg`). Rien de
+  déclaré (ex. séchage solaire) → 0, signalé à l'écran.
+- Exemple vérifié à la main (test unitaire) : Savalou → Cotonou ≈ 200 km, 2,4 t → 200 × 2,4 × 0,107 = 51,36 kg CO2e.
+
+### Référentiel de conformité (A8.1, `conformite/referentiel.py`) — SIMPLIFICATION
+Sept normes, chacune réduite à des exigences vérifiables par la plateforme, par filière × marché (UE, USA, Asie) :
+
+| Norme | Champ retenu | Obligatoire |
+|---|---|---|
+| EUDR (UE 2023/1115) | **soja seulement** (anacarde, ananas et karité ne sont pas dans le champ du règlement) | UE |
+| Exigences sanitaires UE (CE 178/2002, CE 396/2005, UE 2023/915) | toutes ; aflatoxines pour anacarde et soja, chaîne du froid pour l'ananas | UE |
+| HACCP | toutes | USA (contrôles préventifs FSMA) ; volontaire ailleurs |
+| Bio, Fairtrade, ISO 22000 | toutes | volontaire |
+| GLOBALG.A.P. | ananas | volontaire |
+
+Un lot est **conforme pour un marché** si toutes les exigences des normes obligatoires sont remplies. Les documents
+d'export attendus (UE : 4 ; USA : 3 ; Asie : 2) sont listés à part : ils se génèrent à la demande. Un certificat ne
+compte que s'il est **émis et non expiré** et porté par le lot, un de ses lots sources ou une organisation de sa
+chaîne (producteurs d'origine, acteurs des événements, détenteur, propriétaire).
+
+### Limites des analyses de laboratoire (A8.3)
+Conforme si résultat ≤ limite (borne incluse).
+- Aflatoxines totales ≤ **4,0 µg/kg** (règlement (UE) 2023/915, fruits à coque et graines oléagineuses destinés à la
+  consommation directe).
+- Résidus de pesticides ≤ **0,01 mg/kg** (LMR par défaut, règlement (CE) 396/2005, art. 18), appliquée à la somme des
+  résidus détectés : approche prudente.
+- Humidité (usage commercial, pas de limite réglementaire UE) : anacarde 10 %, soja 13 %, karité 8 %.
+- Dépassement → non-conformité automatique **majeure** (≤ 2 × la limite, échéance 30 j) ou **critique** (> 2 ×,
+  échéance 7 j) ; mineure : 60 j.
+
+### Certificats : expiration et rappel (A8.4, `conformite/regles.py`)
+- Date d'expiration = veille du même jour `durée` mois plus tard (15/03/2026 + 12 mois → 14/03/2027) ; si ce jour
+  n'existe pas (31/01 + 1 mois), dernier jour du mois (28/02).
+- État : `expiree` si aujourd'hui > expiration ; `a_renouveler` si l'expiration est dans 30 jours ou moins (rappel
+  unique : alerte + notification + SMS simulé) ; sinon `valide`. Le certificat est valable le jour même de son
+  expiration.
+- Workflow (A8.6) : demandee → inspection → validee → emise ; inspection → refusee ; emise ⇄ suspendue ;
+  emise → expiree (automatique). Toute autre transition est refusée (409).
+
+### Rappel (A8.9, SPEC §5.13, `conformite/regles.py`)
+1. Sources = lot en cause + ses ascendants (récursif) + lots créés sur les **mêmes parcelles d'origine** dans une
+   fenêtre de ± 120 jours (paramètre `rappel_fenetre_jours` : même campagne).
+2. Lots concernés = sources + tous leurs descendants (récursif).
+Parcours en largeur sur le graphe chargé en 3 requêtes : O(lots + liens). Mesure : < 0,3 s pour 1 000 lots liés sur
+la machine de développement. Chaque lot encore actif reçoit un événement `rappel` chaîné et ancré ; chaque
+détenteur et propriétaire est notifié (application + SMS simulé).
+
+### Page de scan : contrefaçon, part du producteur, avis (A9.5-A9.7)
+- **Scan suspect** si : lot rappelé ; plus de N scans par heure (N = 50, `qr_scans_max_heure`) ; pays incohérent
+  (lot non exporté scanné hors du Bénin, ou lot exporté scanné ailleurs qu'au Bénin et dans le pays de destination).
+  Le pays vient d'un en-tête du serveur frontal (`X-Pays-Client` ou `CF-IPCountry`) : sans en-tête, pas de conclusion.
+- **Part du producteur** = prix payé au producteur / prix export (FOB), lus dans les événements
+  (`prix_producteur_fcfa_kg`, `prix_fob_fcfa_kg`) ; non affichée si l'un manque.
+- **Avis** : 1 à 5 étoiles, un par appareil, par lot et par jour (empreinte d'un identifiant anonyme d'appareil).
+
+### Agroforesterie et biodiversité (A13.2, A13.5, `conformite/environnement.py`)
+- Anacarde : verger ≥ 60 arbres/ha (plantation classique 10 m × 10 m = 100/ha) ; > 156/ha (8 m × 8 m) = trop dense ;
+  < 60/ha = clairsemé.
+- Karité : parc agroforestier 5 à 60 arbres/ha ; < 5 = dégradé ; > 60 = dense.
+- Ananas, soja : ≥ 10 arbres/ha = association agroforestière.
+- Eau = volumes d'irrigation saisis sur 12 mois (m³ et m³/ha) ; intrants chimiques = traitements et kg/ha.
+
+### Preuve « zéro déforestation » (A13.3)
+Statut EUDR de chaque parcelle d'origine (formule 5, section P3) inclus dans le passeport numérique ; imagerie SIMULÉE.

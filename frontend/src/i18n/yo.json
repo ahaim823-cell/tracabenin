@@ -110,7 +110,11 @@
     "qualite": "Àyẹ̀wò dídára",
     "previsions": "Àsọtẹ́lẹ̀",
     "assistant": "Olùrànlọ́wọ́",
-    "anomalies": "Àìbójúmu"
+    "anomalies": "Àìbójúmu",
+    "notifications": "Ìfitónilétí",
+    "certifications": "Ìwé-ẹ̀rí",
+    "non_conformites": "Àìbófinmu",
+    "rappels": "Ìpè ọjà padà"
   },
   "production": {
     "declarer_recolte": "Kéde ìkórè"
@@ -120,7 +124,25 @@
       "verifie": "Orísun ti jẹ́rìí",
       "non_conforme": "Kò bá òfin mu"
     },
-    "parcours": "Ìrìn-àjò ọjà náà"
+    "parcours": "Ìrìn-àjò ọjà náà",
+    "rappel": "WỌ́N TI PE ỌJÀ YÌÍ PADÀ: ẹ má ṣe jẹ ẹ́",
+    "certifications": "Ìwé-ẹ̀rí",
+    "aucune_certification": "Kò sí ìwé-ẹ̀rí tó wúlò.",
+    "jusqu_au": "ó wúlò títí di {{date}}",
+    "environnement": "Àyíká",
+    "arbres": "Igi {{n}} ní hẹ́kítà kan ní àpapọ̀",
+    "social": "Àwọn àgbẹ̀",
+    "nb_producteurs": "Àgbẹ̀ {{n}} ló gbin ọjà yìí",
+    "part_producteur": "{{n}} % iye owó ọjà òkèèrè ló lọ sí àgbẹ̀",
+    "part_inconnue": "A kò mọ ìpín àgbẹ̀.",
+    "avis": "Èrò àwọn oníbàárà",
+    "note_moyenne": "{{n}} / 5 (èrò {{total}})",
+    "aucun_avis": "Kò sí èrò kankan síbẹ̀.",
+    "merci": "A dúpẹ́ fún èrò yín!",
+    "votre_note": "Ìdíwọ̀n yín",
+    "etoiles": "Ìràwọ̀ {{n}}",
+    "commentaire": "Ọ̀rọ̀ (kò pọn dandan)",
+    "donner_avis": "Fi èrò mi ránṣẹ́"
   },
   "verifier": {
     "titre": "Ṣàyẹ̀wò ọjà"
@@ -130,5 +152,11 @@
       "titre": "Olùrànlọ́wọ́",
       "envoyer": "Firánṣẹ́"
     }
+  },
+  "conformite": {
+    "carbone": "Ìtújáde erogba",
+    "zero_deforestation": "Kò sí ìgé igbó (lẹ́yìn 2020)",
+    "passeport": "Ìwé ìrìnnà ọjà",
+    "par_kg": "{{n}} kg CO₂e fún kìlò kan"
   }
 }

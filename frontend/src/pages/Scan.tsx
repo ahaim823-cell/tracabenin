@@ -2,15 +2,17 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import type { Position } from "../api/types";
+import type { ScanConformite } from "../api/typesConformite";
 import { useDonnees } from "../api/useDonnees";
 import { BoutonEcouter } from "../composants/BoutonEcouter";
 import { Carte, type LigneCarte, type MarqueurCarte } from "../composants/Carte";
 import { ChoixLangue } from "../composants/ChoixLangue";
+import { ScanConformiteBlocs } from "../composants/Conformite";
 import { Icone } from "../composants/Icone";
 import { Etat, Pastille, Section, dateCourte, dateHeure, nombre } from "../composants/Ui";
 import { COULEUR_FILIERE } from "../lib/geo";
 
-interface Fiche {
+interface Fiche extends Partial<ScanConformite> {
   code: string;
   filiere: string;
   statut: string;
@@ -163,6 +165,20 @@ export function Scan() {
                   ))}
                 </ol>
               </Section>
+
+              {f.environnement && f.social && f.avis && (
+                <ScanConformiteBlocs
+                  code={f.code}
+                  donnees={{
+                    certifications: f.certifications ?? [],
+                    environnement: f.environnement,
+                    social: f.social,
+                    avis: f.avis,
+                    rappel: f.rappel ?? null,
+                    passeport: f.passeport ?? `/passeport/${f.code}`,
+                  }}
+                />
+              )}
 
               <Section titre={t("scan.blockchain")} icone="bouclier" testid="ancrages-publics">
                 {f.verification.ancrages.length === 0 && <p>{t("scan.aucun_ancrage")}</p>}

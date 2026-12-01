@@ -17,6 +17,7 @@ import { useAuth } from "../auth/ContexteAuth";
 import { Alerte } from "../composants/Alerte";
 import { BlockchainLot } from "../composants/BlockchainLot";
 import { RisqueLot } from "../composants/Ia";
+import { ConformiteLot } from "../composants/Conformite";
 import { Bouton } from "../composants/Bouton";
 import { Champ, Liste } from "../composants/Champ";
 import { Icone } from "../composants/Icone";
@@ -144,6 +145,16 @@ export function LotDetail() {
       {erreur && <Alerte ton="erreur">{erreur}</Alerte>}
       {message && <Alerte ton="succes">{message}</Alerte>}
       {l && <RisqueLot code={l.code} />}
+      {l && (
+        <ConformiteLot
+          code={l.code}
+          peutAgir={estDetenteur || estProprietaire || !!utilisateur?.roles.includes("admin")}
+          peutRappeler={
+            !!utilisateur?.roles.some((r) => ["auditeur", "validateur", "admin"].includes(r)) ||
+            (estProprietaire && !!utilisateur?.roles.includes("gestionnaire_org"))
+          }
+        />
+      )}
       {l && (
         <BlockchainLot
           code={l.code}

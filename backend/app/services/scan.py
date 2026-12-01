@@ -5,6 +5,7 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.conformite.regles import motif_scan_suspect
 from app.core.securite import empreinte
 from app.modeles import (
     Evenement,
@@ -147,22 +148,40 @@ def histoire(session: Session, lot: Lot) -> dict:
     }
 
 
-def enregistrer_scan(session: Session, lot: Lot, ip: str | None, user_agent: str | None) -> QrScan:
-    """Scan suspect si trop de scans en une heure ou si le lot est rappelé (SPEC §5.14)."""
+def pays_destination(session: Session, lot: Lot) -> str | None:
+    """Code pays (ISO 3166-1 alpha-2) de destination déclaré à l'export, s'il est connu."""
+    e = session.scalar(
+        select(Evenement)
+        .where(Evenement.lot_id == lot.id, Evenement.type == "export")
+        .order_by(Evenement.sequence)
+    )
+    return (e.donnees or {}).get("pays_destination") if e else None
+
+
+def enregistrer_scan(
+    session: Session, lot: Lot, ip: str | None, user_agent: str | None, pays: str | None = None
+) -> QrScan:
+    """Scan suspect si lot rappelé, trop de scans en une heure ou pays incohérent (SPEC §5.14).
+
+    Le pays vient d'un en-tête posé par le serveur frontal (ex. CF-IPCountry) : pas de base GeoIP embarquée."""
     maximum = int(valeur_parametre(session, "qr_scans_max_heure", 50))
     depuis = datetime.now(UTC) - timedelta(hours=1)
     recents = session.scalar(
         select(func.count()).select_from(QrScan).where(QrScan.lot_id == lot.id, QrScan.horodatage >= depuis)
     )
-    motif = None
-    if lot.statut == "rappele":
-        motif = "lot rappelé scanné"
-    elif recents + 1 > maximum:
-        motif = f"plus de {maximum} scans en une heure (QR possiblement copié)"
+    pays = pays.strip().upper()[:2] if pays and len(pays.strip()) == 2 else None
+    motif = motif_scan_suspect(
+        statut_lot=lot.statut,
+        scans_derniere_heure=recents + 1,
+        maximum_heure=maximum,
+        pays=pays,
+        pays_destination=pays_destination(session, lot),
+    )
     scan = QrScan(
         lot_id=lot.id,
         ip_hash=empreinte(ip) if ip else None,
         user_agent_hash=empreinte(user_agent) if user_agent else None,
+        pays=pays,
         suspect=motif is not None,
         motif=motif,
     )

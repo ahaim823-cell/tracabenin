@@ -70,15 +70,17 @@ MODULES = [
         "module": "Laboratoires d'analyse",
         "statut": "SIMULÉ",
         "phase": "P4",
-        "disponible": False,
-        "description": "Résultats d'analyses fictifs.",
+        "disponible": True,
+        "description": "Laboratoire fictif de démonstration : résultats déterministes (POST /simulateurs/laboratoire), "
+        "marqués [SIMULÉ]. La saisie par un vrai laboratoire et la comparaison aux limites UE sont réelles.",
     },
     {
         "module": "Documents d'export",
         "statut": "SIMULÉ",
         "phase": "P4",
-        "disponible": False,
-        "description": "Documents de démonstration, sans valeur officielle.",
+        "disponible": True,
+        "description": "PDF de démonstration (certificat d'origine, phytosanitaire, fiche de traçabilité, "
+        "déclaration de conformité, certificats) portant la mention « non officiel » ; empreinte ancrée et QR réels.",
     },
     {
         "module": "USSD opérateur",
@@ -126,5 +128,29 @@ MODULES = [
         "disponible": True,
         "description": "Régression logistique entraînée sur 4 000 producteurs simulés ; formule exacte, "
         "variables influentes affichées.",
+    },
+    {
+        "module": "Notifications SMS",
+        "statut": "SIMULÉ",
+        "phase": "P4",
+        "disponible": True,
+        "description": "Rappels de produits et expirations de certificats : notification dans l'application (réelle) "
+        "et SMS enregistré dans la boîte d'envoi simulée.",
+    },
+    {
+        "module": "Pays du scan (géolocalisation IP)",
+        "statut": "SIMULÉ",
+        "phase": "P4",
+        "disponible": True,
+        "description": "Pas de base GeoIP embarquée : le pays est lu dans un en-tête posé par le serveur frontal "
+        "(X-Pays-Client ou CF-IPCountry). Sans cet en-tête, la règle « pays incohérent » ne s'applique pas.",
+    },
+    {
+        "module": "Référentiel de conformité",
+        "statut": "DÉMO",
+        "phase": "P4",
+        "disponible": True,
+        "description": "Sept normes réduites à des exigences vérifiables automatiquement (simplification documentée "
+        "dans docs/FORMULES.md) ; à faire valider par un spécialiste de l'export.",
     },
 ]

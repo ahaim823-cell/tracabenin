@@ -11,8 +11,8 @@ Contenu :
 - des comptes de démonstration pour chaque type d'acteur (numéros fictifs, voir docs/DEMO.md) ;
 - le lot vedette : parcours complet d'un lot d'anacarde de Savalou jusqu'à l'export au Port de Cotonou.
 
-Toutes les données sont FICTIVES. Le seed final (P7) portera le volume à 1000 lots et injectera des fraudes
-connues (fichier de vérité terrain) pour mesurer la détection d'anomalies.
+Toutes les données sont FICTIVES. Des fraudes connues sont injectées (P3, app/scripts/fraudes.py) avec leur
+vérité terrain, pour mesurer la détection d'anomalies. Le seed final (P7) portera le volume à 1000 lots.
 """
 
 import hashlib
@@ -450,7 +450,7 @@ def _lot_vedette(session: Session, orgs: dict[str, Organisation]) -> Lot:
             nom=f"Colline de Savalou {i + 1}",
             filiere="anacarde",
             varietes=["Jumbo"],
-            geom=_carre(lat, lon, 0.0025),
+            geom=_carre(lat, lon, 0.0016),  # ≈ 3,1 ha : 1 300 kg donnent 0,42 t/ha (rendement courant)
             superficie_ha=0,
             commune="Savalou",
             departement="Collines",
@@ -646,7 +646,7 @@ def _lot_vedette(session: Session, orgs: dict[str, Organisation]) -> Lot:
     return lot
 
 
-def seeder(session: Session, nb_producteurs: int = 200) -> dict:
+def seeder(session: Session, nb_producteurs: int = 200, fraudes: bool = True) -> dict:
     initialiser(session)
     if session.scalar(select(Organisation).where(Organisation.nom == MARQUEUR)) is not None:
         return {"deja_fait": True}
@@ -654,6 +654,11 @@ def seeder(session: Session, nb_producteurs: int = 200) -> dict:
     vedette = _lot_vedette(session, orgs)
     _volume(session, orgs, nb_producteurs)
     session.flush()
+    injection = {"fraudes": 0, "ndvi": 0}
+    if fraudes:
+        from app.scripts.fraudes import injecter
+
+        injection = injecter(session, orgs, vedette)
     return {
         "deja_fait": False,
         "lot_vedette": vedette.code,
@@ -661,6 +666,7 @@ def seeder(session: Session, nb_producteurs: int = 200) -> dict:
         "parcelles": session.scalar(text("SELECT count(*) FROM parcelle")),
         "lots": session.scalar(text("SELECT count(*) FROM lot")),
         "evenements": session.scalar(text("SELECT count(*) FROM evenement")),
+        "fraudes_injectees": injection["fraudes"],
     }
 
 
@@ -673,7 +679,8 @@ def main() -> None:
     else:
         print(
             f"Seed terminé : {resultat['organisations']} organisations, {resultat['parcelles']} parcelles, "
-            f"{resultat['lots']} lots, {resultat['evenements']} événements. Lot vedette : {resultat['lot_vedette']}"
+            f"{resultat['lots']} lots, {resultat['evenements']} événements, {resultat['fraudes_injectees']} fraudes "
+            f"injectées. Lot vedette : {resultat['lot_vedette']}"
         )
 
 

@@ -53,6 +53,10 @@ export function TableauDeBord() {
         {a(...SAISIE, "auditeur") && <Tuile vers="/carte" icone="carte" libelle={t("menu.carte")} />}
         {a("validateur", "admin") && <Tuile vers="/validation" icone="coche" libelle={t("menu.validation_kyc")} />}
         {utilisateur.organisation && <Tuile vers="/dossier" icone="document" libelle={t("menu.dossier")} />}
+        <Tuile vers="/ia/qualite" icone="appareil_photo" libelle={t("menu.qualite")} />
+        <Tuile vers="/ia/previsions" icone="graphique" libelle={t("menu.previsions")} />
+        {a("auditeur", "validateur", "gestionnaire_org", "admin") && <Tuile vers="/ia/anomalies" icone="alerte" libelle={t("menu.anomalies")} />}
+        <Tuile vers="/assistant" icone="bulle" libelle={t("menu.assistant")} />
       </nav>
       <div className="mt-auto flex flex-col gap-3">
         {estAdmin && (

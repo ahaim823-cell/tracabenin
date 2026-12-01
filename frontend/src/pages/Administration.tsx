@@ -4,6 +4,7 @@ import { api } from "../api/client";
 import { useAuth } from "../auth/ContexteAuth";
 import { Alerte, BadgeSimule } from "../composants/Alerte";
 import { BlockchainAdmin } from "../composants/BlockchainAdmin";
+import { ModelesIaAdmin } from "../composants/Ia";
 import { messageErreur } from "../composants/messageErreur";
 import { Page } from "../composants/Page";
 
@@ -39,23 +40,19 @@ export function Administration() {
   const estAdmin = utilisateur?.roles.includes("admin") ?? false;
 
   useEffect(() => {
-    Promise.all([
-      api<ModuleSimule[]>("GET", "/admin/simulations"),
-      api<EntreeJournal[]>("GET", "/admin/journal?limite=30"),
-      estAdmin ? api<Sms[]>("GET", "/admin/sms-simules") : Promise.resolve([]),
-    ])
-      .then(([m, j, s]) => {
-        setModules(m);
-        setJournal(j);
-        setSms(s);
-      })
-      .catch((e) => setErreur(messageErreur(e, t)));
+    // Chaque liste est chargée indépendamment : la liste des modules simulés (honnêteté) s'affiche
+    // sans attendre le journal, plus lent sur une grosse base.
+    const surErreur = (e: unknown) => setErreur(messageErreur(e, t));
+    api<ModuleSimule[]>("GET", "/admin/simulations").then(setModules).catch(surErreur);
+    api<EntreeJournal[]>("GET", "/admin/journal?limite=30").then(setJournal).catch(surErreur);
+    if (estAdmin) api<Sms[]>("GET", "/admin/sms-simules").then(setSms).catch(surErreur);
   }, [estAdmin, t]);
 
   return (
     <Page titre={t("admin.titre")} retour="/tableau">
       {erreur && <Alerte ton="erreur">{erreur}</Alerte>}
       <BlockchainAdmin estAdmin={estAdmin} />
+      <ModelesIaAdmin />
       <section aria-labelledby="titre-simulations">
         <h2 id="titre-simulations" className="text-xl font-bold">
           {t("admin.simulations")}

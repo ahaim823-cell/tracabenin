@@ -23,7 +23,8 @@
   "accueil": {
     "titre": "Ẹ káàbọ̀",
     "connexion": "Wọlé",
-    "inscription": "Forúkọsílẹ̀"
+    "inscription": "Forúkọsílẹ̀",
+    "assistant": "Béèrè ìbéèrè"
   },
   "connexion": {
     "titre": "Wọlé",
@@ -105,7 +106,11 @@
   "menu": {
     "parcelles": "Ilẹ̀ oko mi",
     "lots": "Àwọn àpò ọjà",
-    "alertes": "Ìkìlọ̀"
+    "alertes": "Ìkìlọ̀",
+    "qualite": "Àyẹ̀wò dídára",
+    "previsions": "Àsọtẹ́lẹ̀",
+    "assistant": "Olùrànlọ́wọ́",
+    "anomalies": "Àìbójúmu"
   },
   "production": {
     "declarer_recolte": "Kéde ìkórè"
@@ -119,5 +124,11 @@
   },
   "verifier": {
     "titre": "Ṣàyẹ̀wò ọjà"
+  },
+  "ia": {
+    "assistant": {
+      "titre": "Olùrànlọ́wọ́",
+      "envoyer": "Firánṣẹ́"
+    }
   }
 }

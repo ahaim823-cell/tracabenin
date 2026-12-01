@@ -9,6 +9,7 @@ import { Bouton } from "../composants/Bouton";
 import { Carte } from "../composants/Carte";
 import { Champ, Liste } from "../composants/Champ";
 import { messageErreur } from "../composants/messageErreur";
+import { NdviParcelle } from "../composants/Ia";
 import { Page } from "../composants/Page";
 import { Etat, Pastille, Section, dateCourte, nombre } from "../composants/Ui";
 import { COULEUR_FILIERE, anneauGeojson } from "../lib/geo";
@@ -174,6 +175,7 @@ export function ParcelleDetail() {
       </Etat>
       {erreur && <Alerte ton="erreur">{erreur}</Alerte>}
       {message && <Alerte ton="succes">{message}</Alerte>}
+      {p && <NdviParcelle parcelleId={p.id} />}
 
       <Section titre={t("production.declarer_recolte")} icone="balance" testid="recoltes">
         <form className="flex flex-col gap-3" onSubmit={declarerRecolte}>

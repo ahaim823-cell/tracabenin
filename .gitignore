@@ -25,3 +25,7 @@ node_modules/.tmp/
 blockchain/coverage/
 blockchain/coverage.json
 blockchain/deploiements/local.json
+
+# IA : images téléchargées (re-téléchargeables, voir ia/README.md) et points de contrôle d'entraînement
+ia/donnees/
+ia/.venv/

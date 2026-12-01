@@ -5,6 +5,9 @@ import { useAuth } from "./auth/ContexteAuth";
 import { Accueil } from "./pages/Accueil";
 import { Administration } from "./pages/Administration";
 import { Alertes } from "./pages/Alertes";
+import { AnalyseQualite } from "./pages/AnalyseQualite";
+import { Anomalies } from "./pages/Anomalies";
+import { Assistant } from "./pages/Assistant";
 import { CarteParcelles } from "./pages/CarteParcelles";
 import { Connexion } from "./pages/Connexion";
 import { Dossier } from "./pages/Dossier";
@@ -14,6 +17,7 @@ import { Lots } from "./pages/Lots";
 import { NouveauLot } from "./pages/NouveauLot";
 import { NouvelleParcelle } from "./pages/NouvelleParcelle";
 import { ParcelleDetail } from "./pages/ParcelleDetail";
+import { Previsions } from "./pages/Previsions";
 import { Scan } from "./pages/Scan";
 import { Verifier } from "./pages/Verifier";
 import { Parcelles } from "./pages/Parcelles";
@@ -38,6 +42,9 @@ const ECRANS: [string, () => ReactNode][] = [
   ["/carte", () => <CarteParcelles />],
   ["/dossier", () => <Dossier />],
   ["/validation", () => <ValidationKyc />],
+  ["/ia/qualite", () => <AnalyseQualite />],
+  ["/ia/anomalies", () => <Anomalies />],
+  ["/ia/previsions", () => <Previsions />],
 ];
 
 /** Route protégée : redirige vers la connexion si aucune session n'est ouverte. */
@@ -58,6 +65,7 @@ export function App() {
       <Route path="/inscription" element={<Inscription />} />
       <Route path="/scan/:code" element={<Scan />} />
       <Route path="/verifier" element={<Verifier />} />
+      <Route path="/assistant" element={<Assistant />} />
       <Route
         path="/tableau"
         element={

@@ -7,7 +7,7 @@
 - [x] P0 Fondations (30/11/2026) — voir le détail ci-dessous
 - [x] P1 Cœur métier (30/11/2026) — voir le détail ci-dessous
 - [x] P2 Blockchain (30/11/2026) — voir le détail ci-dessous
-- [ ] P3 IA
+- [x] P3 IA (01/12/2026) — voir le détail ci-dessous
 - [ ] P4 Conformité
 - [ ] P5 Valeur économique
 - [ ] P6 Pilotage
@@ -141,6 +141,55 @@
 - **Jetons** : ils restent sur le compte de l'organisation émettrice ; leur transfert lors d'une vente arrive avec la place de marché (P5).
 - **Nœud local non persistant** : à chaque redémarrage du nœud Hardhat, l'API redéploie les contrats et réancre tout l'historique automatiquement.
 
+## P3 IA : fait
+Modules (`backend/app/ia/`, routes `/api/v1/ia/*`, documentation complète dans **docs/MODELES.md**) :
+- **Vision qualité** (A7.a1-a4) : MobileNetV3-Small par transfert d'apprentissage (PyTorch, projet `ia/`), exporté en ONNX, inférence onnxruntime côté API. Photo → classe → défauts (formule 8) → KOR estimé [DÉMO] → humidité (saisie, sinon capteur SIMULÉ + régression) → grade A/B/C selon les seuils de la filière. Le grade met à jour le lot et ajoute un événement « inspection » chaîné.
+  - Anacarde : modèle **réel** sur le jeu Kaggle « Cashewnuts Datasets » (CC0) ; exactitude 93,5 %, F1 macro 0,88 en validation croisée, mais **93 images distinctes seulement** (le jeu en annonce 7 200 : doublons, et son « test » copie l'entraînement, découvert par empreintes MD5).
+  - Ananas / soja / karité : modèle **[DÉMO]** sur images dessinées par programme (exactitude 98 %, sans valeur réelle).
+  - Maladies des feuilles d'anacardier (A7.d4) : jeu Kaggle « cashew-image-dataset » (MIT), dédoublonné (1 665 images communes entre son entraînement et son test), validation croisée sur 750 images : exactitude 87,9 %, F1 macro 0,88 (MODELES.md §2).
+- **Télédétection SIMULÉE** (A7.b1-b3) : réflectances Sentinel-2 simulées, NDVI par la formule, statut EUDR (forêt en 2020 si NDVI ≥ 0,60 ; non conforme si NDVI actuel < 0,40), alerte de stress si baisse > 20 % en 30 j. Courbe sur la fiche parcelle.
+- **Anomalies et fraudes** (A7.c1-c5) : règles (rendement z-score, bilan matière, itinéraire, alertes, doublons de producteurs et de lots) + Isolation Forest ; risque R = 1 − Π(1 − s_k). 34 fraudes injectées dans le seed (`app/scripts/fraudes.py`, vérité terrain en paramètre) : **34 détectées, 0 faux positif**. Écran auditeur « Anomalies » (confirmer / rejeter, relancer, rappel affiché).
+- **Prévisions [DÉMO]** (A7.d1-d2) : SARIMA(1,1,1)(0,1,1)₁₂ sur log(prix), ARIMA avec tendance pour le rendement, sur séries simulées ; MAE/MAPE sur la fin de série ; mois de vente conseillé.
+- **Météo SIMULÉE et conseils** (A7.d3, A7.d5) : météo déterministe par commune, alertes (forte pluie, chaleur, sécheresse) ; moteur de règles agronomiques par filière et par mois, conseils déclenchés par les alertes NDVI et météo.
+- **Chatbot** (A7.e1-e2) : TF-IDF en Python pur sur 32 questions-réponses fr/en, 21 réponses fon/yoruba (provisoires) ; voix par Web Speech API ; assistant acheteur sur un code TB-… à partir des seules données publiques du lot. Aucun LLM externe.
+- **Scores** (A7.f1-f3) : qualité du lot ; conformité C = Σ w_i·s_i (termes affichés, terme non mesurable = 0,5 « non mesuré ») ; crédit [DÉMO] p = σ(β0 + Σ β_j x_j) avec variables influentes (régression logistique entraînée sur 4 000 producteurs simulés, AUC 0,81).
+- Interface : pages Analyse qualité, Anomalies, Prévisions et météo, Assistant (public) ; blocs NDVI, scores, risque ; liste des modèles et de leurs métriques dans l'administration, avec badge DÉMO.
+
+### Tests P3
+- Unitaires (`tests/unit/test_ia.py`, 33 tests) : NDVI et statut EUDR, stress, risque, doublons de noms, prévisions et mois de vente, météo et conseils, chatbot (seuil, langues), grade depuis les probabilités (valeurs à la main), humidité, crédit.
+- Intégration : `test_ia_anomalies.py` (seed réduit : rappel ≥ 90 % par type, 0 faux positif, seed sans fraude = 0 anomalie, droits) ; `test_ia_api.py` (photo réelle → grade et lot mis à jour, modèles DÉMO, contrôles 401/403/415/422, NDVI, prévisions, chatbot, scores).
+- Vitest : `src/tests/p3.test.tsx` (analyse photo, anomalies, assistant, NDVI, courbe).
+- Playwright : `e2e/p3-ia.spec.ts` (photo → grade, question en fon sans compte, auditeur et rappel).
+- Total après P3 : 245 tests pytest, 19 tests Hardhat (98,8 % des lignes), 32 tests Vitest, 10 tests Playwright, tous verts le 01/12/2026.
+- Corrections faites pendant la vérification (dans le code, pas dans les tests) : bloc de risque qui cassait la fiche lot sur une réponse inattendue (test de non-régression ajouté), clé de traduction manquante, console d'administration qui attendait la requête la plus lente avant d'afficher les modules simulés.
+
+### Vérification des critères (SPEC §7)
+| Critère | État |
+|---|---|
+| A7.a1 vision anacarde réelle, métriques | Fait (jeu public très petit, signalé) ; autres filières [DÉMO] |
+| A7.a2 défauts = classes du classifieur | Fait (I) |
+| A7.a3 humidité estimée [DÉMO] | Fait (U) |
+| A7.a4 grade automatique | Fait (U, I, E) |
+| A7.b1-b3 NDVI, EUDR, stress | Fait sur données SIMULÉES (U, I) |
+| A7.c1-c4 fraudes détectées, rappel ≥ 90 % | Fait : 100 %, 0 faux positif (I, MODELES.md §5) |
+| A7.c5 risque dans [0,1] | Fait (U, I) |
+| A7.d1-d2 prévisions, mois de vente | Fait [DÉMO] (U, I) |
+| A7.d3 conseils par règles | Fait (U) |
+| A7.d4 maladies des feuilles | Fait sur jeu public réel (I) |
+| A7.d5 météo SIMULÉE, alertes | Fait (U, I) |
+| A7.e1 chatbot fr/en, 20 réponses fon/yoruba, voix | Fait (21 réponses ; traductions à relire) |
+| A7.e2 assistant acheteur | Fait (I, E) |
+| A7.f1-f3 scores | Fait ; crédit [DÉMO] (U, I) |
+
+### Écarts restants de P3 (signalés honnêtement)
+- **Jeu anacarde minuscule** (93 images détourées) : métriques très incertaines, rien de garanti sur des photos de terrain ; le commerce porte sur la noix brute (test de coupe), que la photo ne remplace pas.
+- **Ananas, soja, karité** : modèle [DÉMO] sur dessins, sans valeur réelle.
+- **KOR estimé d'après la photo** : hypothèse non étalonnée [DÉMO] ; une mesure saisie la remplace toujours.
+- **Prévisions, crédit, NDVI, météo** : données SIMULÉES ; les métriques ne valent que sur ces simulations.
+- **Fraudes injectées « franches »** : des fraudes subtiles (rendement × 1,5, détour de 3 km) passeraient sous les seuils.
+- **Score de crédit** : visible par le producteur et l'administrateur seulement ; partage au financeur avec consentement en P5.
+- **Open-Meteo** non branché (option prévue, désactivée).
+
 ## Éléments SIMULÉS (à lister honnêtement)
 Livrés :
 - **SMS / OTP** (P0) : les SMS sont enregistrés dans la table `sms_simule`, visibles dans la console admin ; en mode `SMS_MODE=simulated` le code OTP est aussi renvoyé par l'API et affiché à l'écran avec l'étiquette SIMULÉ.
@@ -149,10 +198,15 @@ Livrés :
 - **Consensus multi-nœuds** (P2) : un seul nœud ; les validateurs du consortium sont des comptes inscrits dans le contrat `Gouvernance`, leurs clés sont conservées (chiffrées) par le serveur.
 - **Montants du séquestre** (P2) : monnaie de test du réseau local.
 - **Fonds des comptes validateurs** (P2) : 10 ETH de test versés par le compte 0 du nœud local.
+- **Imagerie Sentinel-2** (P3) : réflectances rouge / proche infrarouge simulées (`app/ia/teledetection.py`) ; NDVI, statut EUDR et alertes calculés dessus.
+- **Météo** (P3) : séries déterministes par commune (`app/ia/meteo.py`).
+- **Capteur d'humidité** (P3) : lecture capacitive simulée, convertie par régression linéaire [DÉMO].
+- **Modèles [DÉMO]** (P3) : vision ananas / soja / karité (images dessinées), KOR estimé par la photo, prévisions de prix et de rendement (séries simulées), score de crédit (producteurs simulés).
+- **Fraudes injectées** (P3) : 34 fraudes connues ajoutées au seed pour mesurer la détection (vérité terrain dans le paramètre `verite_terrain`).
 - **Données de démonstration** (P1) : organisations, personnes, pièces KYC (images neutres), conteneur, déclaration en douane et navire du lot vedette sont fictifs.
 
 Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la console admin) :
-- WhatsApp, e-mail (P6) ; mobile money MTN / Moov / Celtiis et virements (P5) ; imagerie Sentinel, météo, indice d'assurance (P3) ; laboratoires et documents d'export (P4) ; USSD (P7) ; modèles IA sur données simulées, marqués DÉMO (P3).
+- WhatsApp, e-mail (P6) ; mobile money MTN / Moov / Celtiis et virements (P5) ; indice d'assurance (P5) ; laboratoires et documents d'export (P4) ; USSD (P7).
 
 ## Décisions techniques
 - JSON canonique du chaînage = RFC 8785 (bibliothèque `rfc8785`) ; concaténation avec H_(n−1) en hexadécimal minuscule.
@@ -178,6 +232,13 @@ Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la consol
 - P2 : le vérificateur reconstruit le contenu de chaque événement depuis les colonnes de la base (et non depuis la copie hachée stockée) ; toute modification d'une colonne est détectée.
 - P2 : position des parcelles publiée arrondie à 0,01° (≈ 1 km) sur la page publique (protection des producteurs).
 - P2 : web3.py 8 ; client blockchain partagé entre les requêtes.
+- P3 : modèles ONNX (≈ 4,3 Mo chacun) versionnés dans le dépôt : l'API fonctionne après `docker compose up` sans entraînement ; PyTorch reste dans le projet séparé `ia/` (l'API n'embarque que onnxruntime).
+- P3 : évaluation des modèles de vision par validation croisée sur images **dédoublonnées** (MD5), jamais sur le « test » fourni par les jeux (fuites constatées).
+- P3 : TF-IDF écrit en Python pur (32 entrées : inutile d'ajouter une dépendance) ; seuil de similarité 0,35 mesuré sur des questions hors sujet.
+- P3 : Prophet non utilisé (installation lourde sous Windows) ; SARIMA de statsmodels.
+- P3 : injection des fraudes connues dans le seed faite dès P3 (nécessaire pour mesurer A7.c) ; `seeder(..., fraudes=False)` donne un seed propre.
+- P3 : une anomalie ouverte qui n'est plus détectée est retirée à l'analyse suivante ; une anomalie confirmée ou rejetée par un auditeur est conservée.
+- P3 : score de crédit visible seulement par l'organisation concernée et l'administrateur jusqu'au consentement (P5).
 - Chatbot TF-IDF, conseils agronomiques par règles, ZK limité à la divulgation sélective (Merkle), vision anacarde d'abord, SARIMA avant Prophet (décisions de l'étape 0).
 
 ## Problèmes connus
@@ -185,4 +246,5 @@ Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la consol
 - Python 3.11 installé via uv (seul 3.14 était présent).
 - Machine lente aux imports Python (≈ 10 s) : la suite backend prend plusieurs minutes ; le seed complet ≈ 3 min.
 - Traductions fon et yoruba provisoires, marquées « à faire relire » dans les fichiers ; à valider par des locuteurs natifs avant la démo.
+- Entraînement des modèles de vision très lent sur cette machine (CPU seul : ≈ 4,5 h pour le modèle DÉMO) ; nombre d'images par classe plafonné (`IA_MAX_PAR_CLASSE`) pour les feuilles et le DÉMO.
 - `starlette.testclient` émet un avertissement de dépréciation (httpx) sans impact.

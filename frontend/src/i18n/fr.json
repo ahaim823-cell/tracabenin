@@ -11,6 +11,7 @@
     "yo": "Yorùbá"
   },
   "commun": {
+    "filtrer": "Filtrer par type",
     "ecouter": "Écouter",
     "chargement": "Chargement…",
     "retour": "Retour",
@@ -25,7 +26,8 @@
     "connexion": "Se connecter",
     "inscription": "Créer un compte",
     "verifier": "Vérifier un produit",
-    "lot_vedette": "Voir un exemple : anacarde de Savalou"
+    "lot_vedette": "Voir un exemple : anacarde de Savalou",
+    "assistant": "Poser une question"
   },
   "connexion": {
     "titre": "Connexion",
@@ -128,7 +130,11 @@
     "dossier": "Mon dossier",
     "validation_kyc": "Valider les dossiers",
     "transferts": "Transferts à signer",
-    "calendrier": "Calendrier"
+    "calendrier": "Calendrier",
+    "qualite": "Analyse qualité",
+    "previsions": "Prévisions et conseils",
+    "assistant": "Assistant",
+    "anomalies": "Anomalies"
   },
   "parcelles": {
     "titre": "Mes parcelles",
@@ -456,5 +462,132 @@
     "traiter": "Ancrer la file maintenant",
     "export_journal": "Journal (CSV)",
     "export_ancrages": "Ancrages (CSV)"
+  },
+  "ia": {
+    "demo": "DÉMO",
+    "simule": "SIMULÉ",
+    "qualite": {
+      "titre": "Analyse qualité",
+      "mode_produit": "Produit (grade)",
+      "mode_feuille": "Maladie des feuilles",
+      "filiere": "Filière",
+      "photo": "Photo de l'échantillon",
+      "photo_aide": "Quelques noix sur un fond uni, bien éclairées",
+      "photo_feuille": "Photo d'une feuille",
+      "lot": "Code du lot (facultatif)",
+      "humidite": "Humidité mesurée (%)",
+      "calibre": "Calibre ou KOR (facultatif)",
+      "brix": "Brix (°)",
+      "matiere_grasse": "Matière grasse (%)",
+      "analyser": "Analyser la photo",
+      "analyse_en_cours": "Analyse en cours…",
+      "resultat": "Résultat",
+      "grade": "Grade",
+      "classe": "Classe reconnue",
+      "defauts": "Défauts",
+      "humidite_estimee": "Humidité estimée",
+      "estimations": "Valeurs estimées",
+      "modele": "Modèle",
+      "confiance": "Confiance",
+      "manquants": "Critères non mesurés : le grade A ou B n'est pas accordé sans eux",
+      "historique": "Analyses récentes",
+      "aucune": "Aucune analyse"
+    },
+    "anomalies": {
+      "titre": "Anomalies et fraudes",
+      "analyser": "Relancer la détection",
+      "evaluation": "Détection des fraudes injectées (seed)",
+      "rappel": "Rappel",
+      "faux_positifs": "Faux positifs",
+      "total": "{{n}} anomalies",
+      "confirmer": "Confirmer",
+      "rejeter": "Rejeter",
+      "score": "Score",
+      "aucune": "Aucune anomalie",
+      "tous": "Tous les types",
+      "statut": {
+        "ouverte": "Ouverte",
+        "confirmee": "Confirmée",
+        "rejetee": "Rejetée"
+      },
+      "types": {
+        "rendement": "Rendement anormal",
+        "bilan_matiere": "Bilan matière",
+        "itineraire": "Itinéraire dévié",
+        "delai": "Délai dépassé",
+        "doublon_lot": "Lot en double",
+        "doublon_producteur": "Producteur en double",
+        "qr_duplique": "QR suspect",
+        "chaine_froid": "Chaîne du froid"
+      }
+    },
+    "previsions": {
+      "titre": "Prévisions et conseils",
+      "prix": "Prix (FCFA/kg)",
+      "rendement": "Rendement (t/ha)",
+      "vendre": "Mois de vente conseillé",
+      "mae": "Erreur moyenne (MAE)",
+      "mape": "Erreur relative (MAPE)",
+      "historique": "Historique",
+      "prevision": "Prévision",
+      "meteo": "Météo",
+      "commune": "Commune",
+      "alertes_meteo": "Alertes climatiques",
+      "aucune_alerte": "Aucune alerte",
+      "pluie_30j": "Pluie sur 30 jours",
+      "conseils": "Conseils agronomiques",
+      "demo_series": "Séries simulées : tendance indicative, pas une cotation officielle",
+      "chargement_long": "Calcul du modèle (jusqu'à une minute la première fois)…"
+    },
+    "assistant": {
+      "titre": "Assistant",
+      "champ": "Votre question",
+      "envoyer": "Envoyer",
+      "parler": "Parler",
+      "accueil": "Posez une question (démarches, qualité, prix…) ou donnez un code de lot TB-… pour connaître son origine.",
+      "traduction": "Pas encore de traduction : réponse en français",
+      "a_valider": "Traduction à valider",
+      "voir_lot": "Voir la fiche du lot",
+      "suggestions": "Voir aussi"
+    },
+    "ndvi": {
+      "titre": "Végétation (NDVI)",
+      "eudr": "Statut EUDR",
+      "stress": "Stress hydrique",
+      "baisse": "Évolution sur 30 jours",
+      "ndvi_2020": "NDVI 2020",
+      "ndvi_actuel": "NDVI actuel",
+      "simule": "Imagerie satellite SIMULÉE",
+      "statut": {
+        "conforme": "Conforme",
+        "a_verifier": "À vérifier",
+        "non_conforme": "Non conforme (déboisement après 2020)"
+      },
+      "oui": "Oui",
+      "non": "Non"
+    },
+    "scores": {
+      "conformite": "Score de conformité",
+      "credit": "Score de crédit",
+      "risque": "Score de risque",
+      "qualite": "Score qualité",
+      "calculer": "Calculer",
+      "variables": "Variables influentes",
+      "favorable": "favorable",
+      "defavorable": "défavorable",
+      "termes": {
+        "documents": "Documents",
+        "tracabilite": "Traçabilité",
+        "qualite": "Qualité",
+        "environnement": "Environnement",
+        "livraison": "Livraisons"
+      },
+      "aucune_anomalie": "Aucune anomalie"
+    },
+    "admin": {
+      "modeles": "Modèles d'IA (vision)",
+      "absent": "non entraîné",
+      "exactitude": "Exactitude (validation croisée)"
+    }
   }
 }

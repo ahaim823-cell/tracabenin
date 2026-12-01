@@ -1,0 +1,113 @@
+{
+  "nom": "anacarde_feuilles",
+  "titre": "Maladies des feuilles d'anacardier",
+  "version": "anacarde_feuilles-mobilenetv3s-20261201",
+  "architecture": "MobileNetV3-Small (ImageNet, convolutions gelées) + tête 576→256→classes",
+  "classes": [
+    "anthracnose",
+    "gumosis",
+    "healthy",
+    "leaf miner",
+    "red rust"
+  ],
+  "taille": 224,
+  "moyenne": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "ecart_type": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "source_donnees": "Kaggle ayushbpanchal/cashew-image-dataset (feuilles d'anacardier), licence MIT",
+  "demo": false,
+  "donnees": {
+    "fichiers": 25811,
+    "images_uniques": 24145,
+    "retenues_par_classe": {
+      "anthracnose": 150,
+      "gumosis": 150,
+      "healthy": 150,
+      "leaf miner": 150,
+      "red rust": 150
+    }
+  },
+  "augmentation": "1 versions augmentées par image (fond, rotation, symétrie, luminosité, contraste)",
+  "metriques_test": {
+    "protocole": "validation croisée stratifiée en 5 plis sur 750 images uniques (sans doublon entre plis)",
+    "exactitude": 0.8787,
+    "par_classe": {
+      "anthracnose": {
+        "precision": 0.7838,
+        "rappel": 0.7733,
+        "f1": 0.7785,
+        "support": 150
+      },
+      "gumosis": {
+        "precision": 0.9867,
+        "rappel": 0.9867,
+        "f1": 0.9867,
+        "support": 150
+      },
+      "healthy": {
+        "precision": 0.8477,
+        "rappel": 0.8533,
+        "f1": 0.8505,
+        "support": 150
+      },
+      "leaf miner": {
+        "precision": 0.8421,
+        "rappel": 0.8533,
+        "f1": 0.8477,
+        "support": 150
+      },
+      "red rust": {
+        "precision": 0.9329,
+        "rappel": 0.9267,
+        "f1": 0.9298,
+        "support": 150
+      }
+    },
+    "f1_macro": 0.8786,
+    "matrice_confusion": [
+      [
+        116,
+        0,
+        13,
+        15,
+        6
+      ],
+      [
+        0,
+        148,
+        2,
+        0,
+        0
+      ],
+      [
+        12,
+        2,
+        128,
+        7,
+        1
+      ],
+      [
+        12,
+        0,
+        7,
+        128,
+        3
+      ],
+      [
+        8,
+        0,
+        1,
+        2,
+        139
+      ]
+    ]
+  },
+  "duree_entrainement_s": 545
+}

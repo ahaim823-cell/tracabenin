@@ -16,6 +16,7 @@ import { useDonnees } from "../api/useDonnees";
 import { useAuth } from "../auth/ContexteAuth";
 import { Alerte } from "../composants/Alerte";
 import { BlockchainLot } from "../composants/BlockchainLot";
+import { RisqueLot } from "../composants/Ia";
 import { Bouton } from "../composants/Bouton";
 import { Champ, Liste } from "../composants/Champ";
 import { Icone } from "../composants/Icone";
@@ -142,6 +143,7 @@ export function LotDetail() {
       </Etat>
       {erreur && <Alerte ton="erreur">{erreur}</Alerte>}
       {message && <Alerte ton="succes">{message}</Alerte>}
+      {l && <RisqueLot code={l.code} />}
       {l && (
         <BlockchainLot
           code={l.code}

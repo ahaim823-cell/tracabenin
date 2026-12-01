@@ -23,7 +23,8 @@
   "accueil": {
     "titre": "Kúɖéwù",
     "connexion": "Byɔ́ mɛ",
-    "inscription": "Wlán nyikɔ"
+    "inscription": "Wlán nyikɔ",
+    "assistant": "Kanbyɔ́ ɖé"
   },
   "connexion": {
     "titre": "Byɔ́ mɛ",
@@ -104,7 +105,11 @@
   },
   "menu": {
     "parcelles": "Glè ce lɛ",
-    "lots": "Akpò lɛ"
+    "lots": "Akpò lɛ",
+    "qualite": "Nǔ ɖagbe kpɔ́n",
+    "previsions": "Ayixa lɛ",
+    "assistant": "Alɔdotɔ́",
+    "anomalies": "Nǔ gblégblé"
   },
   "scan": {
     "statut": {
@@ -114,5 +119,11 @@
   },
   "verifier": {
     "titre": "Kpɔ́n nǔ ɔ"
+  },
+  "ia": {
+    "assistant": {
+      "titre": "Alɔdotɔ́",
+      "envoyer": "Sɛ́ dó"
+    }
   }
 }

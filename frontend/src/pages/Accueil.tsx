@@ -38,6 +38,9 @@ export function Accueil() {
         <Bouton icone="bouclier" variante="secondaire" onClick={() => naviguer("/verifier")}>
           {t("accueil.verifier")}
         </Bouton>
+        <Bouton icone="graphique" variante="discret" onClick={() => naviguer("/simulateur-valeur")}>
+          {t("accueil.simulateur")}
+        </Bouton>
         <Bouton
           icone="qr"
           variante="discret"

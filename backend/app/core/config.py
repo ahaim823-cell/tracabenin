@@ -40,6 +40,8 @@ class Parametres(BaseSettings):
     blockchain_fonds_noeud_eth: float = 10.0
 
     mobile_money_mode: str = "simulated"
+    # Secret partagé avec l'opérateur de paiement pour signer les notifications (webhook HMAC-SHA256)
+    paiement_webhook_secret: str = "changeme-secret-webhook-paiement"
     satellite_mode: str = "simulated"
     sms_mode: str = "simulated"
 

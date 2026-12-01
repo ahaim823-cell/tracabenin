@@ -23,8 +23,9 @@ MODULES = [
         "module": "Mobile money MTN / Moov / Celtiis, virements",
         "statut": "SIMULÉ",
         "phase": "P5",
-        "disponible": False,
-        "description": "Paiements fictifs avec statuts et webhook simulés.",
+        "disponible": True,
+        "description": "Paiements fictifs : statuts en attente / succès / échec, notification de l'« opérateur » "
+        "signée (HMAC-SHA256) et traitée comme un vrai webhook ; aucun argent ne circule.",
     },
     {
         "module": "Imagerie satellite Sentinel (NDVI, déforestation)",
@@ -40,7 +41,8 @@ MODULES = [
         "phase": "P3",
         "disponible": True,
         "description": "Météo par commune (30 jours passés, 7 jours prévus) générée selon la zone climatique ; "
-        "alertes réelles sur ces données. Indice d'assurance : P5.",
+        "alertes réelles sur ces données. Assurance indicielle (P5) : pluie cumulée calculée sur cette météo "
+        "SIMULÉE ; déclenchement et versement de l'indemnité réels dans la plateforme (versement SIMULÉ).",
     },
     {
         "module": "Capteurs IoT et GPS de transport",
@@ -64,7 +66,7 @@ MODULES = [
         "phase": "P2",
         "disponible": True,
         "description": "Le contrat Sequestre est réel et testé ; les montants sont en monnaie de test du réseau local "
-        "(branchement au mobile money en P5).",
+        "(1 FCFA représenté par 1 gwei). En production, les fonds viendraient du mobile money ou d'un virement.",
     },
     {
         "module": "Laboratoires d'analyse",
@@ -128,6 +130,21 @@ MODULES = [
         "disponible": True,
         "description": "Régression logistique entraînée sur 4 000 producteurs simulés ; formule exacte, "
         "variables influentes affichées.",
+    },
+    {
+        "module": "Prix de référence bord-champ",
+        "statut": "DÉMO",
+        "phase": "P5",
+        "disponible": True,
+        "description": "Séries mensuelles SIMULÉES (aucune série publique fiable téléchargeable) ; les prix observés "
+        "sur la plateforme (contrats signés) sont réels.",
+    },
+    {
+        "module": "Programmes de subvention",
+        "statut": "DÉMO",
+        "phase": "P5",
+        "disponible": True,
+        "description": "Deux programmes fictifs ; le contrôle d'éligibilité et le versement (SIMULÉ) sont réels.",
     },
     {
         "module": "Notifications SMS",

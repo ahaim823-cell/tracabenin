@@ -182,4 +182,5 @@ export interface ScanConformite {
   avis: { moyenne: number | null; nombre: number; commentaires: { note: number; commentaire: string; jour: string }[] };
   rappel: { motif: string | null; date: string | null } | null;
   passeport: string;
+  commander?: { annonce_id: string | null; lien: string };
 }

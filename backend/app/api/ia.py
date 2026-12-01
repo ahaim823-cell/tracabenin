@@ -273,13 +273,21 @@ def changer_statut(
 # --- Scores -------------------------------------------------------------------------------------------------
 
 
-def _organisation(session: Session, ctx: Contexte, identifiant: str) -> Organisation:
+def _organisation(
+    session: Session, ctx: Contexte, identifiant: str, portee_consentie: str | None = None
+) -> Organisation:
     try:
         org = session.get(Organisation, uuid.UUID(identifiant))
     except ValueError:
         org = None
     if org is None:
         raise introuvable("Organisation")
+    if portee_consentie:
+        # Un financeur titulaire d'un consentement actif voit cette donnée sans être rattaché à l'organisation
+        from app.economie.finance import acces_financeur
+
+        if acces_financeur(session, ctx.utilisateur.organisation_id, org.id, portee_consentie):
+            return org
     exiger_visible(session, ctx, org.id, "cette organisation")
     return org
 
@@ -308,14 +316,20 @@ def score(
             return {**ia_anomalies.risque(session, "lot", lot.id), "lot": lot.code}
         org = _organisation(session, ctx, identifiant)
         return {**ia_anomalies.risque(session, "organisation", org.id), "organisation": org.nom}
-    org = _organisation(session, ctx, identifiant)
+    org = _organisation(session, ctx, identifiant, "score_credit" if type_score == "credit" else None)
     if type_score == "conformite":
         return scores.conformite(session, org)
-    # Crédit : donnée sensible, réservée au producteur lui-même et à l'administrateur. Le partage avec un
-    # financeur exigera un consentement actif (P5, A11.x) : refusé tant que ce module n'existe pas.
-    if "admin" not in ctx.roles and ctx.utilisateur.organisation_id != org.id:
+    # Crédit : donnée sensible, visible par le producteur lui-même, l'administrateur, et un financeur à qui le
+    # producteur a donné un consentement actif « score_credit » (A11.2) ; un retrait révoque l'accès aussitôt.
+    from app.economie.finance import acces_financeur
+
+    if (
+        "admin" not in ctx.roles
+        and ctx.utilisateur.organisation_id != org.id
+        and not acces_financeur(session, ctx.utilisateur.organisation_id, org.id, "score_credit")
+    ):
         raise interdit(
-            "Le score de crédit n'est visible que par le producteur (partage sur consentement : P5)"
+            "Score de crédit visible par le producteur, ou par un financeur avec son consentement actif"
         )
     resultat = scores.credit(session, org)
     journaliser(session, "ia.score.credit", ctx.utilisateur, "organisation", org.id, ip=ip_client(request))

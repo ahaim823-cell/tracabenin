@@ -31,12 +31,14 @@ from app.modeles import (
     Adhesion,
     Certification,
     CultureHistorique,
+    EcheanceCredit,
     Entrepot,
     Exploitation,
     Fichier,
     Intrant,
     KycDocument,
     Lot,
+    Noeud,
     NonConformite,
     Organisation,
     Parametre,
@@ -765,6 +767,131 @@ def _conformite_demo(session: Session, orgs: dict[str, Organisation], vedette: L
     )
 
 
+def _economie_demo(session: Session, orgs: dict[str, Organisation]) -> None:
+    """Place de marché et financement de démonstration (données FICTIVES, paiements SIMULÉS)."""
+    from app.economie import contrats, finance, marche, paiements
+    from app.economie.regles import echeancier
+
+    aujourd_hui = date.today()
+    marche.assurer_prix_reference(session)
+    coop, expo, acheteur, banque, prod = (
+        orgs["cooperative"],
+        orgs["exportateur"],
+        orgs["acheteur"],
+        orgs["banque"],
+        orgs["producteur"],
+    )
+    # Offres : lots disponibles détenus et possédés par des coopératives (un par filière, le premier aux enchères)
+    vus = set()
+    for x in session.scalars(
+        select(Lot)
+        .join(Organisation, Organisation.id == Lot.proprietaire_org_id)
+        .where(Organisation.type_acteur == "cooperative", Lot.statut.in_(("cree", "stocke")))
+        .order_by(Lot.code)
+    ).all():
+        if x.filiere in vus or x.detenteur_org_id != x.proprietaire_org_id:
+            continue
+        vus.add(x.filiere)
+        prix = {"anacarde": 420, "ananas": 180, "soja": 290, "karite": 210}[x.filiere]
+        enchere = x.filiere == "anacarde"
+        marche.creer_annonce(
+            session,
+            session.get(Organisation, x.proprietaire_org_id),
+            {
+                "type": "offre",
+                "filiere": x.filiere,
+                "quantite_kg": round(x.quantite_kg_courante, 1),
+                "prix_fcfa_kg": prix,
+                "enchere": enchere,
+                "date_fin": datetime.now(UTC) + timedelta(days=2) if enchere else None,
+                "prix_reserve": prix + 20 if enchere else None,
+                "description": "Lot tracé de la parcelle au magasin (démonstration)",
+            },
+            x,
+        )
+    # Demandes d'achat
+    for auteur, filiere, q, prix in (
+        (acheteur, "anacarde", 2000, 440),
+        (expo, "soja", 5000, 300),
+        (acheteur, "karite", 1500, 230),
+    ):
+        marche.creer_annonce(
+            session,
+            auteur,
+            {"type": "demande", "filiere": filiere, "quantite_kg": q, "prix_fcfa_kg": prix, "grade_min": "B"},
+            None,
+        )
+    # Contrats passés payés (prix observés sur la plateforme) : sans lot, signés il y a 1 à 3 mois
+    for k, (q, prix) in enumerate(((3000, 395), (2500, 405), (4000, 412))):
+        c = contrats.proposer(
+            session, expo, vendeur=coop, acheteur=expo, filiere="anacarde", quantite_kg=q, prix_fcfa_kg=prix,
+            conditions={"mode_paiement": "mobile_money", "historique": True},
+        )  # fmt: skip
+        contrats.signer_contrat(session, c, coop)
+        c.signe_le = datetime.now(UTC) - timedelta(days=30 * (3 - k))
+        f = contrats.facture_de(session, c)
+        p = paiements.creer(
+            session, objet_type="facture", objet_id=f.id, canal="mtn", montant_fcfa=f.montant_fcfa,
+            payeur_org_id=expo.id, beneficiaire_org_id=coop.id, telephone="+22997000005",
+        )  # fmt: skip
+        paiements.simuler_operateur(session, p.reference, "succes")
+    # Financement du producteur de démonstration : consentement, crédit en cours, demande en attente
+    finance.accorder(session, prod, banque, "score_credit")
+    credit = finance.demander_credit(
+        session, prod, banque, type_="microcredit", montant=300_000, duree_mois=6, objet="Achat de sacs et bâches de séchage",
+        contrat=None,
+    )  # fmt: skip
+    credit.statut, credit.taux_annuel, credit.decide_le = (
+        "accorde",
+        0.12,
+        datetime.now(UTC) - timedelta(days=95),
+    )
+    debut = aujourd_hui - timedelta(days=95)
+    for ligne in echeancier(300_000, 0.12, 6, debut):
+        payee = ligne["date"] < aujourd_hui
+        session.add(
+            EcheanceCredit(
+                credit_id=credit.id,
+                numero=ligne["numero"],
+                date=ligne["date"],
+                montant_fcfa=ligne["montant"],
+                capital_fcfa=ligne["capital"],
+                interets_fcfa=ligne["interets"],
+                paye_fcfa=ligne["montant"] if payee else 0,
+                payee=payee,
+            )  # fmt: skip
+        )
+    finance.demander_credit(
+        session, prod, banque, type_="prefinancement", montant=450_000, duree_mois=8,
+        objet="Préfinancement de la campagne 2027", contrat=None,
+    )  # fmt: skip
+    # Assurance indicielle : période de juillet passée ; seuil de démonstration fixé au-dessus de la pluie simulée
+    # pour que « Évaluer les polices » montre un déclenchement (hypothèse de démo affichée comme telle)
+    juillet = (date(aujourd_hui.year, 7, 1), date(aujourd_hui.year, 7, 31))
+    cumul = finance.pluie_cumulee("Savalou", *juillet)
+    finance.souscrire(
+        session, prod, filiere="anacarde", commune="Savalou", debut=juillet[0], fin=juillet[1],
+        seuil_mm=round(cumul + 25), indemnite=150_000,
+    )  # fmt: skip
+    finance.candidater(session, prod, "BIO-DEMO")
+    # Nœud validateur du consortium : le Bureau Certif Bénin valide les livraisons (libération des séquestres).
+    # Inscrit sur la chaîne au déploiement des contrats, ou à sa première validation.
+    from eth_account import Account
+
+    from app.core.securite import chiffrer
+
+    if session.scalar(select(Noeud).where(Noeud.organisation_id == orgs["certificateur"].id)) is None:
+        compte = Account.create()
+        session.add(
+            Noeud(
+                organisation_id=orgs["certificateur"].id,
+                adresse=compte.address,
+                cle_chiffree=chiffrer(compte.key.hex()),
+            )
+        )
+    session.flush()
+
+
 def seeder(session: Session, nb_producteurs: int = 200, fraudes: bool = True) -> dict:
     initialiser(session)
     if session.scalar(select(Organisation).where(Organisation.nom == MARQUEUR)) is not None:
@@ -775,6 +902,7 @@ def seeder(session: Session, nb_producteurs: int = 200, fraudes: bool = True) ->
     session.flush()
     _environnement_demo(session)
     _conformite_demo(session, orgs, vedette)
+    _economie_demo(session, orgs)
     session.flush()
     injection = {"fraudes": 0, "ndvi": 0}
     if fraudes:

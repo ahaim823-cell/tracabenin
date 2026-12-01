@@ -12,7 +12,7 @@ from app.conformite.environnement import classe_agroforesterie
 from app.conformite.referentiel import STANDARDS
 from app.conformite.regles import part_producteur
 from app.ia import teledetection
-from app.modeles import AvisProduit, Evenement, Lot, Organisation, Parcelle, Rappel
+from app.modeles import Annonce, AvisProduit, Evenement, Lot, Organisation, Parcelle, Rappel
 from app.services import lots as service_lots
 
 
@@ -56,6 +56,11 @@ def enrichissement(session: Session, lot: Lot) -> dict:
     prix_export = _prix(session, lot, "prix_fob_fcfa_kg")
     part = part_producteur(prix_producteur, prix_export)
     producteurs = {p.organisation_id for p in parcelles}
+    annonce = session.scalar(
+        select(Annonce)
+        .where(Annonce.lot_id == lot.id, Annonce.type == "offre", Annonce.statut == "ouverte")
+        .limit(1)
+    )
     rappel = None
     if lot.statut == "rappele":
         r = session.scalar(
@@ -105,4 +110,9 @@ def enrichissement(session: Session, lot: Lot) -> dict:
         "avis": resume_avis(session, lot),
         "rappel": rappel,
         "passeport": f"/passeport/{lot.code}",
+        # A9.8 : commander le lot (annonce ouverte) ou, à défaut, voir les offres de la filière
+        "commander": {
+            "annonce_id": str(annonce.id) if annonce else None,
+            "lien": f"/marche/annonces/{annonce.id}" if annonce else f"/marche?filiere={lot.filiere}",
+        },
     }

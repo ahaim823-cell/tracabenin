@@ -139,6 +139,7 @@ PARAMETRES = [
     ("alerte_peremption_jours", 7, "Nombre de jours avant péremption déclenchant une alerte"),
     ("choc_max_g", 4, "Accélération (g) au-delà de laquelle un choc est signalé (capteur SIMULÉ)"),
     ("qr_scans_max_heure", 50, "Nombre de scans d'un même QR par heure au-delà duquel le scan est suspect"),
+    ("enchere_pas_fcfa_kg", 5, "Écart minimal entre deux offres d'enchère (FCFA/kg)"),
     (
         "rappel_fenetre_jours",
         120,

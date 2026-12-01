@@ -24,7 +24,8 @@
     "titre": "Ẹ káàbọ̀",
     "connexion": "Wọlé",
     "inscription": "Forúkọsílẹ̀",
-    "assistant": "Béèrè ìbéèrè"
+    "assistant": "Béèrè ìbéèrè",
+    "simulateur": "Èló ni àgbẹ̀ ń rí? (ẹ̀rọ ìṣirò)"
   },
   "connexion": {
     "titre": "Wọlé",
@@ -114,7 +115,12 @@
     "notifications": "Ìfitónilétí",
     "certifications": "Ìwé-ẹ̀rí",
     "non_conformites": "Àìbófinmu",
-    "rappels": "Ìpè ọjà padà"
+    "rappels": "Ìpè ọjà padà",
+    "marche": "Ọjà",
+    "contrats": "Àdéhùn",
+    "prix": "Iye owó ìtọ́kasí",
+    "financement": "Owó ìrànlọ́wọ́",
+    "financeur": "Ààyè àwọn ayánilówó"
   },
   "production": {
     "declarer_recolte": "Kéde ìkórè"
@@ -142,7 +148,9 @@
     "votre_note": "Ìdíwọ̀n yín",
     "etoiles": "Ìràwọ̀ {{n}}",
     "commentaire": "Ọ̀rọ̀ (kò pọn dandan)",
-    "donner_avis": "Fi èrò mi ránṣẹ́"
+    "donner_avis": "Fi èrò mi ránṣẹ́",
+    "commander": "Bèèrè ọjà yìí",
+    "soutenir": "Ṣe àtìlẹ́yìn: wo àwọn ọjà tí wọ́n ń tà"
   },
   "verifier": {
     "titre": "Ṣàyẹ̀wò ọjà"

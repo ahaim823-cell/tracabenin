@@ -10,10 +10,13 @@ import { Anomalies } from "./pages/Anomalies";
 import { Assistant } from "./pages/Assistant";
 import { CarteParcelles } from "./pages/CarteParcelles";
 import { Certifications } from "./pages/Certifications";
+import { ContratDetail, Contrats } from "./pages/Contrats";
+import { EspaceFinanceur, Financement, Prix, SimulateurValeur } from "./pages/Finance";
 import { Connexion } from "./pages/Connexion";
 import { Dossier } from "./pages/Dossier";
 import { Inscription } from "./pages/Inscription";
 import { LotDetail } from "./pages/LotDetail";
+import { AnnonceDetail, Marche } from "./pages/Marche";
 import { Lots } from "./pages/Lots";
 import { NouveauLot } from "./pages/NouveauLot";
 import { NonConformites } from "./pages/NonConformites";
@@ -32,6 +35,7 @@ import { TableauDeBord } from "./pages/TableauDeBord";
 import { TransportDetail } from "./pages/TransportDetail";
 import { Transports } from "./pages/Transports";
 import { ValidationKyc } from "./pages/ValidationKyc";
+import { ValidationLivraisons } from "./pages/ValidationLivraisons";
 
 // Écrans protégés (P1) : chemin → composant (l'accès fin est contrôlé par l'API)
 const ECRANS: [string, () => ReactNode][] = [
@@ -57,6 +61,14 @@ const ECRANS: [string, () => ReactNode][] = [
   ["/rappels/:id", () => <RappelDetail />],
   ["/notifications", () => <Notifications />],
   ["/laboratoire", () => <SaisieLabo />],
+  ["/marche", () => <Marche />],
+  ["/marche/annonces/:id", () => <AnnonceDetail />],
+  ["/contrats", () => <Contrats />],
+  ["/contrats/:id", () => <ContratDetail />],
+  ["/prix", () => <Prix />],
+  ["/financement", () => <Financement />],
+  ["/financeur", () => <EspaceFinanceur />],
+  ["/validation-livraisons", () => <ValidationLivraisons />],
 ];
 
 /** Route protégée : redirige vers la connexion si aucune session n'est ouverte. */
@@ -81,6 +93,7 @@ export function App() {
       <Route path="/document/:id" element={<DocumentPublic />} />
       <Route path="/certificat/:id" element={<CertificatPublic />} />
       <Route path="/passeport/:code" element={<Passeport />} />
+      <Route path="/simulateur-valeur" element={<SimulateurValeur />} />
       <Route
         path="/tableau"
         element={

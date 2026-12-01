@@ -9,7 +9,7 @@
 - [x] P2 Blockchain (30/11/2026) — voir le détail ci-dessous
 - [x] P3 IA (01/12/2026) — voir le détail ci-dessous
 - [x] P4 Conformité et environnement (01/12/2026) — voir le détail ci-dessous
-- [ ] P5 Valeur économique
+- [x] P5 Valeur économique (02/12/2026) — voir le détail ci-dessous
 - [ ] P6 Pilotage
 - [ ] P7 Finition et démo
 
@@ -279,6 +279,84 @@ Modules `backend/app/conformite/`, routes dans `app/api/conformite.py`, règles 
   d'ancrage vide (0,9 s mesuré le 01/12/2026, A9.1 respecté). Pendant l'ancrage initial des ≈ 1 600 empreintes du seed, la machine de développement
   est chargée et la page dépasse 2 s.
 
+## P5 Valeur économique : fait
+Modules `backend/app/economie/` (règles pures, marché, contrats, paiements, financement), routes
+`app/api/economie.py`, règles et hypothèses dans **docs/FORMULES.md** (section « Valeur économique (P5) ») :
+- **Place de marché** (A10.1-A10.3, A10.5, A10.9) : annuaire filtrable (filière, grade, certification, région,
+  volume disponible), offres (lot du propriétaire) et demandes, mise en relation avec score détaillé sur 5 critères,
+  enchères (prix de départ, pas minimal, prix de réserve, clôture → contrat proposé au gagnant), prix de référence
+  bord-champ [DÉMO] et prix observés sur les contrats signés (courbe).
+- **Contrats** (A10.4, A10.8) : proposition signée par le proposant, signature de l'autre partie (ECDSA P-256 sur JSON
+  canonique, clés des DID), vérification des deux signatures ; commande et facture PDF ; livraison déclarée par le
+  vendeur, réception par l'acheteur (transferts de propriété et de garde signés, événement « livraison » chaîné et
+  ancré).
+- **Paiement conditionnel** (A10.6) : l'acheteur dépose le montant dans le contrat Sequestre (réseau local, 1 FCFA =
+  1 gwei) ; un nœud validateur du consortium valide la livraison ancrée (nouvel écran « Livraisons à valider ») ; le
+  contrat vérifie la livraison sur la chaîne et verse les fonds au vendeur ; facture payée.
+- **Mobile money MTN / Moov / Celtiis et virement [SIMULÉ]** (A10.7) : statuts en attente / réussi / échoué,
+  notification de l'opérateur signée HMAC-SHA256 (webhook public, idempotent), opérateur simulé par des boutons.
+- **Financement** (§11) : consentements (score de crédit, données de production) accordés et retirés par le
+  producteur, retrait → 403 immédiat, y compris sur le score de crédit de P3 ; profil financier depuis l'historique
+  vérifié ; microcrédit, préfinancement, financement sur contrat (≤ 70 %) ; décision du financeur avec échéancier à
+  annuités constantes et décaissement SIMULÉ ; remboursements imputés sur les échéances les plus anciennes ;
+  assurance indicielle sur la pluie cumulée SIMULÉE avec indemnité automatique ; subventions (2 programmes fictifs,
+  éligibilité contrôlée, versement SIMULÉ) ; tableau du financeur.
+- **Bonus** : simulateur public de valeur captée (A19.2, hypothèses affichées) ; bouton « Commander ce produit » sur
+  la page de scan (A9.8).
+
+### Tests P5
+- Unitaires (`tests/unit/test_economie.py`, 11 tests) : enchère (égalité, réserve), pas minimal, score de
+  correspondance calculé à la main, mensualité et échéancier (1 200 000 FCFA à 12 % sur 12 mois), imputation,
+  plafond sur contrat, déclenchement et pluie cumulée, valeur captée, conversion FCFA → wei, signature HMAC.
+- Intégration (`tests/integration/test_economie_api.py`, 9 tests) : annuaire et annonces, enchère jusqu'au contrat,
+  contrat mobile money complet (signatures, facture PDF, livraison, échec puis succès, webhook signé, rejoué, prix
+  observés), **séquestre sur un vrai nœud Hardhat** (dépôt, refus avant livraison, validation, libération, solde du
+  vendeur, état sur la chaîne, lot déjà livré refusé), consentements et retrait → 403, crédit et tableau du
+  financeur, assurance, subventions, simulateur et bouton commander.
+- Vitest (`src/tests/p5.test.tsx`, 8 tests) : enchère, annuaire, paiement MTN et opérateur simulé, séquestre,
+  consentements, décision de crédit, simulateur, bouton commander.
+- Playwright (`e2e/p5-marche.spec.ts`) : achat d'un lot payé par séquestre → livraison → validation par le nœud du
+  consortium → fonds libérés au vendeur.
+- Total après P5 : 304 tests pytest, 19 tests Hardhat (98,8 % des lignes), 48 tests Vitest, 13 tests Playwright, tous verts le 02/12/2026 (la partie frontend a été relancée après l'ajustement du délai d'attente ci-dessous ; le backend et les contrats n'avaient pas changé entre-temps).
+- Corrections faites pendant la vérification (dans le code) : accès au score de crédit refusé à un financeur consenti (contrôle de rattachement fait avant le consentement) ; numéro de téléphone et commune par défaut des formulaires vides quand le profil se charge après l'affichage.
+- Ajustement des tests Vitest : délai des attentes asynchrones (findBy…, waitFor) porté de 1 à 5 s dans `src/tests/setup.ts` : le test de connexion échouait de façon intermittente sous charge (tests en parallèle sur une machine lente) ; aucune assertion modifiée. Deux attentes du nouveau test P5 corrigées dans le test lui-même (bouton affiché après le chargement du profil, espace insécable des montants).
+
+### Vérification des critères (SPEC §10, §11, A9.8, A19.2)
+| Critère | État |
+|---|---|
+| A10.1 annuaire filtrable | Fait (I, U) |
+| A10.2-A10.3 offres, demandes, mise en relation | Fait (I, U) |
+| A10.4 contrat signé par les deux parties | Fait (I) |
+| A10.5 enchère : meilleure offre gagne à l'échéance | Fait (U, I) |
+| A10.6 séquestre libéré à la livraison ancrée | Fait (H, I, E) |
+| A10.7 mobile money et virement SIMULÉS, statuts, webhook | Fait (I, E) |
+| A10.8 commandes et factures PDF | Fait (I) |
+| A10.9 prix de référence et courbe | Fait (I) ; série de référence [DÉMO] |
+| A11.1 profil financier depuis l'historique vérifié | Fait (I) |
+| A11.2 consentement ; retrait → 403 | Fait (I, U) |
+| A11.3-A11.4 microcrédit, préfinancement, sur contrat | Fait (I) |
+| A11.5 assurance indicielle, déclenchement automatique | Fait (U, I) ; météo SIMULÉE |
+| A11.6 échéancier et remboursements | Fait (U, I) |
+| A11.7 tableau de bord financeur | Fait (I, U) ; parcours e2e couvert par le séquestre |
+| A11.8 subventions | Fait (I) ; programmes fictifs [DÉMO] |
+| A9.8 commander depuis la page de scan | Fait (I, U) |
+| A19.2 simulateur de valeur captée | Fait (U, I) |
+
+### Écarts restants de P5 (signalés honnêtement)
+- **Argent** : aucun paiement réel ; mobile money, virements, décaissements et indemnités sont SIMULÉS ; le séquestre
+  fonctionne sur le réseau local en monnaie de test.
+- **Séquestre par lot** : le registre marque la livraison par lot ; un lot déjà livré une fois ne peut plus servir de
+  condition (la plateforme le refuse et propose le paiement direct). Une évolution du contrat (livraison par contrat)
+  lèverait cette limite.
+- **Remboursement du séquestre** à l'échéance : présent dans le contrat Sequestre (testé en P2) mais pas encore exposé
+  dans l'interface ; les litiges arrivent en P6.
+- **Prix de référence** : séries simulées (aucune série publique fiable téléchargeable) ; seuls les prix des contrats
+  de la plateforme sont réels.
+- **Assurance** : prime fixée à 8 % de l'indemnité (hypothèse) ; le seuil de la police du seed est choisi pour montrer
+  un déclenchement.
+- **Validation des livraisons** : l'API existait depuis P2 sans écran ; l'écran « Livraisons à valider » a été ajouté
+  en P5 (indispensable au paiement conditionnel).
+
 ## Éléments SIMULÉS (à lister honnêtement)
 Livrés :
 - **SMS / OTP** (P0) : les SMS sont enregistrés dans la table `sms_simule`, visibles dans la console admin ; en mode `SMS_MODE=simulated` le code OTP est aussi renvoyé par l'API et affiché à l'écran avec l'étiquette SIMULÉ.
@@ -297,10 +375,15 @@ Livrés :
 - **SMS des rappels et expirations** (P4) : boîte d'envoi simulée ; la notification dans l'application est réelle.
 - **Pays du scan** (P4) : lu dans un en-tête du serveur frontal, pas de géolocalisation IP embarquée.
 - **Données de conformité du seed** (P4) : certificats, analyses, prix producteur et FOB, arbres/ha, engrais : FICTIFS.
+- **Mobile money, virements, décaissements, indemnités, subventions** (P5) : aucun argent ne circule ; l'opérateur est simulé (notification signée traitée comme un vrai webhook).
+- **Séquestre** (P5) : contrat réel sur le réseau local, monnaie de test (1 FCFA = 1 gwei).
+- **Prix de référence bord-champ** (P5) : séries simulées [DÉMO].
+- **Programmes de subvention** (P5) : fictifs [DÉMO].
+- **Données économiques du seed** (P5) : annonces, contrats passés, crédit, police d'assurance, candidature : FICTIFS.
 - **Données de démonstration** (P1) : organisations, personnes, pièces KYC (images neutres), conteneur, déclaration en douane et navire du lot vedette sont fictifs.
 
 Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la console admin) :
-- WhatsApp, e-mail (P6) ; mobile money MTN / Moov / Celtiis et virements (P5) ; indice d'assurance (P5) ; USSD (P7).
+- WhatsApp, e-mail (P6) ; USSD (P7).
 
 ## Décisions techniques
 - JSON canonique du chaînage = RFC 8785 (bibliothèque `rfc8785`) ; concaténation avec H_(n−1) en hexadécimal minuscule.
@@ -342,6 +425,12 @@ Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la consol
 - P4 : notifications dans une table dédiée (canal « app » réel, SMS simulé) ; Web Push, e-mail et WhatsApp en P6.
 - P4 : avis limité par l'empreinte d'un identifiant d'appareil anonyme (navigateur), à défaut IP + navigateur.
 - P4 : la saisie d'un résultat par un laboratoire passe par une page dédiée (code du lot) : un laboratoire n'a pas accès à la fiche complète des lots qu'il analyse.
+- P5 : contrats signés comme les transferts (ECDSA P-256 sur JSON canonique, clés des DID conservées chiffrées par le serveur) ; le message signé inclut l'empreinte H_n du lot : un lot modifié entre-temps invalide la proposition.
+- P5 : la réception d'une livraison par l'acheteur signe à la fois le transfert de propriété et celui de garde, puis chaîne l'événement « livraison » (ancré comme livraison validable).
+- P5 : libération du séquestre déclenchée automatiquement juste après la validation de la livraison par un nœud (et possible à la demande) ; la condition est vérifiée par le contrat lui-même.
+- P5 : un nœud ajouté en base après le déploiement des contrats est inscrit dans la gouvernance à sa première validation.
+- P5 : décaissement d'un crédit accordé enregistré comme virement SIMULÉ réussi ; remboursements par mobile money SIMULÉ.
+- P5 : le score de crédit (P3) devient visible par un financeur titulaire d'un consentement actif « score_credit ».
 - Chatbot TF-IDF, conseils agronomiques par règles, ZK limité à la divulgation sélective (Merkle), vision anacarde d'abord, SARIMA avant Prophet (décisions de l'étape 0).
 
 ## Problèmes connus

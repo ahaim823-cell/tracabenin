@@ -109,13 +109,35 @@
     "qualite": "Nǔ ɖagbe kpɔ́n",
     "previsions": "Ayixa lɛ",
     "assistant": "Alɔdotɔ́",
-    "anomalies": "Nǔ gblégblé"
+    "anomalies": "Nǔ gblégblé",
+    "notifications": "Wɛn lɛ",
+    "certifications": "Kwɛ́ɖɛ́ lɛ",
+    "non_conformites": "Nǔ e ma jɔ ganji ǎ lɛ",
+    "rappels": "Nǔ e è ɖɔ ɖɔ è ni yí wá lɛ"
   },
   "scan": {
     "statut": {
       "verifie": "Fí é gosin é kpé",
       "non_conforme": "É ma sɔgbe ó"
-    }
+    },
+    "rappel": "È ɖɔ ɖɔ è ni yí nǔ elɔ wá : ma ɖu ǎ",
+    "certifications": "Kwɛ́ɖɛ́ lɛ",
+    "aucune_certification": "Kwɛ́ɖɛ́ ɖěbǔ ma ɖè ǎ.",
+    "jusqu_au": "jɛ kaka yì {{date}}",
+    "environnement": "Gbɛ̀ɖókpá",
+    "arbres": "Atín {{n}} ɖò ha ɖokpo mɛ",
+    "social": "Glesi lɛ",
+    "nb_producteurs": "Glesi {{n}} wɛ ɖè nǔ elɔ",
+    "part_producteur": "{{n}} % akwɛ ɔ tɔn wɛ glesi ɔ mɔ",
+    "part_inconnue": "È ma tuùn glesi ɔ sín akwɛ ǎ.",
+    "avis": "Mɛ lɛ sín linlin",
+    "note_moyenne": "{{n}} / 5 (linlin {{total}})",
+    "aucun_avis": "Linlin ɖěbǔ ma ɖè ǎ.",
+    "merci": "A wa nǔ ɖagbe !",
+    "votre_note": "Wě towe",
+    "etoiles": "Sunvíví {{n}}",
+    "commentaire": "Xó (a ka sixu ma ɖɔ ǎ)",
+    "donner_avis": "Ðɔ linlin ce"
   },
   "verifier": {
     "titre": "Kpɔ́n nǔ ɔ"
@@ -125,5 +147,11 @@
       "titre": "Alɔdotɔ́",
       "envoyer": "Sɛ́ dó"
     }
+  },
+  "conformite": {
+    "carbone": "Azɔ̌ e jɛ jǐ ɔ",
+    "zero_deforestation": "È ma gbà zun ǎ (sɔ́ 2020)",
+    "passeport": "Pasɔpɔ̀ nǔ ɔ tɔn",
+    "par_kg": "{{n}} kg CO₂e ɖò kilo ɖokpo mɛ"
   }
 }

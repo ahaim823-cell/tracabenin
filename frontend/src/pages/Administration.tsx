@@ -5,6 +5,7 @@ import { useAuth } from "../auth/ContexteAuth";
 import { Alerte, BadgeSimule } from "../composants/Alerte";
 import { BlockchainAdmin } from "../composants/BlockchainAdmin";
 import { ModelesIaAdmin } from "../composants/Ia";
+import { ReferentielAdmin } from "../composants/Conformite";
 import { messageErreur } from "../composants/messageErreur";
 import { Page } from "../composants/Page";
 
@@ -53,6 +54,7 @@ export function Administration() {
       {erreur && <Alerte ton="erreur">{erreur}</Alerte>}
       <BlockchainAdmin estAdmin={estAdmin} />
       <ModelesIaAdmin />
+      <ReferentielAdmin estAdmin={estAdmin} />
       <section aria-labelledby="titre-simulations">
         <h2 id="titre-simulations" className="text-xl font-bold">
           {t("admin.simulations")}

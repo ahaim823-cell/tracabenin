@@ -134,7 +134,12 @@
     "qualite": "Quality analysis",
     "previsions": "Forecasts and advice",
     "assistant": "Assistant",
-    "anomalies": "Anomalies"
+    "anomalies": "Anomalies",
+    "notifications": "Notifications",
+    "certifications": "Certifications",
+    "non_conformites": "Non-conformities",
+    "rappels": "Product recalls",
+    "laboratoire": "Laboratory"
   },
   "parcelles": {
     "titre": "My plots",
@@ -433,7 +438,25 @@
       "indisponible": "Incomplete check",
       "non_conforme": "Not compliant",
       "inconnu": "Unknown code"
-    }
+    },
+    "rappel": "RECALLED PRODUCT: do not consume",
+    "certifications": "Certifications",
+    "aucune_certification": "No valid certification.",
+    "jusqu_au": "valid until {{date}}",
+    "environnement": "Environment",
+    "arbres": "{{n}} trees per hectare on average on the plots",
+    "social": "Farmers",
+    "nb_producteurs": "{{n}} farmer(s) behind this product",
+    "part_producteur": "{{n}}% of the export price paid to the farmer",
+    "part_inconnue": "Farmer share not provided.",
+    "avis": "Consumer reviews",
+    "note_moyenne": "{{n}} / 5 ({{total}} reviews)",
+    "aucun_avis": "No review yet.",
+    "merci": "Thank you for your review!",
+    "votre_note": "Your rating",
+    "etoiles": "{{n}} star(s)",
+    "commentaire": "Comment (optional)",
+    "donner_avis": "Send my review"
   },
   "verifier": {
     "titre": "Check a product",
@@ -589,5 +612,205 @@
       "absent": "not trained",
       "exactitude": "Accuracy (cross-validation)"
     }
+  },
+  "conformite": {
+    "checklist": "Export compliance",
+    "marche": "Destination market",
+    "marches": {
+      "UE": "European Union",
+      "USA": "United States",
+      "ASIE": "Asia"
+    },
+    "conforme": "Compliant",
+    "non_conforme": "Non-compliant",
+    "obligatoire": "Mandatory",
+    "volontaire": "Voluntary",
+    "hors_champ": "Out of scope for this lot",
+    "documents": "Export documents",
+    "non_officiel": "NOT OFFICIAL",
+    "generer": "Generate: {{libelle}}",
+    "verifier": "Verify",
+    "passeport": "Digital product passport",
+    "analyses": "Laboratory analyses",
+    "aucune_analyse": "No analysis recorded.",
+    "depassement": "Above limit",
+    "types_analyse": {
+      "residus_pesticides": "Pesticide residues",
+      "aflatoxines": "Aflatoxins",
+      "humidite": "Moisture"
+    },
+    "limite": "limit",
+    "demander_analyse": "Request an analysis (SIMULATED lab)",
+    "lancer_rappel": "Recall this lot",
+    "carbone": "Carbon footprint",
+    "par_kg": "i.e. {{n}} kg CO₂e per kg of product",
+    "intrants": "Inputs",
+    "transport": "Transport",
+    "transformation": "Processing",
+    "detail_postes": "Breakdown and sources",
+    "environnement": "Environment",
+    "eau": "Irrigation water (12 months)",
+    "pesticides": "Pesticide treatments",
+    "engrais": "Mineral fertiliser",
+    "arbres": "Trees per hectare",
+    "agroforesterie": "Agroforestry",
+    "classes": {
+      "verger": "Orchard (normal density)",
+      "verger_trop_dense": "Orchard too dense",
+      "verger_clairseme": "Sparse orchard",
+      "parc_agroforestier": "Agroforestry parkland",
+      "parc_degrade": "Degraded parkland",
+      "parc_dense": "Dense parkland",
+      "association_agroforestiere": "Agroforestry intercropping",
+      "culture_sans_arbres": "Crop without trees",
+      "non_renseigne": "Not provided"
+    },
+    "zero_deforestation": "Zero deforestation (after 2020)",
+    "saisir_arbres": "Number of trees per hectare",
+    "enregistrer": "Save",
+    "referentiel": "Compliance reference (7 standards)",
+    "verifier_expirations": "Check certificate expirations",
+    "expirations_verifiees": "{{expirees}} certificate(s) expired, {{rappels}} 30-day reminder(s) sent.",
+    "types_documents": {
+      "certificat_origine": "Certificate of origin",
+      "phytosanitaire": "Phytosanitary certificate",
+      "fiche_tracabilite": "Traceability sheet",
+      "declaration_conformite": "Declaration of conformity"
+    },
+    "type_analyse": "Analysis type",
+    "resultat": "Result (limit unit)",
+    "enregistrer_resultat": "Save result",
+    "laboratoire": "Enter an analysis result"
+  },
+  "certifications": {
+    "titre": "Certifications",
+    "demander": "Request a certification",
+    "demande_envoyee": "Request sent to the certifier.",
+    "norme": "Standard",
+    "standards": {
+      "bio": "Organic farming",
+      "fairtrade": "Fairtrade",
+      "globalgap": "GLOBALG.A.P.",
+      "haccp": "HACCP",
+      "iso22000": "ISO 22000",
+      "eudr": "EU Deforestation Regulation (EUDR)",
+      "ue_sanitaire": "EU food safety requirements"
+    },
+    "certificateur": "Certification body",
+    "lot_optionnel": "Lot code (optional)",
+    "certificat_existant": "Existing certificate (PDF or photo, optional)",
+    "envoyer": "Send request",
+    "liste": "My certifications",
+    "aucune": "No certification.",
+    "statuts": {
+      "demandee": "Requested",
+      "inspection": "Under inspection",
+      "validee": "Approved",
+      "emise": "Issued",
+      "expiree": "Expired",
+      "suspendue": "Suspended",
+      "refusee": "Rejected"
+    },
+    "a_renouveler": "Renew (30 days)",
+    "telecharger": "Download certificate",
+    "actions": {
+      "inspecter": "Start inspection",
+      "valider": "Approve (compliant report)",
+      "refuser": "Reject",
+      "emettre": "Issue certificate",
+      "suspendre": "Suspend",
+      "retablir": "Reinstate"
+    },
+    "actions_ok": {
+      "inspecter": "Inspection started",
+      "valider": "Request approved",
+      "refuser": "Request rejected",
+      "emettre": "Certificate issued",
+      "suspendre": "Certificate suspended",
+      "retablir": "Certificate reinstated"
+    }
+  },
+  "nc": {
+    "titre": "Non-conformities",
+    "ouvrir": "Open a non-conformity",
+    "lot": "Lot code",
+    "description": "Finding",
+    "gravite": "Severity",
+    "gravites": {
+      "mineure": "Minor",
+      "majeure": "Major",
+      "critique": "Critical"
+    },
+    "enregistrer": "Save",
+    "liste": "Non-conformity follow-up",
+    "aucune": "No non-conformity.",
+    "statuts": {
+      "ouverte": "Open",
+      "en_cours": "In progress",
+      "cloturee": "Closed"
+    },
+    "en_retard": "Overdue",
+    "echeance": "due {{date}}",
+    "action": "Corrective action",
+    "proposer": "Save corrective action",
+    "cloturer": "Close after verification"
+  },
+  "rappels": {
+    "titre": "Product recalls",
+    "lancer": "Launch a recall",
+    "lot": "Code of the lot concerned",
+    "apercu": "Show affected lots",
+    "lots_concernes": "{{n}} affected lot(s) (selected in {{ms}} ms)",
+    "raisons": {
+      "lot_origine": "lot concerned",
+      "ascendant": "source lot",
+      "meme_parcelle": "same plot, same season",
+      "descendant": "derived lot"
+    },
+    "motif": "Reason for the recall",
+    "confirmer": "Recall the {{n}} lot(s) and notify the actors",
+    "lance": "Recall launched: {{n}} lot(s), {{orgs}} organisation(s) notified.",
+    "historique": "Recall history",
+    "aucun": "No recall.",
+    "statuts": {
+      "lance": "Ongoing",
+      "clos": "Closed"
+    },
+    "resume": "{{n}} lot(s)",
+    "detail": "Recall",
+    "origine": "Lot concerned",
+    "notifiees": "{{n}} organisation(s) notified"
+  },
+  "notifications": {
+    "titre": "Notifications",
+    "non_lues": "{{n}} unread",
+    "tout_lu": "Mark all as read",
+    "aucune": "No notification.",
+    "nouveau": "New",
+    "ouvrir": "Open",
+    "marquer_lu": "Mark as read"
+  },
+  "publiques": {
+    "document": "Verify a document",
+    "lot": "Lot",
+    "ancre_le": "Fingerprint anchored on the blockchain on {{date}}",
+    "pas_encore_ancre": "Fingerprint not yet anchored (queued).",
+    "deposer": "Drop the PDF you received to compare it",
+    "identique": "Document identical to the original.",
+    "different": "Document DIFFERENT from the original: it has been altered.",
+    "certificat": "Verify a certificate",
+    "valide": "Valid certificate",
+    "invalide": "Certificate not valid ({{statut}})",
+    "titulaire": "Holder",
+    "numero": "Number",
+    "validite": "Validity",
+    "passeport": "Digital passport",
+    "origine": "Origin",
+    "categorie": "Customs category",
+    "exportateur": "Exporter",
+    "chaine": "Event chain",
+    "integre": "intact",
+    "alteree": "ALTERED",
+    "telecharger_jsonld": "Download the passport (JSON-LD)"
   }
 }

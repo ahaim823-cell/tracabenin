@@ -41,6 +41,9 @@ class Parcelle(AvecId, AvecDates, Base):
     mode: Mapped[str] = mapped_column(String(20), default="conventionnel")  # conventionnel/conversion_bio/bio
     date_conversion: Mapped[date | None] = mapped_column(Date)
     methode_saisie: Mapped[str] = mapped_column(String(20), default="polygone")  # polygone / marche
+    # Agroforesterie et biodiversité (A13.2, A13.5) : arbres par hectare, espèces présentes
+    arbres_par_ha: Mapped[float | None] = mapped_column(Float)
+    especes_arbres: Mapped[list] = mapped_column(JSONB, default=list)
 
 
 class Photo(AvecId, Base):

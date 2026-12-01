@@ -293,3 +293,50 @@ détenteur et propriétaire est notifié (application + SMS simulé).
 
 ### Preuve « zéro déforestation » (A13.3)
 Statut EUDR de chaque parcelle d'origine (formule 5, section P3) inclus dans le passeport numérique ; imagerie SIMULÉE.
+
+## Valeur économique (P5, `economie/regles.py`)
+
+### Enchères (A10.5)
+Gagnant = offre de montant (FCFA/kg) le plus élevé ; à égalité, la plus ancienne. Pas de gagnant si la meilleure
+offre est sous le prix de réserve (borne incluse : une offre égale à la réserve gagne). Une nouvelle offre doit
+atteindre le prix de départ, puis dépasser la meilleure offre d'au moins 5 FCFA/kg (`enchere_pas_fcfa_kg`).
+À la clôture (après la date de fin), un contrat est proposé au gagnant, signé par le vendeur.
+
+### Mise en relation (A10.3)
+Filière différente → 0. Sinon moyenne de cinq critères dans [0, 1] :
+- quantité = min(1, q_offre / q_demande) ;
+- prix = 1 si p_offre ≤ p_demande, sinon max(0, 1 − 5 × (p_offre − p_demande) / p_demande) ;
+- grade = 1 si le grade offert atteint le grade minimal demandé (ou aucune exigence), sinon 0 ;
+- certifications = part des certifications demandées détenues (1 si aucune) ;
+- région = 1 si même département, 0,5 sinon.
+Exemple vérifié à la main (test unitaire) : prix 420 contre 400, certifications 1/2, autres critères 1 → 0,85.
+
+### Crédit (A11.3, A11.6)
+Mensualité constante M = P · r / (1 − (1 + r)^(−n)), r = taux annuel / 12 (si r = 0 : M = P / n).
+Intérêts d'une échéance = capital restant × r (arrondis au franc) ; capital = M − intérêts ; la dernière échéance
+solde exactement le capital restant. Exemple : 1 200 000 FCFA à 12 % sur 12 mois → M = 106 618,55 FCFA, première
+échéance 12 000 d'intérêts + 94 619 de capital. Un remboursement est imputé de l'échéance la plus ancienne à la
+plus récente. Financement sur contrat (A11.4) : au plus **70 %** du montant d'un contrat de vente signé.
+
+### Assurance indicielle (A11.5) [SIMULÉ météo]
+Indice = pluie cumulée sur la période (somme des pluies quotidiennes du module météo SIMULÉ, bornes incluses).
+Indemnité versée automatiquement à l'évaluation de la police échue si l'indice est **strictement** inférieur au
+seuil. Prime = 8 % de l'indemnité (hypothèse de démonstration). Le seuil de la police du seed est fixé au-dessus de
+la pluie simulée de juillet pour montrer un déclenchement : c'est un choix de démonstration.
+
+### Paiements [SIMULÉ] (A10.7)
+Statuts : en_attente → succes | echec. Notification de l'opérateur signée : `X-Signature = HMAC-SHA256(secret, corps)`
+(secret `PAIEMENT_WEBHOOK_SECRET` du fichier .env) ; signature fausse → 401 ; notification rejouée → sans effet.
+
+### Séquestre (A10.6)
+Monnaie de test du réseau local : **1 FCFA = 1 gwei** (10⁹ wei). Identifiant du contrat sur la chaîne =
+keccak256(numéro du contrat), du lot = keccak256(code). Le contrat Sequestre ne libère les fonds que si le registre
+marque le lot livré, c'est-à-dire si un validateur du consortium a validé l'ancrage d'un événement « livraison ».
+Limite : la marque « livré » est portée par le lot ; un lot déjà livré une fois ne peut donc plus servir de
+condition (la plateforme refuse alors le séquestre et propose le paiement direct).
+
+### Simulateur de valeur captée (A19.2)
+Sans traçabilité : q × p × (1 − i_sans). Avec : q × [p × (1 + prime qualité + prime certification) × (1 − i_avec) −
+coût de la traçabilité par kg]. Hypothèses par défaut (modifiables et affichées) : prime qualité 8 %, prime de
+certification 5 %, intermédiaires 25 % sans / 10 % avec vente directe, coût 5 FCFA/kg ; prix de base saisi ou dernier
+prix de référence [DÉMO]. Exemple : 1 000 kg à 400 FCFA/kg → 300 000 contre 401 800 FCFA (+33,9 %).

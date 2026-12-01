@@ -27,7 +27,8 @@
     "inscription": "Créer un compte",
     "verifier": "Vérifier un produit",
     "lot_vedette": "Voir un exemple : anacarde de Savalou",
-    "assistant": "Poser une question"
+    "assistant": "Poser une question",
+    "simulateur": "Combien gagne le producteur ? (simulateur)"
   },
   "connexion": {
     "titre": "Connexion",
@@ -139,7 +140,13 @@
     "certifications": "Certifications",
     "non_conformites": "Non-conformités",
     "rappels": "Rappels de produits",
-    "laboratoire": "Laboratoire"
+    "laboratoire": "Laboratoire",
+    "marche": "Place de marché",
+    "contrats": "Contrats",
+    "prix": "Prix de référence",
+    "financement": "Financement",
+    "financeur": "Espace financeur",
+    "validation_livraisons": "Livraisons à valider"
   },
   "parcelles": {
     "titre": "Mes parcelles",
@@ -456,7 +463,9 @@
     "votre_note": "Votre note",
     "etoiles": "{{n}} étoile(s)",
     "commentaire": "Commentaire (facultatif)",
-    "donner_avis": "Donner mon avis"
+    "donner_avis": "Donner mon avis",
+    "commander": "Commander ce produit",
+    "soutenir": "Soutenir la filière : voir les offres"
   },
   "verifier": {
     "titre": "Vérifier un produit",
@@ -812,5 +821,246 @@
     "integre": "intègre",
     "alteree": "ALTÉRÉE",
     "telecharger_jsonld": "Télécharger le passeport (JSON-LD)"
+  },
+  "marche": {
+    "titre": "Place de marché",
+    "onglets": {
+      "annonces": "Annonces",
+      "annuaire": "Annuaire"
+    },
+    "filiere": "Filière",
+    "toutes": "Toutes",
+    "tous": "Tous",
+    "type": "Type d'annonce",
+    "types": {
+      "offre": "Offre de vente",
+      "demande": "Demande d'achat"
+    },
+    "annonces": "Annonces ouvertes",
+    "aucune": "Aucune annonce.",
+    "publier": "Publier une annonce",
+    "lot": "Code du lot",
+    "quantite": "Quantité (kg)",
+    "prix": "Prix (FCFA/kg)",
+    "mettre_aux_encheres": "Mettre aux enchères",
+    "date_fin": "Fin de l'enchère",
+    "prix_reserve": "Prix de réserve (FCFA/kg, facultatif)",
+    "region": "Commune ou département",
+    "certification": "Certification",
+    "volume_min": "Volume minimal (kg)",
+    "aucun_vendeur": "Aucun vendeur ne correspond.",
+    "volume": "{{n}} kg disponibles ({{lots}} lot(s))",
+    "enchere": "Enchère",
+    "meilleure_offre": "meilleure offre {{n}} FCFA/kg",
+    "annonce": "Annonce",
+    "statuts": {
+      "ouverte": "Ouverte",
+      "attribuee": "Attribuée",
+      "close": "Fermée"
+    },
+    "fin": "Fin : {{date}}",
+    "aucune_offre": "Aucune offre pour l'instant.",
+    "reserve_non_atteinte": "Prix de réserve non atteint.",
+    "votre_offre": "Votre offre (FCFA/kg)",
+    "encherir": "Enchérir",
+    "cloturer": "Clôturer l'enchère",
+    "proposer_contrat": "Proposer un contrat",
+    "correspondances": "Correspondances"
+  },
+  "contrats": {
+    "titre": "Contrats",
+    "mes_contrats": "Mes contrats",
+    "aucun": "Aucun contrat.",
+    "statuts": {
+      "propose": "Proposé",
+      "signe": "Signé",
+      "en_sequestre": "Fonds en séquestre",
+      "livre": "Livré",
+      "paye": "Payé",
+      "annule": "Annulé"
+    },
+    "signatures_valides": "Signatures vérifiées",
+    "etapes": "Étapes du contrat",
+    "vendeur": "Vendeur",
+    "acheteur": "Acheteur",
+    "mode_paiement": "Mode de paiement",
+    "modes": {
+      "mobile_money": "Mobile money",
+      "sequestre": "Séquestre (paiement à la livraison)",
+      "virement": "Virement"
+    },
+    "date_livraison": "Date de livraison",
+    "actions": "Actions",
+    "signer": "Signer le contrat",
+    "annuler": "Annuler la proposition",
+    "deposer_sequestre": "Déposer les fonds en séquestre",
+    "declarer_livraison": "Déclarer la livraison",
+    "confirmer_reception": "Confirmer la réception du lot",
+    "liberer": "Libérer le séquestre",
+    "termine": "Contrat exécuté et payé.",
+    "sequestre": "Séquestre sur la blockchain",
+    "etat_sequestre": "État",
+    "etats_sequestre": {
+      "aucun": "aucun dépôt",
+      "depose": "fonds bloqués",
+      "libere": "fonds versés au vendeur",
+      "rembourse": "fonds rendus à l'acheteur"
+    },
+    "livraison_chaine": "Livraison confirmée sur la chaîne : {{etat}}",
+    "explication_sequestre": "Les fonds sont libérés par le contrat Sequestre quand un validateur du consortium a validé l'événement « livraison » ancré (monnaie de test du réseau local : SIMULÉ).",
+    "facture": "Facture",
+    "statuts_facture": {
+      "emise": "À payer",
+      "payee": "Payée"
+    },
+    "echeance": "Échéance : {{date}}",
+    "facture_pdf": "Télécharger la facture (PDF)"
+  },
+  "paiements": {
+    "statuts": {
+      "en_attente": "En attente",
+      "succes": "Réussi",
+      "echec": "Échoué"
+    },
+    "simuler_succes": "Opérateur : confirmer (SIMULÉ)",
+    "simuler_echec": "Opérateur : refuser (SIMULÉ)",
+    "canal": "Moyen de paiement",
+    "canaux": {
+      "mtn": "MTN MoMo",
+      "moov": "Moov Money",
+      "celtiis": "Celtiis Cash",
+      "virement": "Virement bancaire"
+    },
+    "telephone": "Numéro de téléphone",
+    "payer": "Payer {{montant}}"
+  },
+  "prix": {
+    "titre": "Prix de référence",
+    "reference": "Prix bord-champ et prix de la plateforme",
+    "variation": "{{n}} % sur 12 mois",
+    "bord_champ": "Bord-champ (série de démonstration)",
+    "plateforme": "Contrats signés sur la plateforme",
+    "plateforme_explication": "Prix observés : moyenne mensuelle de {{n}} contrat(s) signé(s), pondérée par la quantité."
+  },
+  "finance": {
+    "titre": "Financement",
+    "profil": "Mon profil financier",
+    "profil_source": "Construit à partir de l'historique vérifié (parcelles, récoltes, lots chaînés, contrats).",
+    "superficie": "Superficie",
+    "recolte_12m": "Récolte (12 mois)",
+    "lots": "Lots créés",
+    "revenus": "Ventes payées",
+    "conformite": "Score de conformité",
+    "encours": "Crédit restant dû",
+    "retards": "{{n}} retard(s)",
+    "consentements": "Partage de mes données",
+    "consentement_explication": "Vous choisissez quel financeur voit votre profil ou votre score. Vous pouvez retirer l'accès à tout moment : il est coupé immédiatement.",
+    "financeur": "Financeur",
+    "portee": "Données partagées",
+    "portees": {
+      "score_credit": "Score de crédit et profil",
+      "donnees_production": "Profil de production (sans score)"
+    },
+    "autoriser": "Autoriser",
+    "actif": "Actif",
+    "retire": "Retiré",
+    "retirer": "Retirer",
+    "credits": "Crédits",
+    "type_credit": "Type de crédit",
+    "types_credit": {
+      "microcredit": "Microcrédit",
+      "prefinancement": "Préfinancement de campagne",
+      "sur_contrat": "Financement sur contrat"
+    },
+    "montant": "Montant (FCFA)",
+    "duree": "Durée (mois)",
+    "objet": "Objet",
+    "demander": "Demander",
+    "statuts_credit": {
+      "demande": "Demandé",
+      "accorde": "Accordé",
+      "refuse": "Refusé",
+      "rembourse": "Remboursé"
+    },
+    "en_retard": "En retard",
+    "mois": "mois",
+    "restant": "reste {{montant}}",
+    "echeancier": "Échéancier",
+    "rembourser_montant": "Montant à rembourser (FCFA)",
+    "rembourser": "Rembourser (MTN, SIMULÉ)",
+    "assurance": "Assurance indicielle (pluie)",
+    "assurance_explication": "Si la pluie cumulée (météo SIMULÉE) reste sous le seuil sur la période, l'indemnité est versée automatiquement. Prime : 8 % de l'indemnité (hypothèse de démonstration).",
+    "commune": "Commune",
+    "debut": "Début de la période",
+    "fin": "Fin de la période",
+    "seuil": "Seuil de pluie cumulée (mm)",
+    "indemnite": "Indemnité (FCFA)",
+    "prime": "prime",
+    "souscrire": "Souscrire",
+    "statuts_police": {
+      "active": "Active",
+      "declenchee": "Indemnisée",
+      "expiree": "Échue sans sinistre"
+    },
+    "pluie": "pluie {{cumul}} mm / seuil {{seuil}} mm",
+    "indemnisee": "Indemnité versée : {{montant}} (SIMULÉ)",
+    "subventions": "Subventions et programmes",
+    "eligible": "Vous êtes éligible.",
+    "non_eligible": "Critères non remplis.",
+    "candidater": "Candidater",
+    "statuts_subvention": {
+      "demandee": "Demandée",
+      "accordee": "Accordée",
+      "versee": "Versée",
+      "refusee": "Refusée"
+    },
+    "espace_financeur": "Espace financeur",
+    "indicateurs": {
+      "demandes_en_attente": "Demandes en attente",
+      "credits_actifs": "Crédits actifs",
+      "encours_fcfa": "Encours",
+      "credits_en_retard": "Crédits en retard",
+      "rembourse_fcfa": "Remboursé",
+      "montant_accorde_fcfa": "Montant accordé"
+    },
+    "demandes": "Demandes de crédit",
+    "aucune_demande": "Aucune demande en attente.",
+    "taux": "Taux annuel (%)",
+    "accorder": "Accorder",
+    "refuser": "Refuser",
+    "portefeuille": "Producteurs qui partagent leurs données",
+    "aucun_consentement": "Aucun producteur ne vous a encore donné son consentement.",
+    "evaluer_polices": "Évaluer les polices échues",
+    "evaluation": "{{n}} police(s) évaluée(s), {{declenchees}} indemnisée(s)."
+  },
+  "simulateur": {
+    "titre": "Valeur captée par le producteur",
+    "hypotheses": "Hypothèses (modifiables)",
+    "quantite": "Quantité vendue (kg)",
+    "prix_base": "Prix bord-champ (FCFA/kg, vide = prix de référence)",
+    "prime_qualite": "Prime de qualité (%)",
+    "prime_certification": "Prime de certification (%)",
+    "intermediaires_sans": "Part prise par les intermédiaires sans traçabilité (%)",
+    "intermediaires_avec": "Part prise par les intermédiaires avec vente directe (%)",
+    "cout": "Coût de la traçabilité (FCFA/kg)",
+    "calculer": "Calculer",
+    "resultat": "Résultat",
+    "sans": "Revenu sans traçabilité",
+    "avec": "Revenu avec traçabilité",
+    "gain": "Gain",
+    "prix_utilise": "Prix utilisé : {{prix}} FCFA/kg ({{source}})."
+  },
+  "validation_livraisons": {
+    "titre": "Livraisons à valider",
+    "explication": "Votre organisation est un nœud validateur du consortium : vous attestez les livraisons ancrées. Une livraison validée débloque les fonds en séquestre du contrat.",
+    "liste": "Livraisons ancrées",
+    "aucune": "Aucune livraison ancrée.",
+    "livre": "Livraison confirmée sur la chaîne",
+    "en_attente": "En attente de validation",
+    "evenement": "événement n° {{n}}",
+    "validations": "{{n}} validation(s)",
+    "valider": "Valider la livraison",
+    "validee": "Livraison validée sur la chaîne.",
+    "liberes": "Livraison validée : séquestre libéré ({{contrats}})."
   }
 }

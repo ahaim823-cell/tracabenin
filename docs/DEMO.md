@@ -49,14 +49,14 @@ Volume : 200 producteurs, 12 coopératives (une par commune imposée), 400 parce
 
 ## Scénarios P3 (IA)
 
-Lot vedette du seed actuel : **TB-ACJ-2026-GEQEJP** (le code change si la base est recréée ; il est toujours dans le paramètre `lot_vedette`).
+Lot vedette du seed actuel : **TB-ACJ-2026-S6PC3M** (le code change si la base est recréée ; il est toujours dans le paramètre `lot_vedette`).
 Le seed contient **34 fraudes injectées** connues (FICTIVES) pour mesurer la détection.
 
 11. **Grade par photo** : se connecter en agent de terrain (+22997000003) → « Analyse qualité » → filière anacarde → photo d'une amande (ex. `backend/tests/donnees/amande_240.png`) → saisir l'humidité (ou la laisser estimer, [DÉMO]) → grade A/B/C, défauts, probabilités. Choisir un lot : son grade est mis à jour et un événement « inspection » est chaîné.
 12. **Anomalies** : se connecter en auditeur (+22997000009) → « Anomalies » → « Relancer la détection » : rappel 100 % sur les 34 fraudes injectées, 0 faux positif ; confirmer ou rejeter une anomalie.
 13. **Déforestation et stress (SIMULÉS)** : admin → carte des parcelles → une parcelle des scénarios NDVI (paramètre `scenarios_ndvi`) → courbe NDVI, statut EUDR « Non conforme » ou alerte de stress hydrique.
 14. **Prévisions et conseils** : « Prévisions et conseils » → filière → prix prévus 12 mois [DÉMO], mois de vente conseillé, rendement, météo SIMULÉE de la commune et conseils agronomiques.
-15. **Assistant sans compte** : accueil → « Poser une question » → en fon ou en yoruba (« Comment s'inscrire ? »), ou « D'où vient TB-ACJ-2026-GEQEJP ? » → réponse construite à partir des données publiques du lot, avec lien vers sa fiche. Micro disponible si le navigateur gère la reconnaissance vocale.
+15. **Assistant sans compte** : accueil → « Poser une question » → en fon ou en yoruba (« Comment s'inscrire ? »), ou « D'où vient TB-ACJ-2026-S6PC3M ? » → réponse construite à partir des données publiques du lot, avec lien vers sa fiche. Micro disponible si le navigateur gère la reconnaissance vocale.
 16. **Scores** : producteur (+22997000001) → « Mon dossier » → score de conformité (termes détaillés) et score de crédit [DÉMO] avec variables influentes.
 17. **Honnêteté** : admin → Administration → « Modèles d'IA (vision) » (source des données, métriques, badge DÉMO) et « Modules simulés ».
 
@@ -87,3 +87,31 @@ démonstration [SIMULÉ] sur le lot vedette, prix payé au producteur (400 FCFA/
     arbres par hectare, part du producteur (53 % pour le lot vedette), avis 1 à 5 étoiles (un par appareil et par jour).
 24. **Expirations** : administrateur → Administration → « Vérifier les expirations de certificats » : le certificat bio
     expiré passe au statut « expirée », le HACCP de l'exportateur déclenche le rappel J-30 (notification + SMS SIMULÉ).
+
+## Scénarios P5 (valeur économique)
+
+Données FICTIVES du seed : offres des coopératives (l'offre d'anacarde est aux enchères), demandes d'achat de Noix
+d'Europe et de l'exportateur, 3 contrats passés payés (prix observés), consentement du producteur de démonstration
+à la Banque Agricole Démo, microcrédit en cours, demande de préfinancement en attente, police d'assurance de juillet,
+candidature au programme fictif BIO-DEMO. Le Bureau Certif Bénin (+22997000006) est nœud validateur du consortium.
+Paiements : **SIMULÉS** (aucun argent ne circule ; séquestre en monnaie de test, 1 FCFA = 1 gwei).
+
+25. **Achat avec séquestre** : acheteur (+22997000007) → Place de marché → une offre → « Proposer un contrat »
+    (mode séquestre) ; vendeur → Contrats → « Signer » ; acheteur → « Déposer les fonds en séquestre » ; vendeur →
+    « Déclarer la livraison » ; acheteur → « Confirmer la réception » ; Bureau Certif → « Livraisons à valider » →
+    « Valider la livraison » : les fonds sont versés au vendeur par le contrat Sequestre, facture payée.
+26. **Paiement mobile money** : contrat en mode mobile money → acheteur → « Payer » (MTN, Moov ou Celtiis) → boutons
+    de l'opérateur SIMULÉ (confirmer / refuser) : statuts en attente → réussi ou échoué ; facture PDF.
+27. **Enchère** : l'offre d'anacarde du seed → deux acheteurs enchérissent (pas de 5 FCFA/kg) → le vendeur clôture
+    après l'échéance : contrat proposé au mieux-disant si le prix de réserve est atteint.
+28. **Annuaire et correspondances** : Place de marché → Annuaire (filtres filière, certification, région, volume) ;
+    une demande d'achat affiche les offres correspondantes avec leur score.
+29. **Prix** : « Prix de référence » → courbe bord-champ [DÉMO] et prix des contrats signés sur la plateforme.
+30. **Financement** : producteur (+22997000001) → Financement : profil financier, partage du score avec la banque
+    (retirer → la banque perd l'accès immédiatement), demande de crédit, échéancier, remboursement SIMULÉ ;
+    banque (+22997000008) → Espace financeur : indicateurs, accorder la demande en attente, portefeuille consenti,
+    « Évaluer les polices échues » → l'assurance de juillet est indemnisée (pluie SIMULÉE sous le seuil).
+31. **Subventions** : auditeur (+22997000009) → Espace financeur → accorder la candidature BIO-DEMO → versement SIMULÉ.
+32. **Simulateur de valeur captée** (sans compte) : accueil → « Combien gagne le producteur ? » → hypothèses
+    modifiables, revenu avec et sans traçabilité.
+33. **Commander depuis le QR** : page de scan d'un lot en vente → « Commander ce produit » → annonce de la place de marché.

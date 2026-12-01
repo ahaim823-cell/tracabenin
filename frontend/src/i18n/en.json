@@ -27,7 +27,8 @@
     "inscription": "Create an account",
     "verifier": "Check a product",
     "lot_vedette": "See an example: Savalou cashew",
-    "assistant": "Ask a question"
+    "assistant": "Ask a question",
+    "simulateur": "How much does the farmer earn? (simulator)"
   },
   "connexion": {
     "titre": "Sign in",
@@ -139,7 +140,13 @@
     "certifications": "Certifications",
     "non_conformites": "Non-conformities",
     "rappels": "Product recalls",
-    "laboratoire": "Laboratory"
+    "laboratoire": "Laboratory",
+    "marche": "Marketplace",
+    "contrats": "Contracts",
+    "prix": "Reference prices",
+    "financement": "Financing",
+    "financeur": "Lender area",
+    "validation_livraisons": "Deliveries to validate"
   },
   "parcelles": {
     "titre": "My plots",
@@ -456,7 +463,9 @@
     "votre_note": "Your rating",
     "etoiles": "{{n}} star(s)",
     "commentaire": "Comment (optional)",
-    "donner_avis": "Send my review"
+    "donner_avis": "Send my review",
+    "commander": "Order this product",
+    "soutenir": "Support the sector: see the offers"
   },
   "verifier": {
     "titre": "Check a product",
@@ -812,5 +821,246 @@
     "integre": "intact",
     "alteree": "ALTERED",
     "telecharger_jsonld": "Download the passport (JSON-LD)"
+  },
+  "marche": {
+    "titre": "Marketplace",
+    "onglets": {
+      "annonces": "Listings",
+      "annuaire": "Directory"
+    },
+    "filiere": "Commodity",
+    "toutes": "All",
+    "tous": "All",
+    "type": "Listing type",
+    "types": {
+      "offre": "Offer to sell",
+      "demande": "Request to buy"
+    },
+    "annonces": "Open listings",
+    "aucune": "No listing.",
+    "publier": "Publish a listing",
+    "lot": "Lot code",
+    "quantite": "Quantity (kg)",
+    "prix": "Price (FCFA/kg)",
+    "mettre_aux_encheres": "Put up for auction",
+    "date_fin": "Auction end",
+    "prix_reserve": "Reserve price (FCFA/kg, optional)",
+    "region": "Municipality or department",
+    "certification": "Certification",
+    "volume_min": "Minimum volume (kg)",
+    "aucun_vendeur": "No matching seller.",
+    "volume": "{{n}} kg available ({{lots}} lot(s))",
+    "enchere": "Auction",
+    "meilleure_offre": "best bid {{n}} FCFA/kg",
+    "annonce": "Listing",
+    "statuts": {
+      "ouverte": "Open",
+      "attribuee": "Awarded",
+      "close": "Closed"
+    },
+    "fin": "Ends: {{date}}",
+    "aucune_offre": "No bid yet.",
+    "reserve_non_atteinte": "Reserve price not reached.",
+    "votre_offre": "Your bid (FCFA/kg)",
+    "encherir": "Bid",
+    "cloturer": "Close the auction",
+    "proposer_contrat": "Propose a contract",
+    "correspondances": "Matches"
+  },
+  "contrats": {
+    "titre": "Contracts",
+    "mes_contrats": "My contracts",
+    "aucun": "No contract.",
+    "statuts": {
+      "propose": "Proposed",
+      "signe": "Signed",
+      "en_sequestre": "Funds in escrow",
+      "livre": "Delivered",
+      "paye": "Paid",
+      "annule": "Cancelled"
+    },
+    "signatures_valides": "Signatures verified",
+    "etapes": "Contract steps",
+    "vendeur": "Seller",
+    "acheteur": "Buyer",
+    "mode_paiement": "Payment method",
+    "modes": {
+      "mobile_money": "Mobile money",
+      "sequestre": "Escrow (paid on delivery)",
+      "virement": "Bank transfer"
+    },
+    "date_livraison": "Delivery date",
+    "actions": "Actions",
+    "signer": "Sign the contract",
+    "annuler": "Cancel the proposal",
+    "deposer_sequestre": "Deposit funds in escrow",
+    "declarer_livraison": "Declare delivery",
+    "confirmer_reception": "Confirm receipt of the lot",
+    "liberer": "Release the escrow",
+    "termine": "Contract fulfilled and paid.",
+    "sequestre": "Blockchain escrow",
+    "etat_sequestre": "State",
+    "etats_sequestre": {
+      "aucun": "no deposit",
+      "depose": "funds locked",
+      "libere": "funds paid to seller",
+      "rembourse": "funds returned to buyer"
+    },
+    "livraison_chaine": "Delivery confirmed on chain: {{etat}}",
+    "explication_sequestre": "Funds are released by the Escrow contract once a consortium validator has validated the anchored delivery event (local test currency: SIMULATED).",
+    "facture": "Invoice",
+    "statuts_facture": {
+      "emise": "Due",
+      "payee": "Paid"
+    },
+    "echeance": "Due date: {{date}}",
+    "facture_pdf": "Download the invoice (PDF)"
+  },
+  "paiements": {
+    "statuts": {
+      "en_attente": "Pending",
+      "succes": "Succeeded",
+      "echec": "Failed"
+    },
+    "simuler_succes": "Operator: confirm (SIMULATED)",
+    "simuler_echec": "Operator: decline (SIMULATED)",
+    "canal": "Payment channel",
+    "canaux": {
+      "mtn": "MTN MoMo",
+      "moov": "Moov Money",
+      "celtiis": "Celtiis Cash",
+      "virement": "Bank transfer"
+    },
+    "telephone": "Phone number",
+    "payer": "Pay {{montant}}"
+  },
+  "prix": {
+    "titre": "Reference prices",
+    "reference": "Farm-gate and platform prices",
+    "variation": "{{n}}% over 12 months",
+    "bord_champ": "Farm gate (demo series)",
+    "plateforme": "Contracts signed on the platform",
+    "plateforme_explication": "Observed prices: monthly average of {{n}} signed contract(s), weighted by quantity."
+  },
+  "finance": {
+    "titre": "Financing",
+    "profil": "My financial profile",
+    "profil_source": "Built from the verified history (plots, harvests, chained lots, contracts).",
+    "superficie": "Area",
+    "recolte_12m": "Harvest (12 months)",
+    "lots": "Lots created",
+    "revenus": "Paid sales",
+    "conformite": "Compliance score",
+    "encours": "Outstanding credit",
+    "retards": "{{n}} late",
+    "consentements": "Sharing my data",
+    "consentement_explication": "You choose which lender sees your profile or score. You can withdraw access at any time: it is cut immediately.",
+    "financeur": "Lender",
+    "portee": "Shared data",
+    "portees": {
+      "score_credit": "Credit score and profile",
+      "donnees_production": "Production profile (no score)"
+    },
+    "autoriser": "Allow",
+    "actif": "Active",
+    "retire": "Withdrawn",
+    "retirer": "Withdraw",
+    "credits": "Loans",
+    "type_credit": "Loan type",
+    "types_credit": {
+      "microcredit": "Microcredit",
+      "prefinancement": "Season pre-financing",
+      "sur_contrat": "Contract-based financing"
+    },
+    "montant": "Amount (FCFA)",
+    "duree": "Duration (months)",
+    "objet": "Purpose",
+    "demander": "Request",
+    "statuts_credit": {
+      "demande": "Requested",
+      "accorde": "Granted",
+      "refuse": "Rejected",
+      "rembourse": "Repaid"
+    },
+    "en_retard": "Late",
+    "mois": "months",
+    "restant": "{{montant}} left",
+    "echeancier": "Repayment schedule",
+    "rembourser_montant": "Amount to repay (FCFA)",
+    "rembourser": "Repay (MTN, SIMULATED)",
+    "assurance": "Index insurance (rainfall)",
+    "assurance_explication": "If cumulative rainfall (SIMULATED weather) stays below the threshold over the period, the payout is made automatically. Premium: 8% of the payout (demo assumption).",
+    "commune": "Municipality",
+    "debut": "Period start",
+    "fin": "Period end",
+    "seuil": "Cumulative rainfall threshold (mm)",
+    "indemnite": "Payout (FCFA)",
+    "prime": "premium",
+    "souscrire": "Subscribe",
+    "statuts_police": {
+      "active": "Active",
+      "declenchee": "Paid out",
+      "expiree": "Expired, no claim"
+    },
+    "pluie": "rain {{cumul}} mm / threshold {{seuil}} mm",
+    "indemnisee": "Payout made: {{montant}} (SIMULATED)",
+    "subventions": "Grants and programmes",
+    "eligible": "You are eligible.",
+    "non_eligible": "Criteria not met.",
+    "candidater": "Apply",
+    "statuts_subvention": {
+      "demandee": "Requested",
+      "accordee": "Granted",
+      "versee": "Paid",
+      "refusee": "Rejected"
+    },
+    "espace_financeur": "Lender area",
+    "indicateurs": {
+      "demandes_en_attente": "Pending requests",
+      "credits_actifs": "Active loans",
+      "encours_fcfa": "Outstanding",
+      "credits_en_retard": "Late loans",
+      "rembourse_fcfa": "Repaid",
+      "montant_accorde_fcfa": "Amount granted"
+    },
+    "demandes": "Loan requests",
+    "aucune_demande": "No pending request.",
+    "taux": "Annual rate (%)",
+    "accorder": "Grant",
+    "refuser": "Reject",
+    "portefeuille": "Farmers sharing their data",
+    "aucun_consentement": "No farmer has given you consent yet.",
+    "evaluer_polices": "Evaluate expired policies",
+    "evaluation": "{{n}} policy(ies) evaluated, {{declenchees}} paid out."
+  },
+  "simulateur": {
+    "titre": "Value captured by the farmer",
+    "hypotheses": "Assumptions (editable)",
+    "quantite": "Quantity sold (kg)",
+    "prix_base": "Farm-gate price (FCFA/kg, empty = reference price)",
+    "prime_qualite": "Quality premium (%)",
+    "prime_certification": "Certification premium (%)",
+    "intermediaires_sans": "Intermediaries' share without traceability (%)",
+    "intermediaires_avec": "Intermediaries' share with direct sales (%)",
+    "cout": "Traceability cost (FCFA/kg)",
+    "calculer": "Calculate",
+    "resultat": "Result",
+    "sans": "Income without traceability",
+    "avec": "Income with traceability",
+    "gain": "Gain",
+    "prix_utilise": "Price used: {{prix}} FCFA/kg ({{source}})."
+  },
+  "validation_livraisons": {
+    "titre": "Deliveries to validate",
+    "explication": "Your organisation is a consortium validator node: you attest anchored deliveries. A validated delivery releases the contract's escrowed funds.",
+    "liste": "Anchored deliveries",
+    "aucune": "No anchored delivery.",
+    "livre": "Delivery confirmed on chain",
+    "en_attente": "Awaiting validation",
+    "evenement": "event #{{n}}",
+    "validations": "{{n}} validation(s)",
+    "valider": "Validate the delivery",
+    "validee": "Delivery validated on chain.",
+    "liberes": "Delivery validated: escrow released ({{contrats}})."
   }
 }

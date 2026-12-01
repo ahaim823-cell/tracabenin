@@ -427,6 +427,15 @@ export function ScanConformiteBlocs({ code, donnees }: { code: string; donnees: 
           {message && <p role="status">{message}</p>}
         </form>
       </Section>
+      {donnees.commander && !donnees.rappel && (
+        <Link
+          to={donnees.commander.lien}
+          className="flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-soleil px-5 text-lg font-bold text-encre"
+          data-testid="commander"
+        >
+          <Icone nom="colis" /> {donnees.commander.annonce_id ? t("scan.commander") : t("scan.soutenir")}
+        </Link>
+      )}
       <Link to={donnees.passeport} className="text-center font-semibold text-foret underline" data-testid="lien-passeport">
         {t("conformite.passeport")}
       </Link>

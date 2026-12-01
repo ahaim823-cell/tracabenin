@@ -176,6 +176,7 @@ export function Scan() {
                     avis: f.avis,
                     rappel: f.rappel ?? null,
                     passeport: f.passeport ?? `/passeport/${f.code}`,
+                    commander: f.commander,
                   }}
                 />
               )}

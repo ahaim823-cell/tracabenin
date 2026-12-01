@@ -12,6 +12,7 @@ from app.api import (
     auth,
     blockchain,
     conformite,
+    economie,
     ia,
     logistique,
     lots,
@@ -70,6 +71,7 @@ for module in (
     blockchain,
     ia,
     conformite,
+    economie,
     admin,
 ):
     app.include_router(module.routeur, prefix=PREFIXE)

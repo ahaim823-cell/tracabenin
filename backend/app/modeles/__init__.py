@@ -29,6 +29,21 @@ from app.modeles.conformite import (
     Rappel,
     Standard,
 )
+from app.modeles.economie import (
+    Annonce,
+    Commande,
+    Consentement,
+    Contrat,
+    Credit,
+    Declenchement,
+    EcheanceCredit,
+    Facture,
+    OffreEnchere,
+    Paiement,
+    PoliceAssurance,
+    PrixReference,
+    Subvention,
+)
 from app.modeles.filiere import Filiere, Parametre
 from app.modeles.ia import AnalyseQualite, Anomalie, Conversation, NdviMesure, Prevision, Score
 from app.modeles.identite import (
@@ -51,6 +66,19 @@ from app.modeles.production import (
 )
 
 __all__ = [
+    "Annonce",
+    "Commande",
+    "Consentement",
+    "Contrat",
+    "Credit",
+    "Declenchement",
+    "EcheanceCredit",
+    "Facture",
+    "OffreEnchere",
+    "Paiement",
+    "PoliceAssurance",
+    "PrixReference",
+    "Subvention",
     "AnalyseLabo",
     "Audit",
     "AvisProduit",

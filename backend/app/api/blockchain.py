@@ -118,6 +118,22 @@ def ancrages_lot(
     return session.scalars(select(Ancrage).where(Ancrage.lot_id == lot.id).order_by(Ancrage.cree_le)).all()
 
 
+@routeur.get("/ancrages/livraisons", summary="Livraisons ancrées à valider par mon nœud du consortium")
+def livraisons_a_valider(
+    ctx: Contexte = Depends(exiger_roles("validateur", "gestionnaire_org", "auditeur")),
+    session: Session = Depends(obtenir_session),
+):
+    noeud = session.scalar(
+        select(Noeud).where(Noeud.organisation_id == ctx.utilisateur.organisation_id, Noeud.actif.is_(True))
+    )
+    if noeud is None:
+        raise interdit("Votre organisation n'est pas un nœud validateur du consortium")
+    try:
+        return bc.livraisons_a_valider(session, _client(), noeud)
+    except BlockchainIndisponible as e:
+        raise ErreurMetier(503, "blockchain_indisponible", str(e)) from e
+
+
 @routeur.get("/ancrages/{ancrage_id}", response_model=AncrageSortie, summary="Détail d'un ancrage")
 def detail_ancrage(
     ancrage_id: uuid.UUID,
@@ -160,6 +176,11 @@ def valider(
     except Exception as e:  # le contrat refuse (déjà validé…)
         raise ErreurMetier(409, "validation_refusee", f"Validation refusée par le contrat : {e}"[:300]) from e
     journaliser(session, "ancrage_valide", ctx.utilisateur, "ancrage", a.id, resultat, ip_client(request))
+    if resultat.get("livre") and a.lot_id:
+        # Paiement conditionnel (A10.6) : la livraison est confirmée sur la chaîne → séquestres libérés
+        from app.economie.contrats import liberer_pour_lot
+
+        resultat["sequestres_liberes"] = liberer_pour_lot(session, _client(), session.get(Lot, a.lot_id))
     return resultat
 
 

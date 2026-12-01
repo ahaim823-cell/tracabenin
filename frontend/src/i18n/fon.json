@@ -24,7 +24,8 @@
     "titre": "Kúɖéwù",
     "connexion": "Byɔ́ mɛ",
     "inscription": "Wlán nyikɔ",
-    "assistant": "Kanbyɔ́ ɖé"
+    "assistant": "Kanbyɔ́ ɖé",
+    "simulateur": "Nabi wɛ glesi ɔ nɔ mɔ ? (simulatɛ́ɛ)"
   },
   "connexion": {
     "titre": "Byɔ́ mɛ",
@@ -113,7 +114,12 @@
     "notifications": "Wɛn lɛ",
     "certifications": "Kwɛ́ɖɛ́ lɛ",
     "non_conformites": "Nǔ e ma jɔ ganji ǎ lɛ",
-    "rappels": "Nǔ e è ɖɔ ɖɔ è ni yí wá lɛ"
+    "rappels": "Nǔ e è ɖɔ ɖɔ è ni yí wá lɛ",
+    "marche": "Axi",
+    "contrats": "Akpáxwé lɛ",
+    "prix": "Akwɛ nǔ lɛ tɔn",
+    "financement": "Akwɛ ná mɛ",
+    "financeur": "Mɛ e nɔ ná akwɛ lɛ"
   },
   "scan": {
     "statut": {
@@ -137,7 +143,9 @@
     "votre_note": "Wě towe",
     "etoiles": "Sunvíví {{n}}",
     "commentaire": "Xó (a ka sixu ma ɖɔ ǎ)",
-    "donner_avis": "Ðɔ linlin ce"
+    "donner_avis": "Ðɔ linlin ce",
+    "commander": "Bló kɔmandi nǔ elɔ",
+    "soutenir": "Dó alɔ glesi lɛ : kpɔ́n nǔ e è ɖó ɖó axi mɛ lɛ"
   },
   "verifier": {
     "titre": "Kpɔ́n nǔ ɔ"

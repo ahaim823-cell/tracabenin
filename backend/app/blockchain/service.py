@@ -519,6 +519,8 @@ def ajouter_noeud(session: Session, client: Client, org: Organisation) -> Noeud:
 def valider_ancrage(session: Session, client: Client, a: Ancrage, noeud: Noeud) -> dict:
     """Le nœud validateur signe lui-même la validation : le contrat refuse tout compte non inscrit (A6.7)."""
     adresses = assurer_deploiement(session, client)
+    # Un nœud ajouté en base après le déploiement (ex. par le seed) est inscrit dans la gouvernance au besoin
+    _inscrire_noeud(session, client, adresses, noeud)
     registre = client.contrat("LotRegistry", adresses["LotRegistry"])
     recu = client.transaction(
         registre.functions.valider(identifiant_lot(a.objet_id), a.index_chaine),
@@ -601,3 +603,34 @@ def emettre_jeton_certification(
     session.add(j)
     session.flush()
     return j
+
+
+def livraisons_a_valider(session: Session, client: Client, noeud: Noeud, limite: int = 30) -> list[dict]:
+    """Ancrages de livraison confirmés, avec leur état sur la chaîne et la validation éventuelle de ce nœud."""
+    adresses = assurer_deploiement(session, client)
+    registre = client.contrat("LotRegistry", adresses["LotRegistry"])
+    resultat = []
+    for a in session.scalars(
+        select(Ancrage)
+        .where(
+            Ancrage.livraison.is_(True),
+            Ancrage.statut == "confirme",
+            Ancrage.contrat == adresses["LotRegistry"],
+        )
+        .order_by(Ancrage.cree_le.desc())
+        .limit(limite)
+    ).all():
+        lot_id = identifiant_lot(a.objet_id)
+        etat = registre.functions.ancrage(lot_id, a.index_chaine).call()
+        resultat.append(
+            {
+                "ancrage_id": str(a.id),
+                "lot": a.objet_id,
+                "sequence": a.sequence,
+                "horodatage_chaine": a.horodatage_chaine,
+                "validations": etat[5],
+                "valide_par_moi": registre.functions.aValide(lot_id, a.index_chaine, noeud.adresse).call(),
+                "livre": registre.functions.livre(lot_id).call(),
+            }
+        )
+    return resultat

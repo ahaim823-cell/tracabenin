@@ -64,6 +64,12 @@ export function TableauDeBord() {
         <Tuile vers="/certifications" icone="bouclier" libelle={t("menu.certifications")} />
         <Tuile vers="/non-conformites" icone="alerte" libelle={t("menu.non_conformites")} />
         <Tuile vers="/rappels" icone="liste" libelle={t("menu.rappels")} />
+        <Tuile vers="/marche" icone="colis" libelle={t("menu.marche")} />
+        <Tuile vers="/contrats" icone="signature" libelle={t("menu.contrats")} />
+        <Tuile vers="/prix" icone="graphique" libelle={t("menu.prix")} />
+        {a("producteur", "gestionnaire_org") && <Tuile vers="/financement" icone="balance" libelle={t("menu.financement")} />}
+        {a("financeur", "auditeur") && <Tuile vers="/financeur" icone="balance" libelle={t("menu.financeur")} />}
+        {a("validateur", "gestionnaire_org", "auditeur") && <Tuile vers="/validation-livraisons" icone="chaine" libelle={t("menu.validation_livraisons")} />}
         {utilisateur.organisation?.type_acteur === "laboratoire" && <Tuile vers="/laboratoire" icone="balance" libelle={t("menu.laboratoire")} />}
       </nav>
       <div className="mt-auto flex flex-col gap-3">

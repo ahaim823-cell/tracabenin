@@ -77,7 +77,9 @@ def exiger_visible(session, ctx: Contexte, organisation_id: uuid.UUID, objet: st
         raise interdit(f"Vous n'avez pas accès à {objet}")
 
 
-def exiger_saisie_pour(session, ctx: Contexte, organisation_id: uuid.UUID) -> None:
+def exiger_saisie_pour(
+    session, ctx: Contexte, organisation_id: uuid.UUID, operation: str | None = None
+) -> None:
     """Saisie pour une organisation : la sienne, ou celle d'un adhérent (agent de terrain de la coopérative)."""
     if "admin" in ctx.roles:
         return
@@ -85,5 +87,27 @@ def exiger_saisie_pour(session, ctx: Contexte, organisation_id: uuid.UUID) -> No
         raise interdit("Rôle requis : producteur, agent de terrain ou gestionnaire")
     org = ctx.utilisateur.organisation_id
     if org is not None and organisation_id in organisations_rattachees(session, org):
+        if organisation_id != org:
+            _tracer_saisie_agent(session, ctx, organisation_id, operation)
         return
     raise interdit("Vous ne pouvez saisir que pour votre organisation ou ses adhérents")
+
+
+def _tracer_saisie_agent(session, ctx: Contexte, organisation_id: uuid.UUID, operation: str | None) -> None:
+    """Mode agent de terrain (A15.6) : toute saisie au nom d'un adhérent est tracée dans le journal append-only.
+
+    L'opération est donnée par l'appelant, sinon c'est le nom de la fonction de l'API appelante (ex.
+    « creer_parcelle ») : simple et suffisant pour l'audit, sans modifier chaque route."""
+    import sys
+
+    from app.services.journal import journaliser
+
+    operation = operation or sys._getframe(2).f_code.co_name
+    journaliser(
+        session,
+        "saisie_agent",
+        ctx.utilisateur,
+        "organisation",
+        organisation_id,
+        {"operation": operation},
+    )

@@ -25,7 +25,7 @@ from sqlalchemy.orm import Session
 from app.core.securite import dechiffrer, empreinte, normaliser_telephone
 from app.formules import rendement as f_rendement
 from app.formules.risque import score_risque, score_seuil
-from app.modeles import Alerte, Anomalie, Filiere, Lot, Organisation, Score, Utilisateur
+from app.modeles import Alerte, Anomalie, Filiere, Lot, Organisation, Parcelle, Score, Utilisateur
 from app.services.alertes import valeur_parametre
 
 TYPES = (
@@ -252,7 +252,7 @@ class Detecteur:
             if not (meme_tel or proche):
                 continue
             # Le doublon signalé est le compte le plus récent (l'autre est présumé être l'original)
-            original, doublon = sorted((a, b), key=lambda o: self._cree_le(o.id))
+            original, doublon = sorted((a, b), key=self._anciennete)
             score = 0.5 * sim + 0.3 * meme_tel + 0.2 * proche
             self.ajouter(
                 "doublon_producteur",
@@ -269,6 +269,15 @@ class Detecteur:
 
     def _cree_le(self, org_id):
         return self.session.scalar(select(Organisation.cree_le).where(Organisation.id == org_id))
+
+    def _anciennete(self, o) -> tuple:
+        """Clé de tri : le plus ancien compte est l'original. Correction P6 : comptes créés dans la même transaction
+        (seed, import en masse) → même date ; on départage alors par l'activité (plus de lots, puis plus de
+        parcelles = original), puis par l'identifiant pour un résultat déterministe. Avant, l'égalité laissait
+        l'ordre physique des lignes décider, et l'original pouvait être signalé à la place du doublon."""
+        lots = self.session.scalar(select(func.count()).where(Lot.proprietaire_org_id == o.id)) or 0
+        parcelles = self.session.scalar(select(func.count()).where(Parcelle.organisation_id == o.id)) or 0
+        return (self._cree_le(o.id), -lots, -parcelles, str(o.id))
 
     def doublons_lots(self) -> None:
         lignes = self.session.execute(

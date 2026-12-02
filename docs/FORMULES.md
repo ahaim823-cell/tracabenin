@@ -340,3 +340,63 @@ Sans traçabilité : q × p × (1 − i_sans). Avec : q × [p × (1 + prime qual
 coût de la traçabilité par kg]. Hypothèses par défaut (modifiables et affichées) : prime qualité 8 %, prime de
 certification 5 %, intermédiaires 25 % sans / 10 % avec vente directe, coût 5 FCFA/kg ; prix de base saisi ou dernier
 prix de référence [DÉMO]. Exemple : 1 000 kg à 400 FCFA/kg → 300 000 contre 401 800 FCFA (+33,9 %).
+
+## Pilotage (P6, `formules/kpi.py`, `formules/gamification.py`, `pilotage/`)
+
+### KPI (A12.6) — chacun testé sur un jeu calculé à la main (`tests/unit/test_pilotage.py`)
+Chaque indicateur vaut « — » (None) quand il n'y a rien à mesurer, jamais un 0 % trompeur.
+- **Taux de conformité** = lots conformes / lots évalués. Un lot est évalué s'il a au moins une analyse de laboratoire
+  ou une non-conformité ; il est conforme si toutes ses analyses respectent les limites et qu'il n'a aucune
+  non-conformité majeure ou critique. Exemple : 3 conformes sur 5 évalués → 0,6.
+- **Taux de rejet** = transferts refusés par le destinataire / transferts conclus (effectifs + refusés) ; les
+  transferts en attente sont ignorés. Exemple : 3 effectifs, 1 refusé, 2 en attente → 1/4 = 0,25.
+- **Temps moyen de transit** = moyenne de (arrivée − départ) en heures sur les transports livrés. Exemple : 10 h,
+  20 h, 6 h 30 → 36,5 / 3 = 12,17 h. Une arrivée antérieure au départ est refusée (erreur de saisie).
+- **Part de valeur captée par le producteur** = Σ qᵢ·pᵢ / Σ qᵢ·Fᵢ (q : kg du lot, p : prix payé au producteur,
+  F : valeur FOB, en FCFA/kg) : la part de A9.5 agrégée en pondérant par les volumes. Exemple : (1 000 kg, 400/750) et
+  (3 000 kg, 500/800) → 1 900 000 / 3 150 000 = 0,6032 (la moyenne simple des parts donnerait 0,5792). Seuls les lots
+  dont la chaîne porte les deux prix sont comptés ; dans le seed, c'est le lot vedette (prix FICTIFS).
+- **Variation inter-saisons** (A12.8) = (actuel − précédent) / précédent ; saison = année de récolte (une campagne par
+  an pour les quatre filières, simplification) ; région = département ; rendement = Σ récoltes / Σ superficie des
+  parcelles récoltées (chaque parcelle comptée une fois par groupe).
+
+### Carte thermique (A12.5)
+Production d'une commune = Σ des récoltes de ses parcelles ; position = moyenne des centroïdes PostGIS des parcelles ;
+intensité = production / production de la première commune (dans [0, 1]) : couleur et rayon du cercle (√intensité).
+
+### Règles d'alerte (A14.2, `pilotage/alertes_metier.py`)
+| Type | Règle | Destinataires |
+|---|---|---|
+| Météo [données SIMULÉES] | forte pluie > 50 mm/j, chaleur > 38 °C ou sécheresse (règles de P3) prévues dans la commune ; une alerte par type et par jour d'échéance | organisations ayant une exploitation dans la commune |
+| Prix | baisse du prix bord-champ de la filière d'un mois sur l'autre strictement supérieure à 10 % : (précédent − actuel) / précédent > 0,10 | producteurs ayant une parcelle de la filière |
+| Non-conformité | non-conformité non close après son échéance | organisation concernée |
+| Retard de transport | transport en cours depuis plus longtemps que le délai maximal « transport » de la filière | transporteur et propriétaire du lot |
+| Certificat expirant | J-30 et expiration (règle de P4) | titulaire |
+Chaque alerte n'est créée qu'une fois (clé de déduplication) et notifiée une fois ; gravité haute → SMS SIMULÉ en plus.
+
+### Badges et niveaux (A19.5)
+| Badge | Condition | Points |
+|---|---|---|
+| Premier lot tracé | ≥ 1 lot | 10 |
+| Traçabilité complète | ≥ 5 lots dont la chaîne est ancrée | 40 |
+| Producteur formé | ≥ 1 attestation | 30 |
+| Expert formé | ≥ 4 attestations | 60 |
+| Zéro déforestation | ≥ 1 parcelle et toutes conformes EUDR | 50 |
+| Qualité A | ≥ 3 lots de grade A | 40 |
+| Producteur conforme | score C ≥ 0,8 | 80 |
+| Partenaire fiable | ≥ 3 contrats payés | 50 |
+Niveau selon le total de points (360 au maximum) : débutant < 50 ≤ bronze < 150 ≤ argent < 300 ≤ or.
+Exemple : premier lot + traçabilité + formé + zéro déforestation + conforme = 210 points → argent (90 points avant or).
+
+### Label « Made in Bénin certifié » (A19.6)
+Label = C ≥ 0,8 ET chaîne vérifiée (vérificateur de P2 au statut « vérifié »). Pour un lot issu de plusieurs
+producteurs (fusion), on retient le plus petit C : le label vaut pour tout le lot ou pas du tout.
+
+### Formation (A15.3)
+Score du quiz = bonnes réponses / nombre de questions (réponse manquante = fausse) ; réussi si score ≥ 0,7, soit au
+moins 4 bonnes réponses sur 5. Une seule attestation par module et par personne.
+
+### Web Push (A14.1)
+Chiffrement RFC 8291 (aes128gcm) : ECDH P-256 entre une clé éphémère du serveur et la clé du navigateur, HKDF-SHA-256
+avec le secret d'authentification, AES-128-GCM, un seul enregistrement de 4 096 octets ; authentification VAPID
+(RFC 8292, JWT ES256 valable 12 h). Implémentation vérifiée sur le vecteur de test de l'annexe A de la RFC 8291.

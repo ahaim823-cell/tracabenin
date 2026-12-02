@@ -11,13 +11,17 @@ from app.api import (
     admin,
     auth,
     blockchain,
+    communication,
     conformite,
     economie,
+    formation,
+    gouvernance,
     ia,
     logistique,
     lots,
     organisations,
     parcelles,
+    pilotage,
     production,
 )
 from app.core.config import parametres
@@ -72,6 +76,10 @@ for module in (
     ia,
     conformite,
     economie,
+    pilotage,
+    communication,
+    formation,
+    gouvernance,
     admin,
 ):
     app.include_router(module.routeur, prefix=PREFIXE)

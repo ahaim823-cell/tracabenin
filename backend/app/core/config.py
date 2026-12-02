@@ -42,6 +42,10 @@ class Parametres(BaseSettings):
     mobile_money_mode: str = "simulated"
     # Secret partagé avec l'opérateur de paiement pour signer les notifications (webhook HMAC-SHA256)
     paiement_webhook_secret: str = "changeme-secret-webhook-paiement"
+    # Web Push (VAPID) : clé privée P-256 en base64 url-safe (32 octets). Vide : générée au premier usage et
+    # conservée chiffrée en base (paramètre « vapid »).
+    vapid_cle_privee: str = ""
+    vapid_contact: str = "mailto:contact@tracabenin.example"
     satellite_mode: str = "simulated"
     sms_mode: str = "simulated"
 

@@ -194,7 +194,18 @@ export function ContratDetail() {
                     {t("contrats.liberer")}
                   </Bouton>
                 )}
+                {estAcheteur && c.escrow_etat === "depose" && c.statut !== "livre" && (
+                  <Bouton variante="discret" disabled={occupe} onClick={() => agir(`/contrats/${c.id}/rembourser`)}>
+                    {t("contrats.rembourser")}
+                  </Bouton>
+                )}
                 {c.statut === "paye" && <p className="font-bold text-foret">{t("contrats.termine")}</p>}
+                {c.statut === "annule" && c.escrow_etat === "rembourse" && <p className="font-bold">{t("contrats.rembourse")}</p>}
+                {(estVendeur || estAcheteur) && c.statut !== "propose" && (
+                  <Link to={`/litiges?contrat=${c.id}`} className="min-h-12 py-3 font-semibold text-foret underline">
+                    {t("contrats.signaler_litige")}
+                  </Link>
+                )}
               </div>
             </Section>
             {sequestre && (

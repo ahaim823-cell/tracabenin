@@ -46,6 +46,7 @@ interface Fiche extends Partial<ScanConformite> {
     reseau: { nom: string; chain_id: number } | null;
   };
   alerte_contrefacon: string | null;
+  label?: { label: boolean; score_conformite_min: number | null; chaine_verifiee: boolean };
 }
 
 // Classes complètes (Tailwind ne génère que les classes écrites en entier)
@@ -166,6 +167,8 @@ export function Scan() {
                 </ol>
               </Section>
 
+              {f.label && <LabelLot label={f.label} />}
+
               {f.environnement && f.social && f.avis && (
                 <ScanConformiteBlocs
                   code={f.code}
@@ -206,5 +209,24 @@ export function Scan() {
         </Etat>
       </main>
     </div>
+  );
+}
+
+/** Label « Made in Bénin certifié » (A19.6) : C ≥ 0,8 pour chaque producteur d'origine ET chaîne vérifiée.
+ * Calculé par l'API dans la réponse du scan (pas de requête supplémentaire). */
+function LabelLot({ label }: { label: { label: boolean } }) {
+  const { t } = useTranslation();
+  return label.label ? (
+    <section className="flex items-center gap-3 rounded-2xl border-4 border-foret bg-foret/10 p-4" data-testid="label-made-in-benin">
+      <Icone nom="bouclier" taille={40} className="text-foret" />
+      <div>
+        <p className="text-xl font-bold text-foret">{t("scan.label")}</p>
+        <p className="text-sm">{t("scan.label_regle")}</p>
+      </div>
+    </section>
+  ) : (
+    <p className="text-sm text-encre/70" data-testid="label-absent">
+      {t("scan.label_absent")}
+    </p>
   );
 }

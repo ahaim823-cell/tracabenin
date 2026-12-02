@@ -49,14 +49,14 @@ Volume : 200 producteurs, 12 coopératives (une par commune imposée), 400 parce
 
 ## Scénarios P3 (IA)
 
-Lot vedette du seed actuel : **TB-ACJ-2026-S6PC3M** (le code change si la base est recréée ; il est toujours dans le paramètre `lot_vedette`).
+Lot vedette du seed actuel : **TB-ACJ-2026-J5354Z** (le code change si la base est recréée ; il est toujours dans le paramètre `lot_vedette`).
 Le seed contient **34 fraudes injectées** connues (FICTIVES) pour mesurer la détection.
 
 11. **Grade par photo** : se connecter en agent de terrain (+22997000003) → « Analyse qualité » → filière anacarde → photo d'une amande (ex. `backend/tests/donnees/amande_240.png`) → saisir l'humidité (ou la laisser estimer, [DÉMO]) → grade A/B/C, défauts, probabilités. Choisir un lot : son grade est mis à jour et un événement « inspection » est chaîné.
 12. **Anomalies** : se connecter en auditeur (+22997000009) → « Anomalies » → « Relancer la détection » : rappel 100 % sur les 34 fraudes injectées, 0 faux positif ; confirmer ou rejeter une anomalie.
 13. **Déforestation et stress (SIMULÉS)** : admin → carte des parcelles → une parcelle des scénarios NDVI (paramètre `scenarios_ndvi`) → courbe NDVI, statut EUDR « Non conforme » ou alerte de stress hydrique.
 14. **Prévisions et conseils** : « Prévisions et conseils » → filière → prix prévus 12 mois [DÉMO], mois de vente conseillé, rendement, météo SIMULÉE de la commune et conseils agronomiques.
-15. **Assistant sans compte** : accueil → « Poser une question » → en fon ou en yoruba (« Comment s'inscrire ? »), ou « D'où vient TB-ACJ-2026-S6PC3M ? » → réponse construite à partir des données publiques du lot, avec lien vers sa fiche. Micro disponible si le navigateur gère la reconnaissance vocale.
+15. **Assistant sans compte** : accueil → « Poser une question » → en fon ou en yoruba (« Comment s'inscrire ? »), ou « D'où vient TB-ACJ-2026-J5354Z ? » → réponse construite à partir des données publiques du lot, avec lien vers sa fiche. Micro disponible si le navigateur gère la reconnaissance vocale.
 16. **Scores** : producteur (+22997000001) → « Mon dossier » → score de conformité (termes détaillés) et score de crédit [DÉMO] avec variables influentes.
 17. **Honnêteté** : admin → Administration → « Modèles d'IA (vision) » (source des données, métriques, badge DÉMO) et « Modules simulés ».
 
@@ -115,3 +115,38 @@ Paiements : **SIMULÉS** (aucun argent ne circule ; séquestre en monnaie de tes
 32. **Simulateur de valeur captée** (sans compte) : accueil → « Combien gagne le producteur ? » → hypothèses
     modifiables, revenu avec et sans traçabilité.
 33. **Commander depuis le QR** : page de scan d'un lot en vente → « Commander ce produit » → annonce de la place de marché.
+
+## Scénarios P6 (pilotage)
+
+Données FICTIVES du seed : avis « Collecte des noix samedi » et atelier de formation diffusés par la coopérative,
+campagne du ministère, deux sujets de forum, messages entre l'acheteur et le producteur, attestation de formation du
+producteur, litige LIT-2026-DEMO01 en instruction (exportateur contre coopérative), rapport hebdomadaire planifié par
+la coopérative, 2ᵉ nœud validateur (la coopérative) pour les votes de gouvernance.
+SMS, e-mail et WhatsApp : **SIMULÉS** (journal d'envoi) ; Web Push : réel (navigateur avec accès Internet requis).
+
+34. **Tableaux de bord** : chaque compte → « Pilotage » : producteur (lots, revenus, conformité, alertes, badges),
+    coopérative (+22997000002 : membres, volumes, qualité, paiements, stocks), exportateur (+22997000005 : lots prêts,
+    documents manquants, délais, risques), institution (+22997000009 : volumes par filière et commune, conformité,
+    fraude) ; 4 KPI ; carte thermique ; comparaisons par filière / région / saison ; rapports PDF et Excel.
+35. **Diffusion ciblée** : coopérative → « Avis et annonces » → titre, message, filière anacarde → « Diffuser » ;
+    producteur (+22997000001) → Notifications : l'avis est reçu, « Ouvrir ». Annoncer un atelier : type « Formation »
+    + date → il apparaît dans l'agenda de tous.
+36. **Canaux de notification** : Notifications → cocher SMS / e-mail / WhatsApp (SIMULÉS) → « M'envoyer un test » :
+    journal d'envoi ; « Activer les notifications du navigateur » → Web Push réel.
+37. **Alertes métier** : admin (+22990000000) → Administration → « Vérifier les 5 règles d'alerte » (météo, prix,
+    non-conformité, retard, certificat) → notifications des acteurs concernés.
+38. **Messagerie** : producteur → Messagerie → conversation avec Claire Martin (non lue) → répondre.
+39. **Formation** : producteur → Formation → un module : illustration, audio français, audio fon/yoruba (SIMULÉ),
+    quiz → attestation PDF (vérifiable publiquement) → badge « Producteur formé » dans le pilotage ; bibliothèque ;
+    forum d'entraide.
+40. **Agent de terrain** : agent (+22997000003) → « Agent de terrain » → choisir un producteur → relever une parcelle,
+    passer un quiz avec lui → « Mes saisies tracées ».
+41. **Litige** : exportateur → Litiges → LIT-2026-DEMO01 ; ministère (arbitre) → « Rendre la décision » motivée →
+    les deux parties sont notifiées. Depuis un contrat : « Signaler un litige » ; séquestre non livré après
+    l'échéance : « Demander le remboursement du séquestre ».
+42. **Gouvernance** : Bureau Certif (+22997000006) → Gouvernance → proposer l'entrée du Laboratoire Qualité Démo ;
+    coopérative → voter → le contrat exécute l'ajout au quorum (2) ; admin → retirer un nœud, modifier le quorum.
+43. **Console d'administration** : utilisateurs et rôles, filières (ajouter le cacao par configuration JSON),
+    paramètres, consentements (retrait), journal d'envoi, modules simulés, journal d'activité.
+44. **Label** : scan du lot vedette → label « Made in Bénin certifié » si les producteurs d'origine ont C ≥ 0,8 et
+    que la chaîne est vérifiée (sinon la raison est indiquée).

@@ -892,6 +892,132 @@ def _economie_demo(session: Session, orgs: dict[str, Organisation]) -> None:
     session.flush()
 
 
+def _pilotage_demo(session: Session, orgs: dict[str, Organisation]) -> None:
+    """P6 : 2ᵉ nœud (coopérative) pour la démonstration des votes, diffusions, événement, forum, messages,
+    attestation, litige en instruction, rapport planifié. Contenus FICTIFS."""
+    from eth_account import Account
+
+    from app.api.communication import DiffusionEntree, destinataires
+    from app.conformite.notifications import notifier_organisations
+    from app.core.securite import chiffrer
+    from app.modeles import (
+        Contrat,
+        Diffusion,
+        Litige,
+        Message,
+        RapportPlanifie,
+        ReponseForum,
+        ResultatQuiz,
+        SujetForum,
+        Utilisateur,
+    )
+    from app.pilotage.rapports import prochain_lundi
+
+    telephones = {
+        "producteur": "+22997000001",
+        "cooperative": "+22997000002",
+        "exportateur": "+22997000005",
+        "acheteur": "+22997000007",
+        "institution": "+22997000009",
+        "transformateur": "+22997000011",
+    }
+
+    def utilisateur(cle: str) -> Utilisateur:
+        # Par téléphone : dans une même transaction, les dates de création sont identiques
+        return trouver_par_telephone(session, telephones[cle])
+
+    coop, koffi, acheteur = orgs["cooperative"], utilisateur("producteur"), utilisateur("acheteur")
+    afi, ministere = utilisateur("cooperative"), utilisateur("institution")
+    if session.scalar(select(Noeud).where(Noeud.organisation_id == coop.id)) is None:
+        compte = Account.create()
+        session.add(
+            Noeud(organisation_id=coop.id, adresse=compte.address, cle_chiffree=chiffrer(compte.key.hex()))
+        )
+    koffi.preferences_notification = {"canaux": ["app", "push", "sms"]}
+    aujourd_hui = date.today()
+    for emetteur, auteur, entree in (
+        (coop, afi, DiffusionEntree(type="avis", titre="Collecte des noix samedi",
+                                    contenu="Apportez vos noix séchées (≤ 10 % d'humidité) au magasin de Savalou.",
+                                    filiere="anacarde")),
+        (coop, afi, DiffusionEntree(type="formation", titre="Atelier séchage et stockage",
+                                    contenu="Démonstration pratique au centre de collecte, suivie du quiz.",
+                                    date_evenement=aujourd_hui + timedelta(days=9), lieu="Savalou")),
+        (orgs["institution"], ministere, DiffusionEntree(type="campagne", titre="Campagne de commercialisation",
+                                                         contenu="Ouverture de la campagne : prix plancher affiché "
+                                                         "dans les marchés (DÉMO).")),
+    ):  # fmt: skip
+        cibles = destinataires(session, emetteur, entree)
+        d = Diffusion(organisation_id=emetteur.id, auteur_id=auteur.id, type=entree.type, titre=entree.titre,
+                      contenu=entree.contenu, cible={"filiere": entree.filiere, "organisations": [str(o) for o in cibles]},
+                      date_evenement=entree.date_evenement, lieu=entree.lieu)  # fmt: skip
+        session.add(d)
+        session.flush()
+        # Notifications réservées aux comptes de démonstration (pas de notification pour les 200 producteurs)
+        d.nb_destinataires = len(
+            notifier_organisations(
+                session,
+                [o for o in cibles if o == orgs["producteur"].id],
+                type_=f"diffusion_{entree.type}",
+                titre=f"{emetteur.nom} : {entree.titre}",
+                contenu=entree.contenu,
+                lien=f"/diffusions/{d.id}",
+                objet_id=str(d.id),
+            )  # fmt: skip
+        )
+    sujet = SujetForum(auteur_id=koffi.id, filiere="anacarde", titre="Comment savoir si mes noix sont sèches ?",
+                       contenu="Mes noix sèchent depuis 2 jours. Comment vérifier sans humidimètre ?")  # fmt: skip
+    session.add(sujet)
+    session.flush()
+    session.add(ReponseForum(sujet_id=sujet.id, auteur_id=afi.id,
+                             contenu="Secouez une poignée : une noix sèche « sonne ». Sinon, le magasin a un "
+                             "humidimètre."))  # fmt: skip
+    session.add(SujetForum(auteur_id=utilisateur("transformateur").id, filiere="karite",
+                           titre="Achat d'amandes de karité grade A", contenu="Nous cherchons 5 t d'amandes bien "
+                           "séchées pour janvier. Contactez-nous par la messagerie."))  # fmt: skip
+    session.add_all([
+        Message(expediteur_id=acheteur.id, destinataire_id=koffi.id,
+                contenu="Bonjour, votre prochain lot d'anacarde sera-t-il disponible en mars ?"),
+        Message(expediteur_id=koffi.id, destinataire_id=acheteur.id, lu=True,
+                contenu="Oui, environ 2 tonnes, séchées et tracées."),
+    ])  # fmt: skip
+    session.add(ResultatQuiz(utilisateur_id=koffi.id, module="anacarde-sechage", score=1.0, reussi=True,
+                             numero_attestation="ATT-2026-DEMO01"))  # fmt: skip
+    contrat = session.scalar(
+        select(Contrat)
+        .where(Contrat.acheteur_org_id == orgs["exportateur"].id)
+        .order_by(Contrat.cree_le)
+        .limit(1)
+    )
+    if contrat is not None:
+        session.add(
+            Litige(
+                numero="LIT-2026-DEMO01",
+                type="litige",
+                plaignant_org_id=orgs["exportateur"].id,
+                defendeur_org_id=contrat.vendeur_org_id,
+                contrat_id=contrat.id,
+                lot_id=contrat.lot_id,
+                motif="quantite",
+                statut="en_instruction",
+                cree_par=utilisateur("exportateur").id,
+                arbitre_id=ministere.id,
+                description="Écart de 40 kg entre le poids facturé et le poids pesé à la réception.",
+                echanges=[
+                    {
+                        "auteur": "Afi Dossa",
+                        "organisation": coop.nom,
+                        "arbitre": False,
+                        "texte": "La pesée de départ est enregistrée dans la chaîne du lot.",
+                        "le": datetime.now(UTC).isoformat(),
+                    }
+                ],
+            )  # fmt: skip
+        )
+    session.add(RapportPlanifie(utilisateur_id=afi.id, tableau="cooperative", format="pdf",
+                                prochain_envoi=prochain_lundi(aujourd_hui)))  # fmt: skip
+    session.flush()
+
+
 def seeder(session: Session, nb_producteurs: int = 200, fraudes: bool = True) -> dict:
     initialiser(session)
     if session.scalar(select(Organisation).where(Organisation.nom == MARQUEUR)) is not None:
@@ -903,6 +1029,7 @@ def seeder(session: Session, nb_producteurs: int = 200, fraudes: bool = True) ->
     _environnement_demo(session)
     _conformite_demo(session, orgs, vedette)
     _economie_demo(session, orgs)
+    _pilotage_demo(session, orgs)
     session.flush()
     injection = {"fraudes": 0, "ndvi": 0}
     if fraudes:

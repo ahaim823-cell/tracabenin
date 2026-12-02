@@ -6,8 +6,8 @@
     "noeud": "hardhat node --hostname 0.0.0.0",
     "compiler": "hardhat compile",
     "test": "hardhat test",
-    "couverture": "hardhat coverage",
-    "exporter-abi": "hardhat compile && node scripts/exporter_abi.js",
+    "couverture": "hardhat coverage && hardhat compile --force",
+    "exporter-abi": "hardhat compile --force && node scripts/exporter_abi.js",
     "deployer:local": "hardhat run scripts/deployer.js --network local",
     "deployer:amoy": "hardhat run scripts/deployer.js --network amoy"
   },

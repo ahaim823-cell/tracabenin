@@ -10,6 +10,10 @@ import { Anomalies } from "./pages/Anomalies";
 import { Assistant } from "./pages/Assistant";
 import { CarteParcelles } from "./pages/CarteParcelles";
 import { Certifications } from "./pages/Certifications";
+import { DiffusionDetail, Diffusions, Evenements, FilMessages, Forum, Messagerie, SujetForum } from "./pages/Communication";
+import { AgentTerrain, Formation, ModuleFormation } from "./pages/Formation";
+import { Gouvernance, LitigeDetail, Litiges } from "./pages/Litiges";
+import { Pilotage } from "./pages/Pilotage";
 import { ContratDetail, Contrats } from "./pages/Contrats";
 import { EspaceFinanceur, Financement, Prix, SimulateurValeur } from "./pages/Finance";
 import { Connexion } from "./pages/Connexion";
@@ -69,6 +73,21 @@ const ECRANS: [string, () => ReactNode][] = [
   ["/financement", () => <Financement />],
   ["/financeur", () => <EspaceFinanceur />],
   ["/validation-livraisons", () => <ValidationLivraisons />],
+  // P6 Pilotage
+  ["/pilotage", () => <Pilotage />],
+  ["/messagerie", () => <Messagerie />],
+  ["/messagerie/:id", () => <FilMessages />],
+  ["/diffusions", () => <Diffusions />],
+  ["/diffusions/:id", () => <DiffusionDetail />],
+  ["/evenements", () => <Evenements />],
+  ["/forum", () => <Forum />],
+  ["/forum/:id", () => <SujetForum />],
+  ["/formation", () => <Formation />],
+  ["/formation/:code", () => <ModuleFormation />],
+  ["/agent", () => <AgentTerrain />],
+  ["/litiges", () => <Litiges />],
+  ["/litiges/:id", () => <LitigeDetail />],
+  ["/gouvernance", () => <Gouvernance />],
 ];
 
 /** Route protégée : redirige vers la connexion si aucune session n'est ouverte. */

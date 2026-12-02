@@ -61,12 +61,16 @@ def injecter(session: Session, orgs_demo: dict[str, Organisation], vedette: Lot)
     verite: list[dict] = []
     deja: set = {vedette.id}
 
-    # Lots ordinaires (un par parcelle), triés pour un tirage reproductible
+    # Lots ordinaires (un par parcelle), triés pour un tirage reproductible. Correction P6 : le tri se faisait par
+    # code de lot, or ces codes sont tirés au hasard (secrets) : les fraudes changeaient à chaque seed. Le couple
+    # (nom de l'organisation, nom de la parcelle) est déterministe et unique dans le seed.
     lignes = session.execute(
         select(Lot, LotParcelle.parcelle_id)
         .join(LotParcelle, LotParcelle.lot_id == Lot.id)
+        .join(Parcelle, Parcelle.id == LotParcelle.parcelle_id)
+        .join(Organisation, Organisation.id == Parcelle.organisation_id)
         .where(Lot.id != vedette.id)
-        .order_by(Lot.code)
+        .order_by(Organisation.nom, Parcelle.nom)
     ).all()
     collectes = [(lot, p) for lot, p in lignes if lot.statut == "stocke"]
     tous = list(lignes)

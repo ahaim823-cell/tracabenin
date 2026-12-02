@@ -38,6 +38,11 @@ class Utilisateur(AvecId, AvecDates, Base):
     organisation_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("organisation.id"), index=True)
     actif: Mapped[bool] = mapped_column(Boolean, default=True)
     biometrie_active: Mapped[bool] = mapped_column(Boolean, default=False)
+    # P6 : canaux de notification choisis (app toujours ; push, sms, email, whatsapp) et e-mail chiffré
+    preferences_notification: Mapped[dict] = mapped_column(
+        JSONB, default=lambda: {"canaux": ["app", "push"]}, server_default='{"canaux": ["app", "push"]}'
+    )
+    email_chiffre: Mapped[str | None] = mapped_column(String(500))
 
     organisation: Mapped[Organisation | None] = relationship(back_populates="utilisateurs")
     roles: Mapped[list["RoleUtilisateur"]] = relationship(

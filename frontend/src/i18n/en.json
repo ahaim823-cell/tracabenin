@@ -146,7 +146,14 @@
     "prix": "Reference prices",
     "financement": "Financing",
     "financeur": "Lender area",
-    "validation_livraisons": "Deliveries to validate"
+    "validation_livraisons": "Deliveries to validate",
+    "pilotage": "Dashboards",
+    "messagerie": "Messages",
+    "diffusions": "Notices and announcements",
+    "formation": "Training",
+    "agent": "Field agent",
+    "litiges": "Disputes",
+    "gouvernance": "Governance"
   },
   "parcelles": {
     "titre": "My plots",
@@ -465,7 +472,10 @@
     "commentaire": "Comment (optional)",
     "donner_avis": "Send my review",
     "commander": "Order this product",
-    "soutenir": "Support the sector: see the offers"
+    "soutenir": "Support the sector: see the offers",
+    "label": "Made in Benin certified",
+    "label_regle": "Compliant producers (C ≥ 0.8) and traceability chain verified on the blockchain.",
+    "label_absent": "\"Made in Benin certified\" label not granted to this lot (compliance or verification insufficient)."
   },
   "verifier": {
     "titre": "Check a product",
@@ -914,7 +924,10 @@
       "payee": "Paid"
     },
     "echeance": "Due date: {{date}}",
-    "facture_pdf": "Download the invoice (PDF)"
+    "facture_pdf": "Download the invoice (PDF)",
+    "rembourser": "Request escrow refund",
+    "rembourse": "Escrow refunded to the buyer.",
+    "signaler_litige": "Report a dispute on this contract"
   },
   "paiements": {
     "statuts": {
@@ -1062,5 +1075,300 @@
     "valider": "Validate the delivery",
     "validee": "Delivery validated on chain.",
     "liberes": "Delivery validated: escrow released ({{contrats}})."
+  },
+  "pilotage": {
+    "titre": "Dashboards",
+    "aucun": "None",
+    "badges": "Badges and reputation",
+    "carte": "Production heat map",
+    "comparaisons": "Comparisons",
+    "dimension": "Compare by",
+    "filiere": "Value chain",
+    "toutes": "All",
+    "niveau": "Level {{niveau}} — {{points}} points",
+    "prochain": "{{n}} more points for level {{niveau}}",
+    "parcelles": "plots",
+    "rapports": "Reports",
+    "planifier": "Receive this report every week",
+    "planifie": "Report scheduled: it will be sent every Monday as a notification.",
+    "dimensions": {
+      "filiere": "Value chain",
+      "region": "Region (department)",
+      "saison": "Season"
+    },
+    "tableaux": {
+      "producteur": "Producer",
+      "cooperative": "Cooperative",
+      "exportateur": "Exporter",
+      "institution": "Institution",
+      "financeur": "Financier"
+    },
+    "kpi": {
+      "taux_conformite": "Compliance rate",
+      "taux_rejet": "Rejection rate",
+      "temps_moyen_transit_h": "Average transit time",
+      "part_valeur_producteur": "Producer value share"
+    },
+    "niveaux": {
+      "debutant": "beginner",
+      "bronze": "bronze",
+      "argent": "silver",
+      "or": "gold"
+    },
+    "indicateurs": {
+      "mes_lots": "My lots",
+      "mes_revenus": "My income",
+      "ma_conformite": "My compliance",
+      "mes_alertes": "My alerts",
+      "membres": "Members",
+      "volumes_collectes": "Collected volumes",
+      "qualite": "Quality",
+      "paiements": "Payments",
+      "stocks": "Stocks",
+      "lots_prets_export": "Lots ready for export",
+      "documents_manquants": "Missing documents",
+      "delais": "Lead times",
+      "risques": "Risks",
+      "volumes_par_filiere": "Volumes by value chain",
+      "volumes_par_commune": "Volumes by municipality",
+      "conformite": "Compliance",
+      "fraude": "Fraud detection",
+      "statistiques": "Statistics"
+    }
+  },
+  "messagerie": {
+    "titre": "Messages",
+    "nouveau": "New message",
+    "rechercher": "Search an actor (name or organisation)",
+    "conversations": "Conversations",
+    "aucune": "No conversation.",
+    "votre_message": "Your message",
+    "envoyer": "Send"
+  },
+  "diffusions": {
+    "titre": "Notices and announcements",
+    "nouvelle": "New broadcast",
+    "type": "Type",
+    "titre_champ": "Title",
+    "contenu": "Message",
+    "filiere": "Targeted value chain",
+    "toutes": "All",
+    "commune": "Targeted municipality (optional)",
+    "date": "Date",
+    "lieu": "Venue",
+    "sms": "Also send by SMS",
+    "diffuser": "Broadcast",
+    "envoyee": "Sent to {{orgs}} organisation(s), {{n}} recipient(s).",
+    "recues": "Notices received and sent",
+    "aucune": "No notice.",
+    "agenda": "Training and events calendar",
+    "a_venir": "Upcoming",
+    "aucun_evenement": "No upcoming event.",
+    "le": "on {{date}}",
+    "destinataires": "{{n}} recipient(s)",
+    "types": {
+      "avis": "Notice",
+      "campagne": "Campaign",
+      "evenement": "Event",
+      "formation": "Training"
+    }
+  },
+  "forum": {
+    "titre": "Mutual-help forum",
+    "filiere": "Value chain",
+    "sujets": "Topics",
+    "aucun": "No topic yet.",
+    "reponses": "{{n}} reply(ies)",
+    "nouveau": "Ask a question",
+    "question": "Your question",
+    "details": "Details",
+    "publier": "Post",
+    "repondre": "Your reply",
+    "envoyer": "Reply",
+    "masquer": "Hide this topic (moderation)"
+  },
+  "formation": {
+    "titre": "Training",
+    "forum": "Mutual-help forum",
+    "modules": "Short modules",
+    "toutes_filieres": "All value chains",
+    "duree": "{{n}} min",
+    "attestation_obtenue": "Certificate obtained",
+    "mes_attestations": "My certificates",
+    "aucune_attestation": "No certificate yet.",
+    "avec_agent": "with a field agent",
+    "telecharger": "Download (PDF)",
+    "bibliotheque": "Library",
+    "ecouter": "Listen in {{langue}}",
+    "ecouter_module": "Listen to the module",
+    "resume": "In short",
+    "references": "References",
+    "quiz": "Quiz (pass mark {{seuil}} %)",
+    "valider_quiz": "Submit my answers",
+    "reussi": "Passed: {{score}} %. Certificate {{numero}} added to {{nom}}'s profile.",
+    "echoue": "Score {{score}} %: review the module and try again.",
+    "mode_agent": "Field agent mode: the certificate will be added to the accompanied producer's profile.",
+    "themes": {
+      "bonnes_pratiques": "Good practices",
+      "normes_export": "Export standards"
+    },
+    "types": {
+      "fiche_technique": "Technical sheet",
+      "texte_officiel": "Official text"
+    }
+  },
+  "agent": {
+    "titre": "Field agent mode",
+    "explication": "You enter data on behalf of member producers. Every entry is recorded in the log.",
+    "producteurs": "Accompanied producers",
+    "rechercher": "Search a producer",
+    "resume": "{{parcelles}} plot(s), {{lots}} lot(s)",
+    "pour": "For {{nom}}",
+    "nouvelle_parcelle": "Map a plot",
+    "nouveau_lot": "Create a lot",
+    "tableau": "See their dashboard",
+    "former": "Take a quiz with them",
+    "sans_compte": "This producer has no account yet: create it before issuing a certificate.",
+    "mes_saisies": "My recorded entries",
+    "aucune_saisie": "No entry on behalf of a producer."
+  },
+  "litiges": {
+    "titre": "Disputes and complaints",
+    "nouveau": "New dispute or complaint",
+    "sur_contrat": "Dispute about the selected contract.",
+    "type": "Type",
+    "motif": "Reason",
+    "lot": "Lot code (optional)",
+    "description": "Description",
+    "ouvrir": "Open",
+    "liste": "My cases",
+    "aucun": "No case.",
+    "echanges": "Exchanges",
+    "votre_message": "Your message",
+    "envoyer": "Send",
+    "arbitre": "Arbitrator",
+    "instruire": "Start investigation",
+    "trancher": "Decide",
+    "decision": "Decision",
+    "motivation": "Reasons",
+    "rendre": "Issue the decision",
+    "types": {
+      "litige": "Dispute",
+      "reclamation": "Complaint"
+    },
+    "motifs": {
+      "qualite": "Quality",
+      "quantite": "Quantity",
+      "retard": "Delay",
+      "paiement": "Payment",
+      "document": "Document",
+      "autre": "Other"
+    },
+    "statuts": {
+      "ouvert": "Open",
+      "en_instruction": "Under investigation",
+      "resolu": "Resolved",
+      "rejete": "Rejected"
+    },
+    "decisions": {
+      "accord": "Agreement between parties",
+      "en_faveur_plaignant": "In favour of the claimant",
+      "en_faveur_defendeur": "In favour of the respondent",
+      "rejete": "Rejected"
+    }
+  },
+  "gouvernance": {
+    "titre": "Consortium governance",
+    "etat": "Validator nodes ({{n}} active, quorum {{quorum}})",
+    "actif": "Active",
+    "inactif": "Inactive",
+    "sur_chaine": "Registered on chain",
+    "retirer": "Remove",
+    "retire": "Node removed.",
+    "propositions": "Proposals",
+    "aucune": "No proposal.",
+    "ajout": "Admission of {{org}}",
+    "sortie": "Removal of {{org}}",
+    "votes": "{{n}} vote(s) of {{quorum}}",
+    "executee": "Executed by the contract",
+    "voter": "Vote in favour",
+    "vote_enregistre": "Vote recorded on chain.",
+    "proposer": "Propose",
+    "organisation": "Organisation",
+    "sens": "Proposal",
+    "entree": "Join the consortium",
+    "sortie_court": "Leave the consortium",
+    "proposee": "Proposal recorded (your vote counts).",
+    "quorum": "Quorum",
+    "nouveau_quorum": "New quorum",
+    "modifier_quorum": "Change the quorum",
+    "quorum_modifie": "Quorum changed on chain.",
+    "regles": "Governance rules"
+  },
+  "preferences": {
+    "titre": "My notification channels",
+    "email": "E-mail address (for the e-mail channel)",
+    "email_actuel": "Saved address: {{email}}",
+    "enregistre": "Preferences saved.",
+    "activer_push": "Enable browser notifications",
+    "push_ok": "Browser notifications enabled.",
+    "push_indisponible": "This browser does not support push notifications.",
+    "push_refuse": "Permission denied by the browser.",
+    "tester": "Send me a test",
+    "test_envoye": "Test notification sent: see the log below.",
+    "journal": "Delivery log",
+    "canaux": {
+      "app": "In the app",
+      "push": "Browser (Web Push)",
+      "sms": "SMS",
+      "email": "E-mail",
+      "whatsapp": "WhatsApp"
+    },
+    "statuts": {
+      "envoye": "sent",
+      "simule": "SIMULATED (not sent)",
+      "echec": "failed"
+    }
+  },
+  "console": {
+    "titre": "Overview",
+    "gouvernance": "Consortium governance",
+    "litiges": "Disputes",
+    "pilotage": "Institution dashboard",
+    "taches": "Scheduled tasks",
+    "taches_explication": "No scheduler in the demo: trigger here the daily alert task and the weekly report sending.",
+    "verifier_regles": "Check the 5 alert rules",
+    "envoyer_rapports": "Send scheduled reports",
+    "regles_ok": "Alerts: weather {{meteo}}, price {{prix}}, non-compliance {{non_conformite}}, delay {{retard_transport}}, certificates {{certificat_expirant}}; {{notifiees}} notified.",
+    "rapports_ok": "{{n}} report(s) sent as notification.",
+    "utilisateurs": "Users and roles",
+    "filtrer": "Filter",
+    "actif": "Active",
+    "inactif": "Inactive",
+    "activer": "Activate",
+    "desactiver": "Deactivate",
+    "roles_ok": "Roles of {{nom}} updated.",
+    "compte_ok": "Account of {{nom}} updated.",
+    "filieres": "Value chains",
+    "config_filiere": "New or modified value chain (JSON configuration, no code)",
+    "enregistrer_filiere": "Save value chain",
+    "filiere_ok": "Value chain {{code}} saved.",
+    "parametres": "Settings",
+    "enregistrer": "Save",
+    "parametre_ok": "Setting {{cle}} saved.",
+    "consentements": "Consents",
+    "consentements_resume": "{{actifs}} active, {{retires}} withdrawn",
+    "retire": "Withdrawn",
+    "retirer": "Withdraw",
+    "consentement_retire": "Consent withdrawn: the beneficiary's access is cut.",
+    "envois": "Notification delivery log",
+    "stats": {
+      "utilisateurs": "Users",
+      "utilisateurs_actifs": "Active users",
+      "organisations": "Organisations",
+      "litiges_ouverts": "Open disputes",
+      "noeuds_actifs": "Active nodes",
+      "consentements_actifs": "Active consents"
+    }
   }
 }

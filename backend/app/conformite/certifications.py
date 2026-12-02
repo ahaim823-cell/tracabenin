@@ -160,7 +160,7 @@ def verifier_expirations(session: Session, aujourd_hui: date | None = None) -> d
             jours = (c.expire_le - aujourd_hui).days
             c.rappel_j30_le = datetime.now(UTC)
             rappels.append(c)
-            creer_alerte(
+            alerte = creer_alerte(
                 session,
                 "expiration_certificat",
                 f"Certificat {c.standard.upper()} {c.numero} : expire dans {jours} jours ({c.expire_le:%d/%m/%Y})",
@@ -170,6 +170,8 @@ def verifier_expirations(session: Session, aujourd_hui: date | None = None) -> d
                 gravite="moyenne",
                 cle=f"expiration:{c.id}",
             )
+            if alerte is not None:
+                alerte.notifiee = True  # notifiée juste en dessous (pas de doublon par la tâche P6)
             notifier_organisations(
                 session,
                 [titulaire],

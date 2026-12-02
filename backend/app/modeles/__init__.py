@@ -55,6 +55,17 @@ from app.modeles.identite import (
     SmsSimule,
     Utilisateur,
 )
+from app.modeles.pilotage import (
+    AbonnementPush,
+    Diffusion,
+    EnvoiNotification,
+    Litige,
+    Message,
+    RapportPlanifie,
+    ReponseForum,
+    ResultatQuiz,
+    SujetForum,
+)
 from app.modeles.production import (
     ActiviteCulturale,
     CultureHistorique,
@@ -66,6 +77,15 @@ from app.modeles.production import (
 )
 
 __all__ = [
+    "AbonnementPush",
+    "Diffusion",
+    "EnvoiNotification",
+    "Litige",
+    "Message",
+    "RapportPlanifie",
+    "ReponseForum",
+    "ResultatQuiz",
+    "SujetForum",
     "Annonce",
     "Commande",
     "Consentement",

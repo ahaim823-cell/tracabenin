@@ -71,3 +71,16 @@ def test_seed_reduit_communes_lot_vedette_et_idempotence(client):
         )
         == 50
     )
+    # P6 : diffusions, événement, forum, attestation et litige de démonstration visibles des comptes
+    hk = connecter(client, "+22997000001")
+    assert {d["titre"] for d in client.get(f"{API}/diffusions", headers=hk).json()} >= {
+        "Collecte des noix samedi"
+    }
+    assert [e["titre"] for e in client.get(f"{API}/evenements", headers=hk).json()] == [
+        "Atelier séchage et stockage"
+    ]
+    assert len(client.get(f"{API}/forum", headers=hk).json()) == 2
+    assert client.get(f"{API}/formation/attestations", headers=hk).json()[0]["numero"] == "ATT-2026-DEMO01"
+    assert client.get(f"{API}/messages", headers=hk).json()[0]["non_lus"] == 1
+    litiges = client.get(f"{API}/litiges", headers=connecter(client, "+22997000005")).json()
+    assert [(x["numero"], x["statut"]) for x in litiges] == [("LIT-2026-DEMO01", "en_instruction")]

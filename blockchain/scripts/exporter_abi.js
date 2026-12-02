@@ -1,6 +1,7 @@
 // Copie l'ABI et le bytecode compilés vers le backend (backend/app/blockchain/contrats/*.json) :
 // l'API déploie et appelle les contrats avec web3.py sans dépendre de Node.js.
-// Usage : npx hardhat compile && node scripts/exporter_abi.js
+// Usage : npm run exporter-abi (compilation forcée : après `hardhat coverage`, artifacts/ contient des contrats
+// instrumentés pour la couverture, qui ne doivent jamais être exportés ni déployés).
 const fs = require("fs");
 const path = require("path");
 

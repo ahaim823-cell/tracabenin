@@ -196,5 +196,7 @@ class Alerte(AvecId, Base):
     cle: Mapped[str | None] = mapped_column(String(200), index=True)
     details: Mapped[dict] = mapped_column(JSONB, default=dict)
     statut: Mapped[str] = mapped_column(String(10), default="ouverte")  # ouverte / traitee
+    # P6 : l'alerte a été transmise en notification aux utilisateurs de l'organisation
+    notifiee: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     cree_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     traitee_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

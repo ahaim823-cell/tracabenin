@@ -16,8 +16,9 @@ MODULES = [
         "module": "WhatsApp, e-mail",
         "statut": "SIMULÉ",
         "phase": "P6",
-        "disponible": False,
-        "description": "Messages journalisés, non envoyés.",
+        "disponible": True,
+        "description": "Canaux choisis par l'utilisateur : chaque envoi est inscrit au journal d'envoi (statut "
+        "« simule », destinataire masqué) mais aucun message n'est réellement envoyé. Le Web Push, lui, est réel.",
     },
     {
         "module": "Mobile money MTN / Moov / Celtiis, virements",
@@ -169,5 +170,22 @@ MODULES = [
         "disponible": True,
         "description": "Sept normes réduites à des exigences vérifiables automatiquement (simplification documentée "
         "dans docs/FORMULES.md) ; à faire valider par un spécialiste de l'export.",
+    },
+    {
+        "module": "Tâches planifiées (alertes quotidiennes, rapports hebdomadaires)",
+        "statut": "SIMULÉ",
+        "phase": "P6",
+        "disponible": True,
+        "description": "Pas de planificateur en démonstration : les 5 règles d'alerte et l'envoi des rapports "
+        "planifiés se déclenchent par l'API ou un bouton de l'administration ; les règles et notifications sont réelles.",
+    },
+    {
+        "module": "Audio des formations en fon et en yoruba",
+        "statut": "SIMULÉ",
+        "phase": "P6",
+        "disponible": True,
+        "description": "L'audio français est une synthèse vocale du texte. L'audio fon / yoruba est lu par une voix de "
+        "synthèse française en attendant l'enregistrement par un locuteur natif ; les textes fon et yoruba sont "
+        "provisoires, à faire relire.",
     },
 ]

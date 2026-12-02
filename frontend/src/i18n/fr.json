@@ -146,7 +146,14 @@
     "prix": "Prix de référence",
     "financement": "Financement",
     "financeur": "Espace financeur",
-    "validation_livraisons": "Livraisons à valider"
+    "validation_livraisons": "Livraisons à valider",
+    "pilotage": "Pilotage",
+    "messagerie": "Messagerie",
+    "diffusions": "Avis et annonces",
+    "formation": "Formation",
+    "agent": "Agent de terrain",
+    "litiges": "Litiges",
+    "gouvernance": "Gouvernance"
   },
   "parcelles": {
     "titre": "Mes parcelles",
@@ -465,7 +472,10 @@
     "commentaire": "Commentaire (facultatif)",
     "donner_avis": "Donner mon avis",
     "commander": "Commander ce produit",
-    "soutenir": "Soutenir la filière : voir les offres"
+    "soutenir": "Soutenir la filière : voir les offres",
+    "label": "Made in Bénin certifié",
+    "label_regle": "Producteurs conformes (C ≥ 0,8) et chaîne de traçabilité vérifiée sur la blockchain.",
+    "label_absent": "Label « Made in Bénin certifié » non attribué à ce lot (conformité ou vérification insuffisante)."
   },
   "verifier": {
     "titre": "Vérifier un produit",
@@ -914,7 +924,10 @@
       "payee": "Payée"
     },
     "echeance": "Échéance : {{date}}",
-    "facture_pdf": "Télécharger la facture (PDF)"
+    "facture_pdf": "Télécharger la facture (PDF)",
+    "rembourser": "Demander le remboursement du séquestre",
+    "rembourse": "Séquestre remboursé à l'acheteur.",
+    "signaler_litige": "Signaler un litige sur ce contrat"
   },
   "paiements": {
     "statuts": {
@@ -1062,5 +1075,300 @@
     "valider": "Valider la livraison",
     "validee": "Livraison validée sur la chaîne.",
     "liberes": "Livraison validée : séquestre libéré ({{contrats}})."
+  },
+  "pilotage": {
+    "titre": "Pilotage",
+    "aucun": "Aucun",
+    "badges": "Badges et réputation",
+    "carte": "Carte thermique de la production",
+    "comparaisons": "Comparaisons",
+    "dimension": "Comparer par",
+    "filiere": "Filière",
+    "toutes": "Toutes",
+    "niveau": "Niveau {{niveau}} — {{points}} points",
+    "prochain": "Encore {{n}} points pour le niveau {{niveau}}",
+    "parcelles": "parcelles",
+    "rapports": "Rapports",
+    "planifier": "Recevoir ce rapport chaque semaine",
+    "planifie": "Rapport planifié : il vous sera envoyé chaque lundi en notification.",
+    "dimensions": {
+      "filiere": "Filière",
+      "region": "Région (département)",
+      "saison": "Saison"
+    },
+    "tableaux": {
+      "producteur": "Producteur",
+      "cooperative": "Coopérative",
+      "exportateur": "Exportateur",
+      "institution": "Institution",
+      "financeur": "Financeur"
+    },
+    "kpi": {
+      "taux_conformite": "Taux de conformité",
+      "taux_rejet": "Taux de rejet",
+      "temps_moyen_transit_h": "Temps moyen de transit",
+      "part_valeur_producteur": "Part de valeur du producteur"
+    },
+    "niveaux": {
+      "debutant": "débutant",
+      "bronze": "bronze",
+      "argent": "argent",
+      "or": "or"
+    },
+    "indicateurs": {
+      "mes_lots": "Mes lots",
+      "mes_revenus": "Mes revenus",
+      "ma_conformite": "Ma conformité",
+      "mes_alertes": "Mes alertes",
+      "membres": "Membres",
+      "volumes_collectes": "Volumes collectés",
+      "qualite": "Qualité",
+      "paiements": "Paiements",
+      "stocks": "Stocks",
+      "lots_prets_export": "Lots prêts à l'export",
+      "documents_manquants": "Documents manquants",
+      "delais": "Délais",
+      "risques": "Risques",
+      "volumes_par_filiere": "Volumes par filière",
+      "volumes_par_commune": "Volumes par commune",
+      "conformite": "Conformité",
+      "fraude": "Détection de fraude",
+      "statistiques": "Statistiques"
+    }
+  },
+  "messagerie": {
+    "titre": "Messagerie",
+    "nouveau": "Nouveau message",
+    "rechercher": "Rechercher un acteur (nom ou organisation)",
+    "conversations": "Conversations",
+    "aucune": "Aucune conversation.",
+    "votre_message": "Votre message",
+    "envoyer": "Envoyer"
+  },
+  "diffusions": {
+    "titre": "Avis et annonces",
+    "nouvelle": "Nouvelle diffusion",
+    "type": "Type",
+    "titre_champ": "Titre",
+    "contenu": "Message",
+    "filiere": "Filière ciblée",
+    "toutes": "Toutes",
+    "commune": "Commune ciblée (facultatif)",
+    "date": "Date",
+    "lieu": "Lieu",
+    "sms": "Envoyer aussi par SMS",
+    "diffuser": "Diffuser",
+    "envoyee": "Diffusé à {{orgs}} organisation(s), {{n}} destinataire(s).",
+    "recues": "Avis reçus et émis",
+    "aucune": "Aucun avis.",
+    "agenda": "Agenda des formations et événements",
+    "a_venir": "À venir",
+    "aucun_evenement": "Aucun événement prévu.",
+    "le": "le {{date}}",
+    "destinataires": "{{n}} destinataire(s)",
+    "types": {
+      "avis": "Avis",
+      "campagne": "Campagne",
+      "evenement": "Événement",
+      "formation": "Formation"
+    }
+  },
+  "forum": {
+    "titre": "Forum d'entraide",
+    "filiere": "Filière",
+    "sujets": "Sujets",
+    "aucun": "Aucun sujet pour l'instant.",
+    "reponses": "{{n}} réponse(s)",
+    "nouveau": "Poser une question",
+    "question": "Votre question",
+    "details": "Détails",
+    "publier": "Publier",
+    "repondre": "Votre réponse",
+    "envoyer": "Répondre",
+    "masquer": "Masquer ce sujet (modération)"
+  },
+  "formation": {
+    "titre": "Formation",
+    "forum": "Forum d'entraide",
+    "modules": "Modules courts",
+    "toutes_filieres": "Toutes filières",
+    "duree": "{{n}} min",
+    "attestation_obtenue": "Attestation obtenue",
+    "mes_attestations": "Mes attestations",
+    "aucune_attestation": "Aucune attestation pour l'instant.",
+    "avec_agent": "avec un agent de terrain",
+    "telecharger": "Télécharger (PDF)",
+    "bibliotheque": "Bibliothèque",
+    "ecouter": "Écouter en {{langue}}",
+    "ecouter_module": "Écouter le module",
+    "resume": "En bref",
+    "references": "Références",
+    "quiz": "Quiz (réussite à {{seuil}} %)",
+    "valider_quiz": "Valider mes réponses",
+    "reussi": "Réussi : {{score}} %. Attestation {{numero}} inscrite au profil de {{nom}}.",
+    "echoue": "Score {{score}} % : relisez le module et réessayez.",
+    "mode_agent": "Mode agent de terrain : l'attestation sera inscrite au profil du producteur accompagné.",
+    "themes": {
+      "bonnes_pratiques": "Bonnes pratiques",
+      "normes_export": "Normes d'export"
+    },
+    "types": {
+      "fiche_technique": "Fiche technique",
+      "texte_officiel": "Texte officiel"
+    }
+  },
+  "agent": {
+    "titre": "Mode agent de terrain",
+    "explication": "Vous saisissez au nom des producteurs adhérents. Chaque saisie est tracée dans le journal.",
+    "producteurs": "Producteurs accompagnés",
+    "rechercher": "Rechercher un producteur",
+    "resume": "{{parcelles}} parcelle(s), {{lots}} lot(s)",
+    "pour": "Pour {{nom}}",
+    "nouvelle_parcelle": "Relever une parcelle",
+    "nouveau_lot": "Créer un lot",
+    "tableau": "Voir son tableau de bord",
+    "former": "Passer un quiz avec lui",
+    "sans_compte": "Ce producteur n'a pas encore de compte : créez-le avant de lui délivrer une attestation.",
+    "mes_saisies": "Mes saisies tracées",
+    "aucune_saisie": "Aucune saisie au nom d'un producteur."
+  },
+  "litiges": {
+    "titre": "Litiges et réclamations",
+    "nouveau": "Nouveau litige ou réclamation",
+    "sur_contrat": "Litige portant sur le contrat sélectionné.",
+    "type": "Type",
+    "motif": "Motif",
+    "lot": "Code du lot (facultatif)",
+    "description": "Description",
+    "ouvrir": "Ouvrir",
+    "liste": "Mes dossiers",
+    "aucun": "Aucun dossier.",
+    "echanges": "Échanges",
+    "votre_message": "Votre message",
+    "envoyer": "Envoyer",
+    "arbitre": "Arbitre",
+    "instruire": "Prendre en instruction",
+    "trancher": "Trancher",
+    "decision": "Décision",
+    "motivation": "Motivation",
+    "rendre": "Rendre la décision",
+    "types": {
+      "litige": "Litige",
+      "reclamation": "Réclamation"
+    },
+    "motifs": {
+      "qualite": "Qualité",
+      "quantite": "Quantité",
+      "retard": "Retard",
+      "paiement": "Paiement",
+      "document": "Document",
+      "autre": "Autre"
+    },
+    "statuts": {
+      "ouvert": "Ouvert",
+      "en_instruction": "En instruction",
+      "resolu": "Résolu",
+      "rejete": "Rejeté"
+    },
+    "decisions": {
+      "accord": "Accord entre les parties",
+      "en_faveur_plaignant": "En faveur du plaignant",
+      "en_faveur_defendeur": "En faveur du défendeur",
+      "rejete": "Rejeté"
+    }
+  },
+  "gouvernance": {
+    "titre": "Gouvernance du consortium",
+    "etat": "Nœuds validateurs ({{n}} actifs, quorum {{quorum}})",
+    "actif": "Actif",
+    "inactif": "Inactif",
+    "sur_chaine": "Inscrit sur la chaîne",
+    "retirer": "Retirer",
+    "retire": "Nœud retiré.",
+    "propositions": "Propositions",
+    "aucune": "Aucune proposition.",
+    "ajout": "Entrée de {{org}}",
+    "sortie": "Sortie de {{org}}",
+    "votes": "{{n}} vote(s) sur {{quorum}}",
+    "executee": "Exécutée par le contrat",
+    "voter": "Voter pour",
+    "vote_enregistre": "Vote enregistré sur la chaîne.",
+    "proposer": "Proposer",
+    "organisation": "Organisation",
+    "sens": "Proposition",
+    "entree": "Entrée dans le consortium",
+    "sortie_court": "Sortie du consortium",
+    "proposee": "Proposition enregistrée (votre vote compte).",
+    "quorum": "Quorum",
+    "nouveau_quorum": "Nouveau quorum",
+    "modifier_quorum": "Modifier le quorum",
+    "quorum_modifie": "Quorum modifié sur la chaîne.",
+    "regles": "Règles de gouvernance"
+  },
+  "preferences": {
+    "titre": "Mes canaux de notification",
+    "email": "Adresse e-mail (pour le canal e-mail)",
+    "email_actuel": "Adresse enregistrée : {{email}}",
+    "enregistre": "Préférences enregistrées.",
+    "activer_push": "Activer les notifications du navigateur",
+    "push_ok": "Notifications du navigateur activées.",
+    "push_indisponible": "Ce navigateur ne prend pas en charge les notifications push.",
+    "push_refuse": "Autorisation refusée par le navigateur.",
+    "tester": "M'envoyer un test",
+    "test_envoye": "Notification de test envoyée : voir le journal ci-dessous.",
+    "journal": "Journal d'envoi",
+    "canaux": {
+      "app": "Dans l'application",
+      "push": "Navigateur (Web Push)",
+      "sms": "SMS",
+      "email": "E-mail",
+      "whatsapp": "WhatsApp"
+    },
+    "statuts": {
+      "envoye": "envoyé",
+      "simule": "SIMULÉ (non envoyé)",
+      "echec": "échec"
+    }
+  },
+  "console": {
+    "titre": "Vue d'ensemble",
+    "gouvernance": "Gouvernance du consortium",
+    "litiges": "Litiges",
+    "pilotage": "Tableau institution",
+    "taches": "Tâches planifiées",
+    "taches_explication": "Pas de planificateur en démonstration : déclenchez ici la tâche quotidienne des alertes et l'envoi hebdomadaire des rapports.",
+    "verifier_regles": "Vérifier les 5 règles d'alerte",
+    "envoyer_rapports": "Envoyer les rapports planifiés",
+    "regles_ok": "Alertes : météo {{meteo}}, prix {{prix}}, non-conformité {{non_conformite}}, retard {{retard_transport}}, certificats {{certificat_expirant}} ; {{notifiees}} notifiée(s).",
+    "rapports_ok": "{{n}} rapport(s) envoyé(s) en notification.",
+    "utilisateurs": "Utilisateurs et rôles",
+    "filtrer": "Filtrer",
+    "actif": "Actif",
+    "inactif": "Inactif",
+    "activer": "Activer",
+    "desactiver": "Désactiver",
+    "roles_ok": "Rôles de {{nom}} modifiés.",
+    "compte_ok": "Compte de {{nom}} mis à jour.",
+    "filieres": "Filières",
+    "config_filiere": "Nouvelle filière ou modification (configuration JSON, sans code)",
+    "enregistrer_filiere": "Enregistrer la filière",
+    "filiere_ok": "Filière {{code}} enregistrée.",
+    "parametres": "Paramètres",
+    "enregistrer": "Enregistrer",
+    "parametre_ok": "Paramètre {{cle}} enregistré.",
+    "consentements": "Consentements",
+    "consentements_resume": "{{actifs}} actif(s), {{retires}} retiré(s)",
+    "retire": "Retiré",
+    "retirer": "Retirer",
+    "consentement_retire": "Consentement retiré : l'accès du bénéficiaire est coupé.",
+    "envois": "Journal d'envoi des notifications",
+    "stats": {
+      "utilisateurs": "Utilisateurs",
+      "utilisateurs_actifs": "Utilisateurs actifs",
+      "organisations": "Organisations",
+      "litiges_ouverts": "Litiges en cours",
+      "noeuds_actifs": "Nœuds actifs",
+      "consentements_actifs": "Consentements actifs"
+    }
   }
 }

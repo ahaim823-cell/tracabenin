@@ -396,6 +396,62 @@ def liberer(session: Session, client: Client, c: Contrat) -> Contrat:
     return c
 
 
+def rembourser(session: Session, client: Client, c: Contrat, acheteur: Organisation) -> Contrat:
+    """P6 : l'acheteur récupère ses fonds passé l'échéance du dépôt si la livraison n'a pas été validée.
+
+    Le contrat Sequestre vérifie lui-même l'appelant (l'acheteur), l'échéance et l'absence de livraison."""
+    from app.blockchain.service import adresse_organisation
+
+    if acheteur.id != c.acheteur_org_id:
+        raise interdit("Seul l'acheteur peut demander le remboursement")
+    if c.escrow_etat != "depose":
+        raise ErreurMetier(409, "pas_de_sequestre", "Aucun fonds en séquestre pour ce contrat")
+    adresses = _adresses(session, client)
+    sequestre = client.contrat("Sequestre", adresses["Sequestre"])
+    depot = sequestre.functions.depots(identifiant_contrat(c.numero)).call()
+    maintenant = client.horodatage_bloc(client.w3.eth.block_number)
+    if maintenant < depot[4]:
+        echeance = datetime.fromtimestamp(depot[4], UTC)
+        raise ErreurMetier(
+            409, "echeance_non_atteinte", f"Remboursement possible après l'échéance du {echeance:%d/%m/%Y}"
+        )
+    lot = session.get(Lot, c.lot_id)
+    if (
+        client.contrat("LotRegistry", adresses["LotRegistry"])
+        .functions.livre(identifiant_lot(lot.code))
+        .call()
+    ):
+        raise ErreurMetier(409, "deja_livre", "La livraison a été validée : les fonds reviennent au vendeur")
+    adresse_organisation(session, acheteur)
+    cle = dechiffrer(did_de(session, acheteur).cle_eth_chiffree)
+    recu = client.transaction(sequestre.functions.rembourser(identifiant_contrat(c.numero)), cle_privee=cle)
+    c.liberation_tx = hex_tx(recu["transactionHash"])
+    c.escrow_etat = "rembourse"
+    c.statut = "annule"
+    p = session.scalar(
+        select(Paiement).where(
+            Paiement.objet_type == "contrat", Paiement.objet_id == str(c.id), Paiement.canal == "sequestre"
+        )
+    )
+    if p is not None and p.statut == "en_attente":
+        p.statut, p.motif_echec, p.maj_le = (
+            "echec",
+            "remboursé à l'acheteur (échéance dépassée)",
+            datetime.now(UTC),
+        )
+    notifier_organisations(
+        session,
+        [c.vendeur_org_id, c.acheteur_org_id],
+        type_="paiement",
+        titre="Séquestre remboursé",
+        contenu=f"Les fonds du contrat {c.numero} ont été rendus à l'acheteur (échéance dépassée sans livraison).",
+        lien=f"/contrats/{c.id}",
+        objet_id=str(c.id),
+    )
+    session.flush()
+    return c
+
+
 def liberer_pour_lot(session: Session, client: Client, lot: Lot) -> list[str]:
     """Après validation d'une livraison : libère les séquestres en attente de ce lot (si la chaîne le confirme)."""
     liberes = []

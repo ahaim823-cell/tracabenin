@@ -1,6 +1,8 @@
-"""Notifications des utilisateurs : dans l'application (réel) et par SMS [SIMULÉ, table sms_simule].
+"""Notifications des utilisateurs d'organisations.
 
-P6 ajoutera Web Push, e-mail et WhatsApp ; l'interface ici reste la même."""
+P4 : canal « app » (réel) et SMS [SIMULÉ]. P6 : la distribution passe par app.pilotage.canaux (Web Push réel,
+SMS, e-mail et WhatsApp SIMULÉS, journal d'envoi) selon les préférences de chaque utilisateur ; l'interface de
+cette fonction est inchangée."""
 
 import uuid
 from collections.abc import Iterable
@@ -8,9 +10,8 @@ from collections.abc import Iterable
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.core.securite import dechiffrer
 from app.modeles import Notification, Utilisateur
-from app.simulateurs.sms import envoyer_sms
+from app.pilotage.canaux import notifier_utilisateurs
 
 
 def notifier_organisations(
@@ -31,22 +32,13 @@ def notifier_organisations(
     utilisateurs = session.scalars(
         select(Utilisateur).where(Utilisateur.organisation_id.in_(ids), Utilisateur.actif.is_(True))
     ).all()
-    creees = []
-    for u in utilisateurs:
-        n = Notification(
-            utilisateur_id=u.id,
-            canal="app",
-            type=type_,
-            titre=titre,
-            contenu=contenu,
-            lien=lien,
-            objet_id=objet_id,
-        )
-        session.add(n)
-        creees.append(n)
-        if sms:
-            telephone = dechiffrer(u.telephone_chiffre)
-            if telephone:
-                envoyer_sms(session, telephone, f"TraçaBénin — {titre} : {contenu}"[:450])
-    session.flush()
-    return creees
+    return notifier_utilisateurs(
+        session,
+        list(utilisateurs),
+        type_=type_,
+        titre=titre,
+        contenu=contenu,
+        lien=lien,
+        objet_id=objet_id,
+        sms=sms,
+    )

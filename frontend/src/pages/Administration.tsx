@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { api } from "../api/client";
 import { useAuth } from "../auth/ContexteAuth";
 import { Alerte, BadgeSimule } from "../composants/Alerte";
+import { ConsentementsAdmin, ConsoleAdmin, EnvoisAdmin, FilieresAdmin, ParametresAdmin, UtilisateursAdmin } from "../composants/AdminP6";
 import { BlockchainAdmin } from "../composants/BlockchainAdmin";
 import { ModelesIaAdmin } from "../composants/Ia";
 import { ReferentielAdmin } from "../composants/Conformite";
@@ -30,7 +31,8 @@ interface Sms {
   cree_le: string;
 }
 
-/** Console d'administration (socle P0) : modules simulés, journal d'activité, SMS simulés. */
+/** Console d'administration (P0 + P6) : utilisateurs, rôles, filières, paramètres, consentements, envois,
+ * blockchain, modèles IA, référentiel, modules simulés, journal d'activité, SMS simulés. */
 export function Administration() {
   const { t } = useTranslation();
   const { utilisateur } = useAuth();
@@ -52,6 +54,12 @@ export function Administration() {
   return (
     <Page titre={t("admin.titre")} retour="/tableau">
       {erreur && <Alerte ton="erreur">{erreur}</Alerte>}
+      <ConsoleAdmin estAdmin={estAdmin} />
+      {estAdmin && <UtilisateursAdmin />}
+      <FilieresAdmin estAdmin={estAdmin} />
+      {estAdmin && <ParametresAdmin />}
+      <ConsentementsAdmin estAdmin={estAdmin} />
+      <EnvoisAdmin />
       <BlockchainAdmin estAdmin={estAdmin} />
       <ModelesIaAdmin />
       <ReferentielAdmin estAdmin={estAdmin} />

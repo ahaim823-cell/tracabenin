@@ -80,7 +80,7 @@ def test_api_anomalies_reservee_et_traitement(client, seed_avec_fraudes):
     auditeur = connecter(client, "+22997000009")
     r = client.post(f"{API}/ia/anomalies/analyser", headers=auditeur)
     assert r.status_code == 200, r.text
-    assert r.json()["evaluation"]["rappel"] >= 0.9
+    assert r.json()["evaluation"]["rappel"] >= 0.9, r.json()["evaluation"]["manquees"]
     liste = client.get(f"{API}/ia/anomalies?type=doublon_producteur", headers=auditeur).json()
     assert len(liste["anomalies"]) == 5
     assert all(x["type"] == "doublon_producteur" for x in liste["anomalies"])

@@ -71,6 +71,13 @@ export function TableauDeBord() {
         {a("financeur", "auditeur") && <Tuile vers="/financeur" icone="balance" libelle={t("menu.financeur")} />}
         {a("validateur", "gestionnaire_org", "auditeur") && <Tuile vers="/validation-livraisons" icone="chaine" libelle={t("menu.validation_livraisons")} />}
         {utilisateur.organisation?.type_acteur === "laboratoire" && <Tuile vers="/laboratoire" icone="balance" libelle={t("menu.laboratoire")} />}
+        <Tuile vers="/pilotage" icone="graphique" libelle={t("menu.pilotage")} />
+        <Tuile vers="/messagerie" icone="bulle" libelle={t("menu.messagerie")} />
+        <Tuile vers="/diffusions" icone="cloche" libelle={t("menu.diffusions")} />
+        <Tuile vers="/formation" icone="feuille" libelle={t("menu.formation")} />
+        {a("agent_terrain", "gestionnaire_org") && <Tuile vers="/agent" icone="utilisateur" libelle={t("menu.agent")} />}
+        <Tuile vers="/litiges" icone="balance" libelle={t("menu.litiges")} />
+        {a("validateur", "gestionnaire_org", "auditeur") && <Tuile vers="/gouvernance" icone="bouclier" libelle={t("menu.gouvernance")} />}
       </nav>
       <div className="mt-auto flex flex-col gap-3">
         {estAdmin && (

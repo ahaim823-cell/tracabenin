@@ -10,7 +10,7 @@
 - [x] P3 IA (01/12/2026) — voir le détail ci-dessous
 - [x] P4 Conformité et environnement (01/12/2026) — voir le détail ci-dessous
 - [x] P5 Valeur économique (02/12/2026) — voir le détail ci-dessous
-- [ ] P6 Pilotage
+- [x] P6 Pilotage (02/12/2026) — voir le détail ci-dessous
 - [ ] P7 Finition et démo
 
 ## P0 Fondations : fait
@@ -63,7 +63,7 @@
 
 ### Écarts restants de P1 (signalés honnêtement)
 - Seed : ≈ 400 lots (et non 1000) et **pas encore de fraudes injectées** : prévu au seed final (P7).
-- Les tâches quotidiennes (péremption J-7, rappels pesticides J-1) sont déclenchées par un appel d'API (`POST /alertes/verifier-peremptions`, `POST /rappels/verifier`) : pas encore de planificateur. Les alertes ne sont pas encore envoyées en notification (P6).
+- Les tâches quotidiennes (péremption J-7, rappels pesticides J-1) sont déclenchées par un appel d'API (`POST /alertes/verifier-peremptions`, `POST /rappels/verifier`) : pas encore de planificateur. Depuis P6, les alertes sont envoyées en notification par la tâche quotidienne (`POST /notifications/verifier-regles`).
 - Les signatures de transfert sont faites par le serveur avec la clé de l'organisation (voir SIMULÉ).
 - La carte utilise les tuiles OpenStreetMap : il faut Internet pour le fond de carte (les parcelles s'affichent quand même).
 - Lecture du QR par caméra : seulement sur les navigateurs qui ont l'API BarcodeDetector (Chrome Android) ; sinon saisie manuelle du code.
@@ -357,6 +357,133 @@ Modules `backend/app/economie/` (règles pures, marché, contrats, paiements, fi
 - **Validation des livraisons** : l'API existait depuis P2 sans écran ; l'écran « Livraisons à valider » a été ajouté
   en P5 (indispensable au paiement conditionnel).
 
+## P6 Pilotage : fait
+Modules `backend/app/pilotage/` (tableaux, rapports, canaux, Web Push, alertes métier, gouvernance, contenu de
+formation), formules pures `formules/kpi.py` et `formules/gamification.py`, routes `api/pilotage.py`,
+`api/communication.py`, `api/formation.py`, `api/gouvernance.py` ; règles et exemples dans **docs/FORMULES.md**
+(section « Pilotage (P6) ») :
+- **Tableaux de bord** (§12) : producteur (mes lots, mes revenus, ma conformité, mes alertes + badges), coopérative
+  (membres, volumes collectés, qualité, paiements, stocks), exportateur (lots prêts à l'export, documents manquants
+  par la check-list, délais, risques), institution (volumes par filière et par commune, carte de production,
+  conformité, fraude, statistiques), financeur (P5) ; 4 KPI ; carte thermique par commune ; comparaisons par filière,
+  région ou saison (variation inter-saisons) ; rapports PDF et Excel (.xlsx écrit directement, sans dépendance) ;
+  rapport hebdomadaire planifié envoyé en notification (tâche SIMULÉE déclenchée par l'administration).
+- **Notifications** (§14) : canaux choisis par l'utilisateur ; **Web Push réel** (chiffrement RFC 8291 et VAPID
+  RFC 8292 écrits avec `cryptography`, service worker `public/sw.js`) ; SMS, e-mail et WhatsApp SIMULÉS ; journal
+  d'envoi par canal (utilisateur et administration) ; 5 règles d'alerte (météo, prix, non-conformité, retard de
+  transport, certificat expirant) déduites des données et notifiées une seule fois ; les alertes de P1 (délais,
+  péremptions…) sont maintenant envoyées en notification ; messagerie interne ; diffusions ciblées (coopérative →
+  adhérents, institution → producteurs ; filtres filière, commune, département ; SMS SIMULÉ en option) ; agenda des
+  formations et événements.
+- **Formation** (§15) : 6 modules (un par filière + normes d'export + sécurité des traitements) illustrés, audio
+  français (synthèse vocale) et fon ou yoruba (SIMULÉ), quiz → attestation PDF vérifiable publiquement (≥ 70 %),
+  contribution aux badges ; bibliothèque (fiches PDF générées, règlements UE) ; forum d'entraide avec modération ;
+  **mode agent de terrain** (producteurs accompagnés, saisies au nom d'un adhérent tracées dans le journal
+  append-only, quiz passé avec le producteur).
+- **Administration** (§16) : console (vue d'ensemble, utilisateurs et rôles, activation, filières par configuration
+  JSON — cacao —, paramètres, consentements avec retrait, journal d'envoi, tâches planifiées, modules simulés,
+  journal d'activité) ; **gouvernance du consortium** synchronisée avec le contrat `Gouvernance` (quorum, retrait d'un
+  nœud, propositions et votes signés par les nœuds, exécution au quorum par le contrat) ; **litiges et réclamations**
+  (ouverture sur un contrat ou un lot, échanges, instruction, décision motivée notifiée) ; **remboursement du
+  séquestre** à l'acheteur après l'échéance sans livraison (écart de P5 comblé).
+- **Gamification** (A19.5, A19.6) : 8 badges, 4 niveaux ; label « Made in Bénin certifié » (C ≥ 0,8 pour chaque
+  producteur d'origine et chaîne vérifiée) affiché sur la page de scan — le lot vedette l'obtient (C min 0,91).
+- **Seed** : avis, atelier, campagne, forum, messages, attestation, litige en instruction, rapport planifié,
+  coopérative 2ᵉ nœud validateur (FICTIFS).
+
+### Tests P6
+- Unitaires (`tests/unit/test_pilotage.py`, 19 tests) : les 4 KPI et la variation sur des jeux calculés à la main,
+  badges et niveaux (210 points → argent), bornes des niveaux, label, **vecteur officiel de la RFC 8291** (le message
+  chiffré est identique octet pour octet), aller-retour et refus d'une autre clé, règles prix (−10 % exact : pas
+  d'alerte) et retard, classeur Excel relu en XML, PDF, contenu et correction des quiz (80 % réussi, 60 % échoué).
+- Intégration (`tests/integration/test_pilotage_api.py`, 20 tests) : chaque tableau et ses accès (isolation, agent,
+  institution réservée), KPI extraits de la base sur un jeu construit à la main, comparaisons, carte thermique,
+  rapports PDF / Excel / planifiés, **Web Push vers un service push local** (message déchiffré avec la clé du
+  « navigateur », en-têtes VAPID, abonnement expiré désactivé), push injoignable journalisé, canaux simulés, les
+  5 règles d'alerte sans doublon, messagerie, diffusions ciblées (coopérative, institution), événements, forum et
+  modération, formation et attestations, mode agent tracé, litige complet, consentements, filière cacao par
+  configuration, label et badges.
+- Hardhat réel (`tests/integration/test_gouvernance_hardhat.py`, 2 tests) : proposition → double vote refusé →
+  quorum → nœud actif sur la chaîne et capable de valider ; quorum et retrait par l'administrateur ; remboursement
+  du séquestre refusé avant l'échéance puis exact au wei près après 61 jours (horloge du réseau avancée).
+- Seed : contrôle des données P6 de démonstration.
+- Vitest (`src/tests/p6.test.tsx`, 9 tests) : KPI en %, badges, rapport, diffusion ciblée, formulaire masqué au
+  producteur, messagerie, préférences et canaux SIMULÉS, audio et quiz en mode agent, mode agent, vote de
+  gouvernance, décision d'arbitrage.
+- Playwright (`e2e/p6-pilotage.spec.ts`) : la coopérative diffuse un avis → le producteur le reçoit et l'ouvre, puis
+  réussit un quiz et voit son tableau de bord et ses badges (une seule session : la limite de 3 codes OTP par numéro
+  et par 10 minutes, A17.2, s'applique aussi aux tests ; elle a bloqué une première version en deux tests).
+- **Totaux fin P6** : pytest 345 (dont 19 unitaires et 22 d'intégration P6, 2 sur Hardhat réel) ; Hardhat 19 ;
+  Vitest 57 (9 fichiers) ; build OK (bundle initial 232 Ko gzip) ; Playwright 14 ; ruff, ESLint et TypeScript propres.
+
+### Bugs trouvés pendant P6 et corrigés
+- **Tirage des fraudes non reproductible (depuis P3)** : `scripts/fraudes.py` triait les lots par code avant le tirage
+  « reproductible », mais les codes de lot sont aléatoires (`secrets`) : les fraudes injectées changeaient à chaque
+  seed et, sur le seed réduit des tests, un tirage sur plusieurs donnait un rappel de 0,85 (29/34) au lieu de ≥ 0,9.
+  Tri remplacé par (organisation, parcelle), déterministe.
+- **Doublon de producteur mal désigné (depuis P3)** : le détecteur désigne comme doublon le compte le plus récent ; or
+  le seed crée tous les comptes dans une seule transaction (même date) et, à égalité, l'ordre physique des lignes en
+  base décidait : dans la suite complète, les 5 originaux étaient signalés à la place des 5 doublons (rappel 29/34).
+  À date égale, l'original est désormais le compte le plus actif (lots, puis parcelles), puis l'identifiant.
+  Le test n'a pas été modifié (seul un message de diagnostic a été ajouté à son assertion).
+- **Contrats déployés instrumentés pour la couverture (depuis P2)** : `hardhat coverage` recompile des contrats
+  instrumentés dans `artifacts/`, et l'export de l'ABI vers le backend avait repris ce bytecode (2,3 fois plus gros,
+  plus coûteux en gaz, fonctionnellement équivalent). Révélé par un test qui attend le nom de l'erreur
+  `NonAutorise()` : après une compilation normale, le nœud ne savait plus la décoder. Bytecode ré-exporté depuis une
+  compilation propre (ABI inchangée) ; `npm run couverture` recompile ensuite normalement et `npm run exporter-abi`
+  force une compilation normale. L'empreinte du code changeant, l'API redéploie les contrats au démarrage.
+- **Label sur la page de scan** : une première version appelait une 2ᵉ route (et refaisait la vérification) ; le test
+  P2 « une seule requête pour la page publique » l'a signalé : le label est maintenant calculé dans la réponse du scan.
+- Registre des modules simulés : une entrée « RÉEL » (Web Push) ajoutée par erreur a été retirée, le test du registre
+  exigeant à juste titre SIMULÉ ou DÉMO ; le caractère réel du Web Push est indiqué dans l'entrée WhatsApp / e-mail.
+
+### Vérification des critères (SPEC §12, §14, §15, §16, A19.5, A19.6)
+| Critère | État |
+|---|---|
+| A12.1-4 tableaux producteur, coopérative, exportateur, institution (≥ 4 indicateurs) | Fait (I, U, E) |
+| A12.5 carte thermique par commune | Fait (I, U) |
+| A12.6 KPI testés à la main | Fait (U, I) |
+| A12.7 rapports PDF, Excel, planifié en notification | Fait (I, U) ; tâche hebdomadaire SIMULÉE |
+| A12.8 comparaisons saisons / régions / filières | Fait (I, U) |
+| A14.1 push réel, SMS / e-mail / WhatsApp SIMULÉS, journal d'envoi | Fait (U, I) ; push non essayé sur un vrai service push |
+| A14.2 5 types d'alertes par règles métier | Fait (I) ; météo SIMULÉE |
+| A14.3 messagerie | Fait (I, U) |
+| A14.4 diffusion ciblée par une coopérative | Fait (I, U, E) |
+| A14.5 annonces d'événements | Fait (I) |
+| A15.1 ≥ 4 modules, audio fr + fon / yoruba, illustrés | Fait (U, I, E) ; audio local SIMULÉ, pas de vidéo |
+| A15.2 bonnes pratiques et normes d'export | Fait (I) |
+| A15.3 quiz → attestation (≥ 70 %) et badges | Fait (U, I, E) |
+| A15.4 bibliothèque | Fait (I) |
+| A15.5 forum | Fait (I) |
+| A15.6 mode agent de terrain tracé | Fait (I, U) |
+| A16.1 console : utilisateurs, rôles, filières, paramètres | Fait (I, visuel) |
+| A16.2 validateurs synchronisés avec `Gouvernance` | Fait (H, I) |
+| A16.3 journal append-only | Fait en P0 (I) ; saisies d'agent ajoutées |
+| A16.4 litiges et réclamations | Fait (I, U, H) |
+| A16.5 règles de gouvernance appliquées | Fait (H, I, U) |
+| A16.6 consentements : vue et retrait | Fait (I) |
+| A16.7 5ᵉ filière cacao par configuration | Fait (I) |
+| A16.8 page « Modules simulés » | Fait (registre complété) |
+| A19.5 badges et niveaux | Fait (U, I) |
+| A19.6 label « Made in Bénin certifié » | Fait (U, I) |
+
+### Écarts restants de P6 (signalés honnêtement)
+- **Web Push** : implémentation réelle vérifiée sur le vecteur de la RFC 8291 et contre un service push local ; elle
+  n'a pas été essayée contre un vrai service (FCM, Mozilla) depuis un navigateur abonné. Sans Internet, l'envoi
+  échoue et l'échec est journalisé.
+- **Audio** : français = synthèse vocale Windows du texte ; fon / yoruba = lecture du texte local par une voix
+  française [SIMULÉ] en attendant un enregistrement par un locuteur natif ; résumés fon / yoruba provisoires.
+  12 fichiers WAV (7,7 Mo) dans `frontend/public/formation/audio`, régénérables par `scripts/generer_audio_formation.ps1`.
+  Pas de vidéo (FEATURES §15 cite « vidéo, audio, illustrés » : audio et illustrations seulement).
+- **Planification** : pas de planificateur ; la tâche quotidienne d'alertes et l'envoi hebdomadaire des rapports se
+  déclenchent par l'API ou un bouton de l'administration. Le rapport planifié est notifié avec un lien vers le
+  pilotage (le fichier n'est pas joint).
+- **Part de valeur producteur** : calculée sur les lots dont la chaîne porte les prix producteur et FOB ; dans le
+  seed, seul le lot vedette (prix FICTIFS) les porte.
+- **Saison** = année de récolte (une campagne par an pour les quatre filières).
+- **Votes de gouvernance** : signés par les clés des nœuds conservées (chiffrées) par le serveur, comme en P2.
+- **Opération tracée de l'agent** : nom de la fonction de l'API appelante (ou nom explicite comme `quiz_formation`).
+
 ## Éléments SIMULÉS (à lister honnêtement)
 Livrés :
 - **SMS / OTP** (P0) : les SMS sont enregistrés dans la table `sms_simule`, visibles dans la console admin ; en mode `SMS_MODE=simulated` le code OTP est aussi renvoyé par l'API et affiché à l'écran avec l'étiquette SIMULÉ.
@@ -380,10 +507,14 @@ Livrés :
 - **Prix de référence bord-champ** (P5) : séries simulées [DÉMO].
 - **Programmes de subvention** (P5) : fictifs [DÉMO].
 - **Données économiques du seed** (P5) : annonces, contrats passés, crédit, police d'assurance, candidature : FICTIFS.
+- **SMS, e-mail, WhatsApp des notifications** (P6) : journalisés (statut « simule », destinataire masqué), jamais envoyés ; le Web Push est réel.
+- **Tâches planifiées** (P6) : alertes quotidiennes et rapports hebdomadaires déclenchés par l'API ou l'administration.
+- **Audio des formations en fon / yoruba** (P6) : lecture par une voix française en attendant un locuteur natif.
+- **Données de pilotage du seed** (P6) : avis, atelier, campagne, forum, messages, attestation, litige : FICTIFS.
 - **Données de démonstration** (P1) : organisations, personnes, pièces KYC (images neutres), conteneur, déclaration en douane et navire du lot vedette sont fictifs.
 
 Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la console admin) :
-- WhatsApp, e-mail (P6) ; USSD (P7).
+- USSD (P7).
 
 ## Décisions techniques
 - JSON canonique du chaînage = RFC 8785 (bibliothèque `rfc8785`) ; concaténation avec H_(n−1) en hexadécimal minuscule.
@@ -431,6 +562,16 @@ Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la consol
 - P5 : un nœud ajouté en base après le déploiement des contrats est inscrit dans la gouvernance à sa première validation.
 - P5 : décaissement d'un crédit accordé enregistré comme virement SIMULÉ réussi ; remboursements par mobile money SIMULÉ.
 - P5 : le score de crédit (P3) devient visible par un financeur titulaire d'un consentement actif « score_credit ».
+- P6 : Excel écrit directement (zip de fichiers XML Office Open XML) et Web Push écrit avec `cryptography` : aucune dépendance à télécharger (openpyxl, pywebpush) ; chaque format est vérifié par un test (relecture XML, vecteur RFC).
+- P6 : clé VAPID lue dans `VAPID_CLE_PRIVEE`, sinon générée au premier usage et conservée chiffrée en base (paramètre `vapid`, masqué dans la console).
+- P6 : les notifications restent dans la table `notification` (canal « app ») ; chaque envoi par canal est inscrit dans `envoi_notification` ; sans navigateur abonné, aucun envoi push n'est journalisé.
+- P6 : les alertes antérieures à la migration 0007 sont marquées « notifiées » (déjà visibles dans l'application) pour ne pas inonder les utilisateurs.
+- P6 : les alertes météo sont limitées à une par type et par organisation (la plus proche), pas une par jour de prévision.
+- P6 : le contenu de formation est en code (`pilotage/formation_contenu.py`), comme le référentiel de P4 : un seul point de vérité, testé.
+- P6 : une saisie d'un agent au nom d'un adhérent est tracée dans le journal append-only par `exiger_saisie_pour` (aucune route à modifier).
+- P6 : une diffusion stocke la liste des organisations ciblées (JSONB) pour savoir qui peut la lire ; les événements et formations sont visibles de tous les comptes.
+- P6 : l'arbitre d'un litige est l'administration ou une institution (auditeur) ; une décision en faveur de l'acheteur sur un contrat en séquestre rappelle la règle du contrat (remboursement possible à l'échéance si la livraison n'est pas validée).
+- P6 : un nœud proposé est créé en base inactif ; il devient actif quand le contrat exécute la proposition au quorum.
 - Chatbot TF-IDF, conseils agronomiques par règles, ZK limité à la divulgation sélective (Merkle), vision anacarde d'abord, SARIMA avant Prophet (décisions de l'étape 0).
 
 ## Problèmes connus

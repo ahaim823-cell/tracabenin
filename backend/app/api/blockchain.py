@@ -32,6 +32,7 @@ from app.modeles import (
     Organisation,
     Parametre,
 )
+from app.pilotage.tableaux import label_lot
 from app.services.etiquettes import url_scan
 from app.services.journal import journaliser
 from app.services.scan import enregistrer_scan, histoire
@@ -319,6 +320,8 @@ def scan(code: str, request: Request, session: Session = Depends(obtenir_session
             "reseau": verification["reseau"],
         },
         "alerte_contrefacon": scan_.motif,
+        # P6 : label « Made in Bénin certifié » (A19.6), calculé avec la vérification ci-dessus (une seule requête)
+        "label": label_lot(session, lot, verification["statut"] == "verifie"),
     }
 
 

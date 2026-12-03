@@ -50,7 +50,7 @@ export function BoutonEcouter({ texte, ecran }: { texte: string; ecran?: EcranAu
       onClick={lire}
       data-audio={preenregistre ? `/audio/ecrans/${langue}/${ecran}.wav` : undefined}
       aria-label={`${t("commun.ecouter")} : ${texte}`}
-      className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-full bg-soleil/40 text-encre hover:bg-soleil"
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ocre/12 text-ocre transition-colors hover:bg-ocre/20"
     >
       <Icone nom="haut_parleur" />
     </button>

@@ -497,3 +497,20 @@ def test_sauvegarde_et_restauration(client, admin, tmp_path):
 
     with pytest.raises(FileExistsError):
         sauvegarde.restaurer(fichier, make_url(parametres().database_url).database)
+
+
+def test_statistiques_publiques_de_la_vitrine(client, admin):
+    """Refonte : la vitrine n'affiche que des comptes lus en base, et sait si ce sont des données de démonstration."""
+    r = client.get(f"{API}/public/statistiques")
+    assert r.status_code == 200
+    assert r.json() == {
+        "producteurs": 0,
+        "parcelles": 0,
+        "lots": 0,
+        "filieres": r.json()["filieres"],
+        "donnees_demo": False,
+    }
+    assert r.json()["filieres"] >= 4
+    producteur_avec_lot(client, admin, tel="+22997700070")
+    r = client.get(f"{API}/public/statistiques").json()
+    assert (r["producteurs"], r["parcelles"], r["lots"]) == (1, 1, 1)

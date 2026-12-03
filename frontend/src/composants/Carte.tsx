@@ -2,6 +2,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useRef } from "react";
 import type { Position } from "../api/types";
+import { CONTOUR_BENIN } from "../lib/benin";
 
 export interface PolygoneCarte {
   id: string;
@@ -70,6 +71,15 @@ export function Carte({
       attribution: "&copy; contributeurs OpenStreetMap",
     }).addTo(m);
     m.on("click", (e: L.LeafletMouseEvent) => rappels.current.onClicCarte?.([e.latlng.lat, e.latlng.lng]));
+    // Fond stylisé du pays (sous les données, hors cadrage) : la carte reste lisible sans tuiles (hors ligne)
+    L.polygon(CONTOUR_BENIN, {
+      color: "#b8612a",
+      weight: 1.5,
+      opacity: 0.55,
+      fillColor: "#f2d9b8",
+      fillOpacity: 0.28,
+      interactive: false,
+    }).addTo(m);
     couches.current = L.layerGroup().addTo(m);
     carte.current = m;
     return () => {
@@ -129,7 +139,7 @@ export function Carte({
       role="region"
       aria-label={libelle}
       data-testid="carte"
-      className={`z-0 w-full overflow-hidden rounded-2xl border-2 border-foret/20 ${hauteur}`}
+      className={`carte-fond z-0 w-full overflow-hidden rounded-2xl border border-trait ${hauteur}`}
     />
   );
 }

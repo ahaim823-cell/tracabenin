@@ -1,47 +1,74 @@
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ComponentType, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth/ContexteAuth";
 import { Accueil } from "./pages/Accueil";
-import { Administration } from "./pages/Administration";
-import { Alertes } from "./pages/Alertes";
-import { AnalyseQualite } from "./pages/AnalyseQualite";
-import { Anomalies } from "./pages/Anomalies";
-import { Assistant } from "./pages/Assistant";
-import { CarteParcelles } from "./pages/CarteParcelles";
-import { Certifications } from "./pages/Certifications";
-import { DiffusionDetail, Diffusions, Evenements, FilMessages, Forum, Messagerie, SujetForum } from "./pages/Communication";
-import { AgentTerrain, Formation, ModuleFormation } from "./pages/Formation";
-import { Gouvernance, LitigeDetail, Litiges } from "./pages/Litiges";
-import { Pilotage } from "./pages/Pilotage";
-import { ImportExport, Jumeau, MesDonnees, TelephoneBasique } from "./pages/Finition";
 import { BandeauHorsLigne } from "./composants/HorsLigne";
-import { ContratDetail, Contrats } from "./pages/Contrats";
-import { EspaceFinanceur, Financement, Prix, SimulateurValeur } from "./pages/Finance";
 import { Connexion } from "./pages/Connexion";
-import { Dossier } from "./pages/Dossier";
-import { Inscription } from "./pages/Inscription";
-import { LotDetail } from "./pages/LotDetail";
-import { AnnonceDetail, Marche } from "./pages/Marche";
-import { Lots } from "./pages/Lots";
-import { NouveauLot } from "./pages/NouveauLot";
-import { NonConformites } from "./pages/NonConformites";
-import { Notifications } from "./pages/Notifications";
-import { NouvelleParcelle } from "./pages/NouvelleParcelle";
-import { CertificatPublic, DocumentPublic, Passeport } from "./pages/PagesPubliques";
-import { ParcelleDetail } from "./pages/ParcelleDetail";
-import { Previsions } from "./pages/Previsions";
-import { RappelDetail, Rappels } from "./pages/Rappels";
-import { SaisieLabo } from "./pages/SaisieLabo";
-import { Scan } from "./pages/Scan";
-import { Verifier } from "./pages/Verifier";
-import { Parcelles } from "./pages/Parcelles";
-import { Stocks } from "./pages/Stocks";
-import { TableauDeBord } from "./pages/TableauDeBord";
-import { TransportDetail } from "./pages/TransportDetail";
-import { Transports } from "./pages/Transports";
-import { ValidationKyc } from "./pages/ValidationKyc";
-import { ValidationLivraisons } from "./pages/ValidationLivraisons";
+
+// Écrans chargés à la demande (découpage du bundle, P7 refonte) : le premier chargement reste sous 300 Ko compressés.
+// Le service worker précache tous ces morceaux (precache.json) : l'application reste complète hors ligne.
+function paresseux<M>(charger: () => Promise<M>, nom: keyof M) {
+  return lazy(() => charger().then((m) => ({ default: m[nom] as unknown as ComponentType })));
+}
+const Administration = paresseux(() => import("./pages/Administration"), "Administration");
+const Alertes = paresseux(() => import("./pages/Alertes"), "Alertes");
+const AnalyseQualite = paresseux(() => import("./pages/AnalyseQualite"), "AnalyseQualite");
+const Anomalies = paresseux(() => import("./pages/Anomalies"), "Anomalies");
+const Assistant = paresseux(() => import("./pages/Assistant"), "Assistant");
+const CarteParcelles = paresseux(() => import("./pages/CarteParcelles"), "CarteParcelles");
+const Certifications = paresseux(() => import("./pages/Certifications"), "Certifications");
+const DiffusionDetail = paresseux(() => import("./pages/Communication"), "DiffusionDetail");
+const Diffusions = paresseux(() => import("./pages/Communication"), "Diffusions");
+const Evenements = paresseux(() => import("./pages/Communication"), "Evenements");
+const FilMessages = paresseux(() => import("./pages/Communication"), "FilMessages");
+const Forum = paresseux(() => import("./pages/Communication"), "Forum");
+const Messagerie = paresseux(() => import("./pages/Communication"), "Messagerie");
+const SujetForum = paresseux(() => import("./pages/Communication"), "SujetForum");
+const AgentTerrain = paresseux(() => import("./pages/Formation"), "AgentTerrain");
+const Formation = paresseux(() => import("./pages/Formation"), "Formation");
+const ModuleFormation = paresseux(() => import("./pages/Formation"), "ModuleFormation");
+const Gouvernance = paresseux(() => import("./pages/Litiges"), "Gouvernance");
+const LitigeDetail = paresseux(() => import("./pages/Litiges"), "LitigeDetail");
+const Litiges = paresseux(() => import("./pages/Litiges"), "Litiges");
+const Pilotage = paresseux(() => import("./pages/Pilotage"), "Pilotage");
+const ImportExport = paresseux(() => import("./pages/Finition"), "ImportExport");
+const Jumeau = paresseux(() => import("./pages/Finition"), "Jumeau");
+const MesDonnees = paresseux(() => import("./pages/Finition"), "MesDonnees");
+const TelephoneBasique = paresseux(() => import("./pages/Finition"), "TelephoneBasique");
+const ContratDetail = paresseux(() => import("./pages/Contrats"), "ContratDetail");
+const Contrats = paresseux(() => import("./pages/Contrats"), "Contrats");
+const EspaceFinanceur = paresseux(() => import("./pages/Finance"), "EspaceFinanceur");
+const Financement = paresseux(() => import("./pages/Finance"), "Financement");
+const Prix = paresseux(() => import("./pages/Finance"), "Prix");
+const SimulateurValeur = paresseux(() => import("./pages/Finance"), "SimulateurValeur");
+const Dossier = paresseux(() => import("./pages/Dossier"), "Dossier");
+const Inscription = paresseux(() => import("./pages/Inscription"), "Inscription");
+const LotDetail = paresseux(() => import("./pages/LotDetail"), "LotDetail");
+const AnnonceDetail = paresseux(() => import("./pages/Marche"), "AnnonceDetail");
+const Marche = paresseux(() => import("./pages/Marche"), "Marche");
+const Lots = paresseux(() => import("./pages/Lots"), "Lots");
+const NouveauLot = paresseux(() => import("./pages/NouveauLot"), "NouveauLot");
+const NonConformites = paresseux(() => import("./pages/NonConformites"), "NonConformites");
+const Notifications = paresseux(() => import("./pages/Notifications"), "Notifications");
+const NouvelleParcelle = paresseux(() => import("./pages/NouvelleParcelle"), "NouvelleParcelle");
+const CertificatPublic = paresseux(() => import("./pages/PagesPubliques"), "CertificatPublic");
+const DocumentPublic = paresseux(() => import("./pages/PagesPubliques"), "DocumentPublic");
+const Passeport = paresseux(() => import("./pages/PagesPubliques"), "Passeport");
+const ParcelleDetail = paresseux(() => import("./pages/ParcelleDetail"), "ParcelleDetail");
+const Previsions = paresseux(() => import("./pages/Previsions"), "Previsions");
+const RappelDetail = paresseux(() => import("./pages/Rappels"), "RappelDetail");
+const Rappels = paresseux(() => import("./pages/Rappels"), "Rappels");
+const SaisieLabo = paresseux(() => import("./pages/SaisieLabo"), "SaisieLabo");
+const Scan = paresseux(() => import("./pages/Scan"), "Scan");
+const Verifier = paresseux(() => import("./pages/Verifier"), "Verifier");
+const Parcelles = paresseux(() => import("./pages/Parcelles"), "Parcelles");
+const Stocks = paresseux(() => import("./pages/Stocks"), "Stocks");
+const TableauDeBord = paresseux(() => import("./pages/TableauDeBord"), "TableauDeBord");
+const TransportDetail = paresseux(() => import("./pages/TransportDetail"), "TransportDetail");
+const Transports = paresseux(() => import("./pages/Transports"), "Transports");
+const ValidationKyc = paresseux(() => import("./pages/ValidationKyc"), "ValidationKyc");
+const ValidationLivraisons = paresseux(() => import("./pages/ValidationLivraisons"), "ValidationLivraisons");
 
 // Écrans protégés (P1) : chemin → composant (l'accès fin est contrôlé par l'API)
 const ECRANS: [string, () => ReactNode][] = [
@@ -97,6 +124,19 @@ const ECRANS: [string, () => ReactNode][] = [
   ["/mes-donnees", () => <MesDonnees />],
 ];
 
+/** Écran de chargement d'un module (squelette, sans texte bloquant). */
+function ChargementEcran() {
+  const { t } = useTranslation();
+  return (
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-5" role="status">
+      <span className="sr-only">{t("commun.chargement")}</span>
+      <div aria-hidden="true" className="h-9 w-1/2 rounded-xl bg-encre/8 animate-squelette" />
+      <div aria-hidden="true" className="h-40 rounded-3xl bg-encre/6 animate-squelette" />
+      <div aria-hidden="true" className="h-24 rounded-3xl bg-encre/6 animate-squelette" />
+    </div>
+  );
+}
+
 /** Route protégée : redirige vers la connexion si aucune session n'est ouverte. */
 function Protege({ children, roles }: { children: ReactNode; roles?: string[] }) {
   const { utilisateur, chargement } = useAuth();
@@ -111,6 +151,7 @@ export function App() {
   return (
     <>
       <BandeauHorsLigne />
+      <Suspense fallback={<ChargementEcran />}>
       <Routes>
       <Route path="/" element={<Accueil />} />
       <Route path="/connexion" element={<Connexion />} />
@@ -143,6 +184,7 @@ export function App() {
       ))}
       <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </>
   );
 }

@@ -48,19 +48,29 @@ async function capturer(nom, chemin, etat, { defilements = null } = {}) {
     const page = await ctx.newPage();
     try {
       await page.goto(`${BASE}${chemin}`, { waitUntil: "networkidle", timeout: 60_000 }).catch(() => undefined);
-      await page.waitForTimeout(2500);
+      // Attend la fin des chargements (squelettes) : pages lourdes sur la machine de développement
+      await page.waitForFunction(() => !document.querySelector(".animate-squelette"), null, { timeout: 45_000 }).catch(() => undefined);
+      await page.waitForTimeout(1500);
       if (defilements) {
         // Vitrine : une image par position de défilement (narration scroll-driven)
         const hauteur = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+        await page.waitForTimeout(6000); // laisse la vitrine choisir 3D ou 2D (après le premier affichage)
+        const window3D = await page.evaluate(() => !!document.querySelector("[data-testid=scene-3d]"));
         for (const f of defilements) {
+          await page.evaluate(() => window.__tracabeninScene?.reprendre());
           await page.evaluate((y) => scrollTo(0, y), Math.round(hauteur * f));
-          await page.waitForTimeout(1800);
-          await page.screenshot({ path: join(DOSSIER, `${nom}-${format}-${Math.round(f * 100)}.png`) });
+          // Rendu logiciel (SwiftShader) très lent : on laisse la caméra rejoindre sa position, puis on fige la scène
+          await page.evaluate(() => window.__tracabeninScene?.stabiliser());
+          await page.waitForTimeout(window3D ? 6000 : 1800);
+          await page.evaluate(() => window.__tracabeninScene?.pause());
+          await page.screenshot({ path: join(DOSSIER, `${nom}-${format}-${Math.round(f * 100)}.png`), timeout: 180_000 });
         }
       } else {
-        await page.screenshot({ path: join(DOSSIER, `${nom}-${format}.png`), fullPage: true });
+        await page.screenshot({ path: join(DOSSIER, `${nom}-${format}.png`), fullPage: true, timeout: 180_000 });
       }
-      console.log("ok", nom, format);
+      const ips = await page.evaluate(() => window.__tracabeninIps ?? null).catch(() => null);
+      const mode = await page.evaluate(() => (document.querySelector("[data-testid=scene-3d] canvas") ? "3d" : "2d")).catch(() => "?");
+      console.log("ok", nom, format, defilements ? `vitrine=${mode} ips=${JSON.stringify(ips)}` : "");
     } catch (e) {
       console.log("ÉCHEC", nom, format, e.message.split("\n")[0]);
     }

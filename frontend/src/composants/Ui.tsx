@@ -20,10 +20,14 @@ export function Section({
   testid?: string;
 }) {
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-sm" data-testid={testid}>
-      <div className="mb-3 flex items-center gap-2">
-        {icone && <Icone nom={icone} />}
-        <h2 className="flex-1 text-lg font-bold">{titre}</h2>
+    <section className="surface p-4 sm:p-5 animate-apparition" data-testid={testid}>
+      <div className="mb-3 flex items-center gap-2.5">
+        {icone && (
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-foret/10 text-foret">
+            <Icone nom={icone} taille={20} />
+          </span>
+        )}
+        <h2 className="flex-1 text-[1.2rem] text-encre">{titre}</h2>
         {action}
       </div>
       {children}
@@ -35,19 +39,27 @@ export function Section({
 export function Etat({ chargement, erreur, children }: { chargement: boolean; erreur?: unknown; children: ReactNode }) {
   const { t } = useTranslation();
   if (erreur) return <Alerte ton="erreur">{messageErreur(erreur, t)}</Alerte>;
-  if (chargement) return <p className="text-encre/70">{t("commun.chargement")}</p>;
+  if (chargement)
+    return (
+      <div role="status" aria-live="polite" className="flex flex-col gap-2.5">
+        <span className="sr-only">{t("commun.chargement")}</span>
+        <div aria-hidden="true" className="h-5 w-2/3 rounded-lg bg-encre/8 animate-squelette" />
+        <div aria-hidden="true" className="h-24 rounded-2xl bg-encre/6 animate-squelette" />
+        <div aria-hidden="true" className="h-5 w-1/2 rounded-lg bg-encre/8 animate-squelette" />
+      </div>
+    );
   return <>{children}</>;
 }
 
 const TEINTES = {
-  vert: "bg-foret/10 text-foret",
-  jaune: "bg-soleil/30 text-encre",
-  rouge: "bg-alerte/10 text-alerte",
-  gris: "bg-encre/10 text-encre",
+  vert: "bg-succes/12 text-foret ring-1 ring-succes/30",
+  jaune: "bg-soleil/25 text-encre ring-1 ring-soleil/60",
+  rouge: "bg-alerte/10 text-alerte ring-1 ring-alerte/30",
+  gris: "bg-encre/8 text-encre ring-1 ring-encre/10",
 } as const;
 
 export function Pastille({ teinte = "gris", children }: { teinte?: keyof typeof TEINTES; children: ReactNode }) {
-  return <span className={`inline-block rounded-full px-3 py-0.5 text-sm font-semibold ${TEINTES[teinte]}`}>{children}</span>;
+  return <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-sm font-bold ${TEINTES[teinte]}`}>{children}</span>;
 }
 
 /** Grande tuile de menu (icône + texte), cible tactile confortable. */
@@ -55,12 +67,14 @@ export function Tuile({ vers, icone, libelle, badge }: { vers: string; icone: No
   return (
     <Link
       to={vers}
-      className="relative flex min-h-24 flex-col items-center justify-center gap-2 rounded-2xl bg-white p-3 text-center font-semibold text-foret shadow-sm hover:bg-foret/5"
+      className="surface inclinable relative flex min-h-16 items-center gap-3 p-3 text-left leading-tight font-bold text-encre hover:text-foret sm:min-h-28 sm:flex-col sm:justify-center sm:gap-2 sm:text-center"
     >
-      <Icone nom={icone} taille={32} />
+      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-foret/10 text-foret sm:h-11 sm:w-11">
+        <Icone nom={icone} taille={24} />
+      </span>
       <span>{libelle}</span>
       {badge ? (
-        <span className="absolute top-2 right-2 rounded-full bg-alerte px-2 text-sm font-bold text-white">{badge}</span>
+        <span className="absolute top-2 right-2 rounded-full bg-ocre px-2 text-sm font-bold text-white">{badge}</span>
       ) : null}
     </Link>
   );
@@ -69,7 +83,10 @@ export function Tuile({ vers, icone, libelle, badge }: { vers: string; icone: No
 /** Ligne cliquable d'une liste. */
 export function LigneLien({ vers, children }: { vers: string; children: ReactNode }) {
   return (
-    <Link to={vers} className="flex min-h-14 items-center gap-3 rounded-xl border-2 border-encre/10 bg-white p-3 hover:border-foret">
+    <Link
+      to={vers}
+      className="surface flex min-h-14 items-center gap-3 p-3 transition-colors duration-150 hover:border-foret/60"
+    >
       {children}
       <Icone nom="retour" className="rotate-180 text-encre/40" />
     </Link>

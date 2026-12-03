@@ -1,104 +1,122 @@
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useDonnees } from "../api/useDonnees";
 import { useAuth } from "../auth/ContexteAuth";
 import { Bouton } from "../composants/Bouton";
-import { Icone } from "../composants/Icone";
+import { Indicateur, MentionDemo } from "../composants/Design";
+import { Icone, type NomIcone } from "../composants/Icone";
 import { Page } from "../composants/Page";
 import { Tuile } from "../composants/Ui";
-import { useDonnees } from "../api/useDonnees";
+import { modulesVisibles, SECTIONS } from "../lib/modules";
 
 const SAISIE = ["producteur", "agent_terrain", "gestionnaire_org", "admin"];
 
-/** Tableau de bord : identité, organisation, rôles et accès aux modules selon les rôles. */
+/** Tableau de bord : bienvenue, chiffres clés, actions rapides, puis tous les modules par section (selon les rôles). */
 export function TableauDeBord() {
   const { t } = useTranslation();
   const { utilisateur, fermerSession } = useAuth();
   const naviguer = useNavigate();
-  // Compteur de notifications non lues (rappels, expirations, non-conformités)
+  // Compteur de notifications non lues (rappels, expirations, non-conformités) et nombre de lots visibles
   const notifs = useDonnees<{ non_lues: number }>(utilisateur ? "/notifications?limite=1" : null);
   if (!utilisateur) return null;
   const estAdmin = utilisateur.roles.includes("admin") || utilisateur.roles.includes("auditeur");
-  const a = (...roles: string[]) => utilisateur.roles.some((r) => roles.includes(r));
-  const saisie = a(...SAISIE);
+  const saisie = utilisateur.roles.some((r) => SAISIE.includes(r));
+  const modules = modulesVisibles(utilisateur.roles, utilisateur.organisation?.type_acteur, !!utilisateur.organisation);
+
+  // Raccourcis : uniquement des destinations absentes des tuiles (un libellé de lien n'apparaît qu'une fois)
+  const rapides: { vers: string; icone: NomIcone; libelle: string }[] = [
+    ...(saisie ? [{ vers: "/lots/nouveau", icone: "ajouter" as NomIcone, libelle: t("lots.nouveau") }] : []),
+    { vers: "/verifier", icone: "scanner", libelle: t("accueil.verifier") },
+  ];
 
   return (
-    <Page titre={t("tableau.bonjour", { nom: utilisateur.nom })} ecran="tableau">
-      <section className="rounded-2xl bg-white p-4 shadow-sm">
-        <h2 className="flex items-center gap-2 text-lg font-bold">
-          <Icone nom="utilisateur" /> {t("tableau.mon_organisation")}
-        </h2>
-        <p className="mt-1 text-xl" data-testid="organisation">
-          {utilisateur.organisation?.nom}
-        </p>
-        <p className="text-encre/70">
-          {utilisateur.organisation && t(`acteur.${utilisateur.organisation.type_acteur}`)}
-          {utilisateur.organisation?.commune ? ` · ${utilisateur.organisation.commune}` : ""}
-        </p>
+    <Page titre={t("tableau.bonjour", { nom: utilisateur.nom })} ecran="tableau" large>
+      <section className="surface relative overflow-hidden p-5 sm:p-6">
+        <div aria-hidden="true" className="motif-textile pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-60 [mask-image:linear-gradient(to_left,black,transparent)]" />
+        <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-bold tracking-wide text-ocre uppercase">{t("tableau.mon_organisation")}</p>
+            <p className="titre mt-1 text-2xl text-encre" data-testid="organisation">
+              {utilisateur.organisation?.nom}
+            </p>
+            <p className="text-encre-doux">
+              {utilisateur.organisation && t(`acteur.${utilisateur.organisation.type_acteur}`)}
+              {utilisateur.organisation?.commune ? ` · ${utilisateur.organisation.commune}` : ""}
+            </p>
+          </div>
+          <div>
+            <p className="sr-only">{t("tableau.mes_roles")}</p>
+            <ul className="flex flex-wrap gap-2" data-testid="roles" aria-label={t("tableau.mes_roles")}>
+              {utilisateur.roles.map((r) => (
+                <li key={r} className="rounded-full bg-foret/10 px-3 py-1 text-sm font-bold text-foret ring-1 ring-foret/20">
+                  {t(`role.${r}`)}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
-      <section className="rounded-2xl bg-white p-4 shadow-sm">
-        <h2 className="flex items-center gap-2 text-lg font-bold">
-          <Icone nom="bouclier" /> {t("tableau.mes_roles")}
-        </h2>
-        <ul className="mt-2 flex flex-wrap gap-2" data-testid="roles">
-          {utilisateur.roles.map((r) => (
-            <li key={r} className="rounded-full bg-foret/10 px-3 py-1 font-semibold text-foret">
-              {t(`role.${r}`)}
-            </li>
-          ))}
-        </ul>
+
+      <section aria-label={t("refonte.en_un_coup_oeil")} className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <Indicateur icone="cloche" valeur={notifs.donnees?.non_lues ?? "—"} libelle={t("refonte.notifs_non_lues")} />
+        {rapides.slice(0, 2).map((r) => (
+          <Link key={r.vers} to={r.vers} className="surface inclinable flex items-center gap-3 p-4 font-bold text-encre hover:text-foret">
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-foret text-white">
+              <Icone nom={r.icone} taille={22} />
+            </span>
+            {r.libelle}
+            <Icone nom="fleche" taille={20} className="ml-auto text-encre-doux" />
+          </Link>
+        ))}
       </section>
-      <nav aria-label={t("tableau.modules")} className="grid grid-cols-2 gap-3" data-testid="menu">
-        {saisie && <Tuile vers="/parcelles" icone="feuille" libelle={t("menu.parcelles")} />}
-        <Tuile vers="/lots" icone="colis" libelle={t("menu.lots")} />
-        {saisie && <Tuile vers="/transports" icone="camion" libelle={t("menu.transports")} />}
-        {a("gestionnaire_org", "producteur", "admin") && <Tuile vers="/stocks" icone="entrepot" libelle={t("menu.stocks")} />}
-        <Tuile vers="/alertes" icone="cloche" libelle={t("menu.alertes")} />
-        {a(...SAISIE, "auditeur") && <Tuile vers="/carte" icone="carte" libelle={t("menu.carte")} />}
-        {a("validateur", "admin") && <Tuile vers="/validation" icone="coche" libelle={t("menu.validation_kyc")} />}
-        {utilisateur.organisation && <Tuile vers="/dossier" icone="document" libelle={t("menu.dossier")} />}
-        <Tuile vers="/ia/qualite" icone="appareil_photo" libelle={t("menu.qualite")} />
-        <Tuile vers="/ia/previsions" icone="graphique" libelle={t("menu.previsions")} />
-        {a("auditeur", "validateur", "gestionnaire_org", "admin") && <Tuile vers="/ia/anomalies" icone="alerte" libelle={t("menu.anomalies")} />}
-        <Tuile vers="/assistant" icone="bulle" libelle={t("menu.assistant")} />
-        <Tuile vers="/notifications" icone="cloche" libelle={t("menu.notifications")} badge={notifs.donnees?.non_lues} />
-        <Tuile vers="/certifications" icone="bouclier" libelle={t("menu.certifications")} />
-        <Tuile vers="/non-conformites" icone="alerte" libelle={t("menu.non_conformites")} />
-        <Tuile vers="/rappels" icone="liste" libelle={t("menu.rappels")} />
-        <Tuile vers="/marche" icone="colis" libelle={t("menu.marche")} />
-        <Tuile vers="/contrats" icone="signature" libelle={t("menu.contrats")} />
-        <Tuile vers="/prix" icone="graphique" libelle={t("menu.prix")} />
-        {a("producteur", "gestionnaire_org") && <Tuile vers="/financement" icone="balance" libelle={t("menu.financement")} />}
-        {a("financeur", "auditeur") && <Tuile vers="/financeur" icone="balance" libelle={t("menu.financeur")} />}
-        {a("validateur", "gestionnaire_org", "auditeur") && <Tuile vers="/validation-livraisons" icone="chaine" libelle={t("menu.validation_livraisons")} />}
-        {utilisateur.organisation?.type_acteur === "laboratoire" && <Tuile vers="/laboratoire" icone="balance" libelle={t("menu.laboratoire")} />}
-        <Tuile vers="/pilotage" icone="graphique" libelle={t("menu.pilotage")} />
-        <Tuile vers="/messagerie" icone="bulle" libelle={t("menu.messagerie")} />
-        <Tuile vers="/diffusions" icone="cloche" libelle={t("menu.diffusions")} />
-        <Tuile vers="/formation" icone="feuille" libelle={t("menu.formation")} />
-        {a("agent_terrain", "gestionnaire_org") && <Tuile vers="/agent" icone="utilisateur" libelle={t("menu.agent")} />}
-        <Tuile vers="/litiges" icone="balance" libelle={t("menu.litiges")} />
-        {a("validateur", "gestionnaire_org", "auditeur") && <Tuile vers="/gouvernance" icone="bouclier" libelle={t("menu.gouvernance")} />}
-        {saisie && <Tuile vers="/telephone" icone="telephone" libelle={t("menu.telephone")} />}
-        <Tuile vers="/jumeau" icone="camion" libelle={t("menu.jumeau")} />
-        <Tuile vers="/import-export" icone="telecharger" libelle={t("menu.import_export")} />
+
+      <nav aria-label={t("tableau.modules")} data-testid="menu" className="flex flex-col gap-5">
+        {SECTIONS.map((s) => {
+          const liste = modules.filter((m) => m.section === s);
+          if (!liste.length) return null;
+          return (
+            <div key={s} className="flex flex-col gap-2.5">
+              <h2 className="flex items-center gap-3 text-lg text-encre">
+                {t(`refonte.section.${s}`)}
+                <span aria-hidden="true" className="separateur-textile flex-1" />
+              </h2>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                {liste.map((m) => (
+                  <Tuile
+                    key={m.vers}
+                    vers={m.vers}
+                    icone={m.icone}
+                    libelle={t(`menu.${m.cle}`)}
+                    badge={m.vers === "/notifications" ? notifs.donnees?.non_lues : undefined}
+                  />
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </nav>
-      <div className="mt-auto flex flex-col gap-3">
-        {estAdmin && (
-          <Bouton icone="liste" variante="secondaire" onClick={() => naviguer("/admin")}>
-            {t("tableau.administration")}
+
+      <div className="mt-2 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+        <MentionDemo />
+        <div className="flex w-full flex-col gap-3 sm:ml-auto sm:w-auto sm:flex-row">
+          {estAdmin && (
+            <Bouton icone="liste" variante="secondaire" pleineLargeur={false} onClick={() => naviguer("/admin")}>
+              {t("tableau.administration")}
+            </Bouton>
+          )}
+          <Bouton
+            icone="sortir"
+            variante="fantome"
+            pleineLargeur={false}
+            onClick={async () => {
+              // On quitte d'abord la page protégée, sinon la garde de route redirige vers /connexion
+              naviguer("/");
+              await fermerSession();
+            }}
+          >
+            {t("tableau.deconnexion")}
           </Bouton>
-        )}
-        <Bouton
-          icone="sortir"
-          variante="discret"
-          onClick={async () => {
-            // On quitte d'abord la page protégée, sinon la garde de route redirige vers /connexion
-            naviguer("/");
-            await fermerSession();
-          }}
-        >
-          {t("tableau.deconnexion")}
-        </Bouton>
+        </div>
       </div>
     </Page>
   );

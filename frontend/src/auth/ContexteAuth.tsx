@@ -105,3 +105,8 @@ export function useAuth(): ValeurAuth {
   if (!valeur) throw new Error("useAuth doit être utilisé dans FournisseurAuth");
   return valeur;
 }
+
+/** Variante tolérante (gabarits de page rendus hors du fournisseur, ex. tests de composants) : null sans contexte. */
+export function useAuthOptionnel(): ValeurAuth | null {
+  return useContext(ContexteAuth);
+}

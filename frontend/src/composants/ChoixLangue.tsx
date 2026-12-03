@@ -5,7 +5,7 @@ import { changerLangue, LANGUES } from "../i18n";
 export function ChoixLangue() {
   const { t, i18n } = useTranslation();
   return (
-    <nav aria-label={t("langue.choisir")} className="grid grid-cols-4 gap-2">
+    <nav aria-label={t("langue.choisir")} className="grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap">
       {LANGUES.map((l) => (
         <button
           key={l}
@@ -13,8 +13,8 @@ export function ChoixLangue() {
           lang={l}
           aria-pressed={i18n.language === l}
           onClick={() => void changerLangue(l)}
-          className={`min-h-12 rounded-xl border-2 px-2 text-sm font-semibold ${
-            i18n.language === l ? "border-foret bg-foret text-white" : "border-foret/30 bg-white text-foret"
+          className={`min-h-11 rounded-full border px-3 text-sm font-bold transition-colors duration-150 sm:px-4 ${
+            i18n.language === l ? "border-foret bg-foret text-white" : "border-trait bg-carte text-encre hover:border-foret/50"
           }`}
         >
           {t(`langue.${l}`)}

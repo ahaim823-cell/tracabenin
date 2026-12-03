@@ -550,6 +550,27 @@ def supprimer_mon_compte(
     return mes_donnees.anonymiser(session, ctx.utilisateur)
 
 
+# --- Vitrine : chiffres lus en base (refonte) -------------------------------------------------------------------
+
+
+@routeur.get("/public/statistiques", tags=["Public"], summary="Chiffres de la vitrine, lus en base (public)")
+def statistiques_publiques(session: Session = Depends(obtenir_session)):
+    """Aucun chiffre n'est inventé : comptes réels de la base. `donnees_demo` signale que la base contient le seed
+    de démonstration (la vitrine affiche alors « Données de démonstration »)."""
+    from app.modeles import Filiere
+    from app.scripts.seed import MARQUEUR
+
+    compter = lambda sql: int(session.scalar(text(sql)) or 0)  # noqa: E731
+    return {
+        "producteurs": compter("SELECT count(*) FROM organisation WHERE type_acteur = 'producteur'"),
+        "parcelles": compter("SELECT count(*) FROM parcelle"),
+        "lots": compter("SELECT count(*) FROM lot"),
+        "filieres": session.scalar(select(func.count()).select_from(Filiere)) or 0,
+        "donnees_demo": session.scalar(select(Organisation.id).where(Organisation.nom == MARQUEUR))
+        is not None,
+    }
+
+
 # --- Jumeau numérique (A19.8) ----------------------------------------------------------------------------------
 
 

@@ -11,7 +11,7 @@ export function Champ({ libelle, aide, erreur, ...reste }: Commun & InputHTMLAtt
   const id = useId();
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-base font-semibold">
+      <label htmlFor={id} className="text-[0.95rem] font-bold text-encre">
         {libelle}
       </label>
       <input
@@ -19,10 +19,10 @@ export function Champ({ libelle, aide, erreur, ...reste }: Commun & InputHTMLAtt
         {...reste}
         aria-invalid={erreur ? true : undefined}
         aria-describedby={aide ? `${id}-aide` : undefined}
-        className="min-h-14 rounded-xl border-2 border-encre/30 bg-white px-4 text-xl focus:border-foret"
+        className="min-h-13 rounded-xl border-2 border-trait bg-carte px-4 text-lg text-encre shadow-[inset_0_1px_2px_rgb(0_0_0/0.04)] transition-colors duration-150 placeholder:text-encre-doux/70 hover:border-encre/30 focus:border-foret focus:outline-none focus-visible:ring-4 focus-visible:ring-foret/15 aria-[invalid=true]:border-alerte"
       />
       {aide && (
-        <span id={`${id}-aide`} className="text-sm text-encre/70">
+        <span id={`${id}-aide`} className="text-sm text-encre-doux">
           {aide}
         </span>
       )}
@@ -38,13 +38,13 @@ export function Liste({
   const id = useId();
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-base font-semibold">
+      <label htmlFor={id} className="text-[0.95rem] font-bold text-encre">
         {libelle}
       </label>
       <select
         id={id}
         {...reste}
-        className="min-h-14 rounded-xl border-2 border-encre/30 bg-white px-4 text-xl focus:border-foret"
+        className="min-h-13 rounded-xl border-2 border-trait bg-carte px-4 text-lg text-encre shadow-[inset_0_1px_2px_rgb(0_0_0/0.04)] transition-colors duration-150 placeholder:text-encre-doux/70 hover:border-encre/30 focus:border-foret focus:outline-none focus-visible:ring-4 focus-visible:ring-foret/15 aria-[invalid=true]:border-alerte"
       >
         {children}
       </select>

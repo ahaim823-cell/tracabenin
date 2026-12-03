@@ -8,19 +8,38 @@
 //     du producteur (parcelles, lots, tableau de bord) restent consultables en mode avion.
 //   - Écritures : jamais mises en cache ici. Elles passent par la file IndexedDB de l'application
 //     (src/lib/horsLigne.ts), rejouée avec une clé d'idempotence à la reconnexion.
-const VERSION = "p7-2";
+const VERSION = "refonte-1";
 const CACHE_APPLI = `tracabenin-appli-${VERSION}`;
 const CACHE_API = "tracabenin-api";
-const COQUILLE = ["/", "/manifest.webmanifest", "/icone.svg", "/icone-192.png", "/icone-512.png"];
+const COQUILLE = [
+  "/",
+  "/manifest.webmanifest",
+  "/icone.svg",
+  "/icone-192.png",
+  "/icone-512.png",
+  "/polices/atkinson-400.woff2",
+  "/polices/atkinson-700.woff2",
+  "/polices/fraunces-600.woff2",
+];
+
+// Précache : coquille + tous les écrans de l'application listés par le build (precache.json, sans la vitrine 3D).
+// Les écrans étant chargés à la demande, c'est ce qui garantit qu'ils s'ouvrent en mode avion.
+async function precacher() {
+  const cache = await caches.open(CACHE_APPLI);
+  await cache.addAll(COQUILLE).catch(() => undefined);
+  try {
+    const r = await fetch("/precache.json", { cache: "no-store" });
+    if (r.ok) {
+      const { fichiers } = await r.json();
+      await cache.addAll(fichiers);
+    }
+  } catch {
+    // Serveur de développement : pas de manifeste (les modules sont servis à la volée)
+  }
+}
 
 self.addEventListener("install", (evenement) => {
-  evenement.waitUntil(
-    caches
-      .open(CACHE_APPLI)
-      .then((cache) => cache.addAll(COQUILLE))
-      .catch(() => undefined)
-      .then(() => self.skipWaiting()),
-  );
+  evenement.waitUntil(precacher().then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (evenement) => {
@@ -43,7 +62,8 @@ function exclue(url) {
     url.pathname.startsWith("/@") ||
     url.pathname.startsWith("/src/") ||
     url.pathname.startsWith("/node_modules/") ||
-    url.pathname.includes("hot-update")
+    url.pathname.includes("hot-update") ||
+    /vitrine|scene3d|ogl/i.test(url.pathname) // vitrine 3D : jamais dans le cache hors ligne
   );
 }
 

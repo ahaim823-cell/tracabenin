@@ -1,33 +1,248 @@
 @import "tailwindcss";
 
-/* Design system TraçaBénin : mobile d'abord, gros boutons (≥ 48 px), contraste AA, couleurs par filière. */
+/* Design system TraçaBénin (DESIGN.md) : tokens, typographie, mode sombre, surfaces, mouvements.
+   Les noms historiques (foret, papier, encre, soleil, terre, alerte) sont conservés : toutes les pages en héritent. */
+
+/* Polices auto-hébergées (OFL, sous-ensemble latin) : affichage immédiat avec la police système, puis échange. */
+@font-face {
+  font-family: "Atkinson";
+  src: url("/polices/atkinson-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson";
+  src: url("/polices/atkinson-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("/polices/fraunces-600.woff2") format("woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}
+
+@custom-variant sombre (&:where([data-theme="sombre"], [data-theme="sombre"] *));
+
 @theme {
-  --color-foret: #0b6b3a;
-  --color-foret-fonce: #084d2a;
-  --color-soleil: #f4c430;
+  --color-foret: #0e4d33;
+  --color-foret-fonce: #08331f;
+  --color-ocre: #b8612a;
+  --color-ocre-clair: #f2d9b8;
+  --color-soleil: #e9b949;
   --color-terre: #8a4b2a;
   --color-alerte: #b3261e;
-  --color-papier: #fbf8f1;
-  --color-encre: #1d1b16;
+  --color-succes: #2f8f5b;
+  --color-attente: #a8740c;
+  --color-papier: #f7f1e6;
+  --color-carte: #fffdf8;
+  --color-trait: #e4dacb;
+  --color-encre: #1f1b16;
+  --color-encre-doux: #5b5247;
 
-  --color-anacarde: #c8621b;
-  --color-ananas: #d9a400;
-  --color-soja: #5a8f29;
+  --color-anacarde: #b5541c;
+  --color-ananas: #8a6a00;
+  --color-soja: #5e8c2a;
   --color-karite: #7a5230;
+  --color-cacao: #5b3a29;
 
-  --font-sans: "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Atkinson", "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-titre: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --radius-petit: 10px;
+  --radius-moyen: 16px;
+  --radius-grand: 24px;
+
+  --shadow-doux: 0 1px 1px rgb(60 40 20 / 0.04), 0 2px 6px rgb(60 40 20 / 0.06), 0 10px 24px -8px rgb(60 40 20 / 0.12);
+  --shadow-releve: 0 1px 2px rgb(60 40 20 / 0.06), 0 6px 14px rgb(60 40 20 / 0.1), 0 22px 40px -12px rgb(60 40 20 / 0.22);
+
+  --ease-naturel: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-squelette: squelette 1.4s ease-in-out infinite;
+  --animate-apparition: apparition 300ms var(--ease-naturel) both;
+}
+
+/* Mode sombre : même vocabulaire de couleurs, valeurs inversées. « white » désigne la surface des cartes (et le
+   texte posé sur une couleur primaire) : il devient sombre, le primaire devient clair, le contraste reste AA. */
+[data-theme="sombre"] {
+  --color-foret: #5cc48f;
+  --color-foret-fonce: #8fdcb3;
+  --color-ocre: #e3955f;
+  --color-ocre-clair: #4a3020;
+  --color-soleil: #e3b14a;
+  --color-terre: #d39a74;
+  --color-alerte: #f2867e;
+  --color-succes: #66cf96;
+  --color-attente: #e3b14a;
+  --color-papier: #14120f;
+  --color-carte: #1f1c18;
+  --color-trait: #3a342c;
+  --color-encre: #efe8dc;
+  --color-encre-doux: #b8ad9e;
+  --color-white: #1f1c18;
+  --color-anacarde: #e0884f;
+  --color-ananas: #e2bf3d;
+  --color-soja: #93c05a;
+  --color-karite: #c49a72;
+  --shadow-doux: 0 1px 1px rgb(0 0 0 / 0.3), 0 8px 20px -8px rgb(0 0 0 / 0.5);
+  --shadow-releve: 0 2px 4px rgb(0 0 0 / 0.35), 0 20px 40px -12px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
 }
 
 html {
-  font-size: 18px; /* lisibilité sur petits écrans */
+  font-size: 17px; /* lisibilité sur petits écrans ; agrandissable (unités rem partout) */
+  -webkit-text-size-adjust: 100%;
+}
+@media (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
 }
 
 body {
   @apply bg-papier text-encre font-sans antialiased;
   min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+.titre {
+  font-family: var(--font-titre);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-soleil);
+  outline: 3px solid var(--color-ocre);
   outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--color-ocre-clair);
+}
+
+/* Surfaces : carte à ombre douce, relief au survol (pointeur fin uniquement) */
+.surface {
+  background: var(--color-carte);
+  border: 1px solid var(--color-trait);
+  border-radius: var(--radius-moyen);
+  box-shadow: var(--shadow-doux);
+}
+@media (hover: hover) and (pointer: fine) {
+  .inclinable {
+    transition:
+      transform 220ms var(--ease-naturel),
+      box-shadow 220ms var(--ease-naturel);
+    transform: perspective(900px) rotateX(0) rotateY(0);
+  }
+  .inclinable:hover {
+    transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-2px);
+    box-shadow: var(--shadow-releve);
+  }
+}
+
+/* Motif textile (losanges et chevrons d'Afrique de l'Ouest), très discret, pour bandeaux et séparateurs */
+.motif-textile {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23b8612a' stroke-width='1.2' opacity='.5'%3E%3Cpath d='M0 12 12 0l12 12-12 12zM24 12 36 0l12 12-12 12z'/%3E%3Cpath d='M12 6l6 6-6 6-6-6zM36 6l6 6-6 6-6-6z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 24px;
+}
+.separateur-textile {
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M4 1l3 3-3 3-3-3zM12 1l3 3-3 3-3-3z' fill='%23b8612a' opacity='.28'/%3E%3C/svg%3E");
+  background-size: 16px 8px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+@keyframes squelette {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Transitions de pages (API View Transitions, si le navigateur la gère) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-naturel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Cartes Leaflet : fond chaud au lieu du gris (visible tant que les tuiles ne sont pas chargées, ou hors ligne) */
+.leaflet-container.carte-fond {
+  background: color-mix(in srgb, var(--color-papier) 80%, var(--color-ocre-clair));
+  font-family: var(--font-sans);
+}
+
+/* Vitrine 2D : le fil se dessine et les blocs se scellent avec --progression (0 → 1, posé par la page) */
+.vitrine-2d .vitrine-fil {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, (var(--progression, 0) - 0.2) * 1.6, 1));
+  transition: stroke-dashoffset 120ms linear;
+}
+.vitrine-2d .vitrine-bloc {
+  opacity: clamp(0.15, (var(--progression, 0) - var(--seuil)) * 12, 1);
+  transition: opacity 200ms;
+}
+.vitrine-2d .vitrine-halo {
+  animation: halo 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes halo {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vitrine-2d .vitrine-fil {
+    stroke-dashoffset: 0;
+  }
+  .vitrine-2d .vitrine-bloc {
+    opacity: 1;
+  }
+}
+
+/* Grain subtil de la vitrine (bruit SVG en image de fond, aucune ressource externe) */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

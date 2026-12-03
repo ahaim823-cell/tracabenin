@@ -1,6 +1,6 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api/client";
 import { Bouton } from "../composants/Bouton";
 import { Champ } from "../composants/Champ";
@@ -22,7 +22,10 @@ const FEU = { vert: "bg-foret", orange: "bg-soleil", rouge: "bg-alerte" } as con
 /** Vérification express : saisir ou scanner un code → feu vert / orange / rouge en quelques secondes (A19.3). */
 export function Verifier() {
   const { t } = useTranslation();
-  const [code, setCode] = useState("");
+  // « Vérifier la preuve » depuis la page de scan : /verifier?code=… pré-remplit et vérifie aussitôt
+  const [params] = useSearchParams();
+  const codeInitial = params.get("code") ?? "";
+  const [code, setCode] = useState(codeInitial);
   const [resultat, setResultat] = useState<Express | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
 
@@ -39,6 +42,13 @@ export function Verifier() {
     },
     [t],
   );
+  useEffect(() => {
+    if (!codeInitial) return;
+    // Lancée hors du rendu (minuterie) : l'état n'est modifié qu'au retour de l'API
+    const minuterie = window.setTimeout(() => void verifier(codeInitial), 0);
+    return () => window.clearTimeout(minuterie);
+  }, [codeInitial, verifier]);
+
   const surScan = useCallback(
     (c: string) => {
       setCode(c);

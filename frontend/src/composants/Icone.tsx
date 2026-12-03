@@ -41,6 +41,22 @@ const CHEMINS: Record<string, string> = {
   hors_ligne: "M1 1l22 22M16.7 11.1A10.9 10.9 0 0 1 19 12.6M5 12.6a11 11 0 0 1 5.2-2.5M10.7 5a16 16 0 0 1 12.3 3.8M1 8.8a16 16 0 0 1 4.7-2.9M8.5 16.1a5 5 0 0 1 7 0M12 20h.01",
   telecharger: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3",
   televerser: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12",
+  // Refonte : icônes métier (trait 1,75 px, grille 24 px)
+  graine: "M12 21c-4-1.5-6-5-6-9 3 0 6 2 6 6M12 21c4-1.5 6-5 6-9-3 0-6 2-6 6M12 21V9M12 9c-2.5 0-4-2-4-5 2.5 0 4 2 4 5zM12 9c2.5 0 4-2 4-5-2.5 0-4 2-4 5z",
+  bateau: "M3 17l2 4h14l2-4H3zM5 17V11h14v6M8 11V7h5v4M12 3v4M2 21c2 0 2 1 4 1s2-1 4-1 2 1 4 1 2-1 4-1 2 1 4 1",
+  laboratoire: "M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3M7.5 15h9",
+  certificat: "M4 4h16v12H4zM8 8h8M8 11h5M15 16l-1.5 5 2.5-1.5 2.5 1.5L17 16M16 14.5a2 2 0 1 0 0-.01",
+  cadenas: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2",
+  empreinte: "M12 3a7 7 0 0 0-7 7v2M19 10a7 7 0 0 0-3.5-6M12 7a3 3 0 0 0-3 3v3c0 3 1 6 3 8M12 10v3c0 2.5.8 5 2.5 7M15 11v2c0 1.8.4 3.6 1.2 5.2M8.5 17c.4 1.3 1 2.5 1.8 3.5",
+  sceau: "M12 2l2.4 2 3.1-.4.9 3 2.6 1.8-1.2 2.9 1.2 2.9-2.6 1.8-.9 3-3.1-.4L12 20.6 9.6 18.6l-3.1.4-.9-3L3 14.2l1.2-2.9L3 8.4l2.6-1.8.9-3 3.1.4zM8.5 11.5l2.5 2.5 4.5-5",
+  menu: "M4 6h16M4 12h16M4 18h16",
+  maison: "M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6",
+  soleil_theme: "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4",
+  lune: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",
+  scanner: "M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10",
+  fleche: "M5 12h14M13 6l6 6-6 6",
+  verifie: "M12 2l8 3.5v6c0 5-3.4 9.3-8 10.5-4.6-1.2-8-5.5-8-10.5v-6L12 2zM8.5 12l2.5 2.5 4.5-5",
+  parcelle: "M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13M3 12l6-2 6 2 6-2",
 };
 
 export type NomIcone = keyof typeof CHEMINS;
@@ -54,7 +70,7 @@ export function Icone({ nom, taille = 24, className = "" }: { nom: NomIcone; tai
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={1.75}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}

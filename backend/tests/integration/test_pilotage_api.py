@@ -115,6 +115,8 @@ def test_tableau_institution_et_carte_thermique(client, admin):
     p = parcelle(client, hp)
     recolte(client, hp, p["id"], 700)
     hi, _ = acteur(client, admin, "+22997400022", "institution", "Ministère Test")
+    # P7 : une institution arrive d'abord sur son propre tableau (affiché par défaut)
+    assert client.get(f"{API}/tableaux", headers=hi).json()["tableaux"][0] == "institution"
     d = client.get(f"{API}/tableaux/institution", headers=hi).json()
     i = d["indicateurs"]
     assert set(i) >= {

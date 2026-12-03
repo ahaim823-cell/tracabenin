@@ -123,7 +123,10 @@
     "financeur": "Ààyè àwọn ayánilówó",
     "formation": "Ẹ̀kọ́",
     "messagerie": "Ìfiránṣẹ́",
-    "litiges": "Àríyànjiyàn"
+    "litiges": "Àríyànjiyàn",
+    "telephone": "Fóònù kékeré",
+    "jumeau": "Ìbejì oní-nọ́mbà",
+    "import_export": "Gbé wọlé / Gbé jáde"
   },
   "production": {
     "declarer_recolte": "Kéde ìkórè"
@@ -169,5 +172,17 @@
     "zero_deforestation": "Kò sí ìgé igbó (lẹ́yìn 2020)",
     "passeport": "Ìwé ìrìnnà ọjà",
     "par_kg": "{{n}} kg CO₂e fún kìlò kan"
+  },
+  "audio_ecran": {
+    "tableau": "Pátákó rẹ nìyí. Tẹ àwòrán kan láti ṣí i.",
+    "parcelles": "Àwọn oko rẹ nìyí. Tẹ àmì àfikún láti fi òmíràn kún un.",
+    "parcelle": "Kọ ìkórè rẹ síbí: ọjọ́ àti iye kílò.",
+    "nouvelle_parcelle": "Rìn yí oko rẹ ká pẹ̀lú fóònù láti ya ààlà rẹ̀.",
+    "lots": "Àwọn ẹrù rẹ nìyí. Ẹrù kọ̀ọ̀kan ní kóòdù àti QR.",
+    "nouveau_lot": "Yan oko àti iye kílò, lẹ́yìn náà tẹ Ṣẹ̀dá.",
+    "lot": "Ìtàn ẹrù rẹ nìyí, ní ìgbésẹ̀ kọ̀ọ̀kan.",
+    "notifications": "Àwọn ìfiránṣẹ́ àti ìkìlọ̀ rẹ nìyí.",
+    "prix": "Iye owó ọjà nìyí.",
+    "formation": "Yan ẹ̀kọ́ kan. Fetí sí i, lẹ́yìn náà dáhùn ìbéèrè."
   }
 }

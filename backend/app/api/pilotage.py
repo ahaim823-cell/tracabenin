@@ -65,6 +65,15 @@ def tableaux_disponibles(ctx: Contexte) -> list[str]:
         dispo.append("financeur")
     if "admin" in roles and "producteur" not in dispo:
         dispo.insert(0, "producteur")
+    # Correction P7 : le premier tableau est celui affiché par défaut ; une institution (auditeur sans organisation
+    # coopérative / exportatrice / productrice) doit arriver sur le sien, et non sur celui des coopératives.
+    if (
+        "institution" in dispo
+        and "admin" not in roles
+        and type_org not in ("cooperative", "exportateur", "producteur")
+    ):
+        dispo.remove("institution")
+        dispo.insert(0, "institution")
     return dispo
 
 

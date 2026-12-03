@@ -153,7 +153,10 @@
     "formation": "Formation",
     "agent": "Agent de terrain",
     "litiges": "Litiges",
-    "gouvernance": "Gouvernance"
+    "gouvernance": "Gouvernance",
+    "telephone": "Téléphone basique",
+    "jumeau": "Jumeau numérique",
+    "import_export": "Import / export"
   },
   "parcelles": {
     "titre": "Mes parcelles",
@@ -1370,5 +1373,110 @@
       "noeuds_actifs": "Nœuds actifs",
       "consentements_actifs": "Consentements actifs"
     }
+  },
+  "hors_ligne": {
+    "hors_ligne": "Hors ligne",
+    "en_ligne": "Connexion rétablie",
+    "en_attente": "{{n}} saisie(s) en attente",
+    "detail": "Voir",
+    "synchroniser": "Synchroniser",
+    "resultat": "{{envoyees}} saisie(s) envoyée(s), {{rejetees}} refusée(s).",
+    "fermer": "Fermer",
+    "refusee": "Refusée",
+    "abandonner": "Abandonner cette saisie",
+    "saisie_en_file": "Pas de réseau : saisie enregistrée sur le téléphone. Elle sera envoyée automatiquement au retour de la connexion.",
+    "libelle_recolte": "Récolte de {{kg}} kg ({{parcelle}})",
+    "libelle_lot": "Lot de {{kg}} kg ({{filiere}})"
+  },
+  "voix": {
+    "dicter_quantite": "Dire la quantité",
+    "ecoute": "Je vous écoute…",
+    "entendu": "Entendu",
+    "non_compris": "quantité non comprise, réessayez",
+    "erreur": "Micro indisponible"
+  },
+  "audio_ecran": {
+    "tableau": "Voici votre tableau de bord. Touchez une tuile pour ouvrir un module.",
+    "parcelles": "Voici vos parcelles. Touchez le bouton plus pour en ajouter une.",
+    "parcelle": "Déclarez ici votre récolte : la date et le nombre de kilos. Vous pouvez dire la quantité avec le micro.",
+    "nouvelle_parcelle": "Marchez autour de votre champ avec le téléphone pour tracer la parcelle.",
+    "lots": "Voici vos lots. Chaque lot a un code et un QR à coller sur les sacs.",
+    "nouveau_lot": "Choisissez la parcelle et le nombre de kilos du lot, puis touchez Créer.",
+    "lot": "Voici l'histoire de votre lot, étape par étape.",
+    "notifications": "Voici vos messages et alertes.",
+    "prix": "Voici les prix du marché, par filière.",
+    "formation": "Choisissez une formation. Écoutez, puis répondez au quiz."
+  },
+  "telephone": {
+    "titre": "Téléphone basique",
+    "simule": "SIMULÉ : ce téléphone imite un appareil sans Internet. Aucun opérateur n'est contacté ; le numéro utilisé est celui de votre compte.",
+    "accueil": "Composez *123# puis touchez Envoyer",
+    "code_inconnu": "Code inconnu. Composez *123#",
+    "mode_ussd": "Menu *123#",
+    "mode_sms": "SMS",
+    "saisie": "Saisie du clavier",
+    "message": "Message SMS",
+    "envoyer": "Envoyer",
+    "envoyer_sms": "Envoyer le SMS",
+    "mode_emploi": "Mode d'emploi",
+    "aide_ussd": "Composez *123#, puis choisissez 1 pour déclarer une récolte, le numéro de la parcelle, la quantité en kg et 1 pour confirmer. Un SMS de confirmation est envoyé. 0 revient au menu.",
+    "aide_sms": "Envoyez RECOLTE suivi du numéro de parcelle et des kilos, par exemple RECOLTE 1 250. Envoyez AIDE pour la liste de vos parcelles."
+  },
+  "jumeau": {
+    "titre": "Jumeau numérique",
+    "en_transit": "{{n}} transport(s) en route en ce moment",
+    "legende": "Grands points : position estimée entre deux relevés GPS (animation). Petits points noirs : dernière position GPS reçue. Pointillés : flux de lots par commune.",
+    "pause": "Pause",
+    "lecture": "Animer",
+    "transports": "Camions en route",
+    "progression": "{{n}} % du trajet",
+    "flux": "Flux de lots (kg)",
+    "position_estimee": "position estimée",
+    "derniere_position_gps": "Dernière position GPS reçue"
+  },
+  "import": {
+    "titre": "Import / export",
+    "exporter": "Exporter",
+    "lots_csv": "Mes lots (CSV)",
+    "lots_xlsx": "Mes lots (Excel)",
+    "parcelles_geojson": "Mes parcelles (GeoJSON)",
+    "importer_recoltes": "Importer des récoltes",
+    "aide": "Fichier CSV ou Excel avec les colonnes parcelle, date et quantite_kg. Si une seule ligne est fausse, rien n'est enregistré.",
+    "modele": "Télécharger le modèle CSV",
+    "fichier": "Fichier (.csv ou .xlsx)",
+    "verifier": "Vérifier sans enregistrer",
+    "importer": "Importer",
+    "choisir_fichier": "Choisissez d'abord un fichier",
+    "resultat": "{{lignes}} ligne(s) lue(s), {{valides}} valide(s), {{creees}} récolte(s) enregistrée(s).",
+    "simulation": "(vérification seulement : rien n'a été enregistré)",
+    "ligne": "Ligne {{n}}"
+  },
+  "mes_donnees": {
+    "titre": "Mes données",
+    "lien": "Mes données personnelles",
+    "acces": "Droit d'accès",
+    "acces_aide": "Téléchargez toutes les données que TraçaBénin conserve sur vous et votre exploitation (fichier JSON lisible).",
+    "exporter": "Télécharger mes données",
+    "retrait": "Supprimer mon compte",
+    "retrait_aide": "La suppression est définitive.",
+    "efface": "Effacés : votre nom, votre téléphone, votre e-mail, vos préférences ; vos sessions sont fermées et vos partages de données retirés.",
+    "conserve": "Conservés sans donnée personnelle : les lots et leur historique, obligatoires pour la traçabilité et inscrits sur la blockchain.",
+    "taper": "Tapez SUPPRIMER pour confirmer",
+    "supprimer": "Supprimer définitivement mon compte"
+  },
+  "cles_api": {
+    "titre": "Clés d'API des partenaires",
+    "aide": "Les partenaires (importateurs, douanes, banques) lisent les lots et passeports par l'API ouverte (/docs), avec l'en-tête X-Cle-Api. 120 appels par minute au plus.",
+    "nom": "Nom du partenaire",
+    "portees": "Accès accordés",
+    "portee_lots": "Lots",
+    "portee_passeports": "Passeports et EPCIS",
+    "portee_statistiques": "Statistiques",
+    "creer": "Créer la clé",
+    "une_seule_fois": "Copiez cette clé maintenant : elle ne sera plus jamais affichée.",
+    "active": "active",
+    "revoquee": "révoquée",
+    "appels": "{{n}} appel(s)",
+    "revoquer": "Révoquer"
   }
 }

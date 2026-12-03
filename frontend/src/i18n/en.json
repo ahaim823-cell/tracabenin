@@ -153,7 +153,10 @@
     "formation": "Training",
     "agent": "Field agent",
     "litiges": "Disputes",
-    "gouvernance": "Governance"
+    "gouvernance": "Governance",
+    "telephone": "Basic phone",
+    "jumeau": "Digital twin",
+    "import_export": "Import / export"
   },
   "parcelles": {
     "titre": "My plots",
@@ -1370,5 +1373,110 @@
       "noeuds_actifs": "Active nodes",
       "consentements_actifs": "Active consents"
     }
+  },
+  "hors_ligne": {
+    "hors_ligne": "Offline",
+    "en_ligne": "Back online",
+    "en_attente": "{{n}} entry(ies) waiting",
+    "detail": "Show",
+    "synchroniser": "Synchronise",
+    "resultat": "{{envoyees}} entry(ies) sent, {{rejetees}} rejected.",
+    "fermer": "Close",
+    "refusee": "Rejected",
+    "abandonner": "Discard this entry",
+    "saisie_en_file": "No network: entry saved on the phone. It will be sent automatically when the connection returns.",
+    "libelle_recolte": "Harvest of {{kg}} kg ({{parcelle}})",
+    "libelle_lot": "Lot of {{kg}} kg ({{filiere}})"
+  },
+  "voix": {
+    "dicter_quantite": "Say the quantity",
+    "ecoute": "Listening…",
+    "entendu": "Heard",
+    "non_compris": "quantity not understood, try again",
+    "erreur": "Microphone unavailable"
+  },
+  "audio_ecran": {
+    "tableau": "This is your dashboard. Tap a tile to open a module.",
+    "parcelles": "These are your plots. Tap the plus button to add one.",
+    "parcelle": "Declare your harvest here: the date and the number of kilos. You can say the quantity with the microphone.",
+    "nouvelle_parcelle": "Walk around your field with the phone to draw the plot.",
+    "lots": "These are your lots. Each lot has a code and a QR to stick on the bags.",
+    "nouveau_lot": "Choose the plot and the lot weight in kilos, then tap Create.",
+    "lot": "This is the story of your lot, step by step.",
+    "notifications": "These are your messages and alerts.",
+    "prix": "These are the market prices, by crop.",
+    "formation": "Choose a training module. Listen, then answer the quiz."
+  },
+  "telephone": {
+    "titre": "Basic phone",
+    "simule": "SIMULATED: this phone mimics a device without Internet. No operator is contacted; your account's number is used.",
+    "accueil": "Dial *123# then tap Send",
+    "code_inconnu": "Unknown code. Dial *123#",
+    "mode_ussd": "*123# menu",
+    "mode_sms": "SMS",
+    "saisie": "Keypad input",
+    "message": "SMS message",
+    "envoyer": "Send",
+    "envoyer_sms": "Send the SMS",
+    "mode_emploi": "How to use",
+    "aide_ussd": "Dial *123#, choose 1 to declare a harvest, then the plot number, the quantity in kg and 1 to confirm. A confirmation SMS is sent. 0 goes back to the menu.",
+    "aide_sms": "Send RECOLTE followed by the plot number and the kilos, e.g. RECOLTE 1 250. Send AIDE for the list of your plots."
+  },
+  "jumeau": {
+    "titre": "Digital twin",
+    "en_transit": "{{n}} transport(s) on the road right now",
+    "legende": "Large dots: estimated position between two GPS fixes (animation). Small black dots: last GPS position received. Dashed lines: lot flows by commune.",
+    "pause": "Pause",
+    "lecture": "Animate",
+    "transports": "Trucks on the road",
+    "progression": "{{n}} % of the trip",
+    "flux": "Lot flows (kg)",
+    "position_estimee": "estimated position",
+    "derniere_position_gps": "Last GPS position received"
+  },
+  "import": {
+    "titre": "Import / export",
+    "exporter": "Export",
+    "lots_csv": "My lots (CSV)",
+    "lots_xlsx": "My lots (Excel)",
+    "parcelles_geojson": "My plots (GeoJSON)",
+    "importer_recoltes": "Import harvests",
+    "aide": "CSV or Excel file with the columns parcelle, date and quantite_kg. If a single line is wrong, nothing is saved.",
+    "modele": "Download the CSV template",
+    "fichier": "File (.csv or .xlsx)",
+    "verifier": "Check without saving",
+    "importer": "Import",
+    "choisir_fichier": "Choose a file first",
+    "resultat": "{{lignes}} line(s) read, {{valides}} valid, {{creees}} harvest(s) saved.",
+    "simulation": "(check only: nothing was saved)",
+    "ligne": "Line {{n}}"
+  },
+  "mes_donnees": {
+    "titre": "My data",
+    "lien": "My personal data",
+    "acces": "Right of access",
+    "acces_aide": "Download all the data TraçaBénin keeps about you and your farm (readable JSON file).",
+    "exporter": "Download my data",
+    "retrait": "Delete my account",
+    "retrait_aide": "Deletion is permanent.",
+    "efface": "Erased: your name, phone, e-mail and preferences; your sessions are closed and your data sharing withdrawn.",
+    "conserve": "Kept without personal data: lots and their history, required for traceability and recorded on the blockchain.",
+    "taper": "Type SUPPRIMER to confirm",
+    "supprimer": "Permanently delete my account"
+  },
+  "cles_api": {
+    "titre": "Partner API keys",
+    "aide": "Partners (importers, customs, banks) read lots and passports through the open API (/docs), with the X-Cle-Api header. At most 120 calls per minute.",
+    "nom": "Partner name",
+    "portees": "Granted access",
+    "portee_lots": "Lots",
+    "portee_passeports": "Passports and EPCIS",
+    "portee_statistiques": "Statistics",
+    "creer": "Create the key",
+    "une_seule_fois": "Copy this key now: it will never be shown again.",
+    "active": "active",
+    "revoquee": "revoked",
+    "appels": "{{n}} call(s)",
+    "revoquer": "Revoke"
   }
 }

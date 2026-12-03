@@ -57,13 +57,16 @@ describe("connexion par OTP", () => {
     await userEvent.click(screen.getByRole("button", { name: "Valider" }));
     expect(await screen.findByText("Bonjour Koffi Agossou")).toBeInTheDocument();
     expect(screen.getByTestId("organisation")).toHaveTextContent("Ferme Agossou");
-    // P4 : le tableau de bord demande aussi le nombre de notifications non lues
-    expect(appels).toEqual([
-      "/api/v1/auth/otp/demande",
-      "/api/v1/auth/otp/verifie",
-      "/api/v1/moi",
-      "/api/v1/notifications?limite=1",
-    ]);
+    // P4 : le tableau de bord demande aussi le nombre de notifications non lues. Correction P7 : on attend que cet
+    // appel soit parti (il peut suivre l'affichage du nom sur une machine chargée) ; la liste exacte est inchangée.
+    await waitFor(() =>
+      expect(appels).toEqual([
+        "/api/v1/auth/otp/demande",
+        "/api/v1/auth/otp/verifie",
+        "/api/v1/moi",
+        "/api/v1/notifications?limite=1",
+      ]),
+    );
     expect(JSON.parse(localStorage.getItem("tracabenin.jetons")!).jeton_acces).toBe("a");
   });
 

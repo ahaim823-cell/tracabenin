@@ -1018,7 +1018,13 @@ def _pilotage_demo(session: Session, orgs: dict[str, Organisation]) -> None:
     session.flush()
 
 
-def seeder(session: Session, nb_producteurs: int = 200, fraudes: bool = True) -> dict:
+def seeder(
+    session: Session,
+    nb_producteurs: int = 200,
+    fraudes: bool = True,
+    campagne_precedente: bool = True,
+    maintenant: datetime | None = None,
+) -> dict:
     initialiser(session)
     if session.scalar(select(Organisation).where(Organisation.nom == MARQUEUR)) is not None:
         return {"deja_fait": True}
@@ -1036,6 +1042,14 @@ def seeder(session: Session, nb_producteurs: int = 200, fraudes: bool = True) ->
         from app.scripts.fraudes import injecter
 
         injection = injecter(session, orgs, vedette)
+    # Seed final (P7) : campagne 2025 (≈ 600 lots de plus → ≈ 1 000) et transports en cours (jumeau numérique).
+    # Après les fraudes, pour ne pas modifier leur tirage ni leur vérité terrain.
+    transports_en_route = 0
+    if campagne_precedente:
+        from app.scripts.seed_final import campagne_2025, transports_en_cours
+
+        campagne_2025(session, orgs)
+        transports_en_route = transports_en_cours(session, orgs, maintenant)
     return {
         "deja_fait": False,
         "lot_vedette": vedette.code,
@@ -1044,6 +1058,7 @@ def seeder(session: Session, nb_producteurs: int = 200, fraudes: bool = True) ->
         "lots": session.scalar(text("SELECT count(*) FROM lot")),
         "evenements": session.scalar(text("SELECT count(*) FROM evenement")),
         "fraudes_injectees": injection["fraudes"],
+        "transports_en_cours": transports_en_route,
     }
 
 

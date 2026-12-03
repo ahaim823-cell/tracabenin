@@ -22,7 +22,7 @@ export function TableauDeBord() {
   const saisie = a(...SAISIE);
 
   return (
-    <Page titre={t("tableau.bonjour", { nom: utilisateur.nom })}>
+    <Page titre={t("tableau.bonjour", { nom: utilisateur.nom })} ecran="tableau">
       <section className="rounded-2xl bg-white p-4 shadow-sm">
         <h2 className="flex items-center gap-2 text-lg font-bold">
           <Icone nom="utilisateur" /> {t("tableau.mon_organisation")}
@@ -78,6 +78,9 @@ export function TableauDeBord() {
         {a("agent_terrain", "gestionnaire_org") && <Tuile vers="/agent" icone="utilisateur" libelle={t("menu.agent")} />}
         <Tuile vers="/litiges" icone="balance" libelle={t("menu.litiges")} />
         {a("validateur", "gestionnaire_org", "auditeur") && <Tuile vers="/gouvernance" icone="bouclier" libelle={t("menu.gouvernance")} />}
+        {saisie && <Tuile vers="/telephone" icone="telephone" libelle={t("menu.telephone")} />}
+        <Tuile vers="/jumeau" icone="camion" libelle={t("menu.jumeau")} />
+        <Tuile vers="/import-export" icone="telecharger" libelle={t("menu.import_export")} />
       </nav>
       <div className="mt-auto flex flex-col gap-3">
         {estAdmin && (

@@ -10,7 +10,7 @@ import { Liste } from "../composants/Champ";
 import { messageErreur } from "../composants/messageErreur";
 import { ScoresOrganisation } from "../composants/Ia";
 import { Page } from "../composants/Page";
-import { Etat, Pastille, Section, dateCourte } from "../composants/Ui";
+import { Etat, LigneLien, Pastille, Section, dateCourte } from "../composants/Ui";
 
 interface Did {
   did: string;
@@ -55,6 +55,9 @@ export function Dossier() {
           <span data-testid="statut-kyc">{t(`dossier.statut_kyc.${org.kyc_statut}`)}</span>
         </Pastille>
         {org.kyc_statut !== "verifie" && <p className="mt-2">{t("dossier.non_verifie")}</p>}
+        <div className="mt-3">
+          <LigneLien vers="/mes-donnees">{t("mes_donnees.lien")}</LigneLien>
+        </div>
       </Section>
       {org.type_acteur === "producteur" && <ScoresOrganisation organisationId={org.id} credit />}
       <Section titre={t("dossier.did")} icone="cle">

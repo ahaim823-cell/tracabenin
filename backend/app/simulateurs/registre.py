@@ -86,11 +86,14 @@ MODULES = [
         "déclaration de conformité, certificats) portant la mention « non officiel » ; empreinte ancrée et QR réels.",
     },
     {
-        "module": "USSD opérateur",
+        "module": "USSD / SMS opérateur (*123#)",
         "statut": "SIMULÉ",
         "phase": "P7",
-        "disponible": False,
-        "description": "Simulateur de téléphone basique dans le navigateur.",
+        "disponible": True,
+        "description": "Écran « Téléphone basique » : menu *123# et SMS entrants (RECOLTE <parcelle> <kg>) avec le numéro "
+        "du compte connecté ; la récolte est réellement enregistrée (canal ussd / sms) mais aucun opérateur n'est "
+        "connecté. L'entrée passerelle /ussd/passerelle (secret partagé) est prête pour un agrégateur, jamais testée "
+        "avec un opérateur réel.",
     },
     {
         "module": "Consensus multi-nœuds",
@@ -187,5 +190,30 @@ MODULES = [
         "description": "L'audio français est une synthèse vocale du texte. L'audio fon / yoruba est lu par une voix de "
         "synthèse française en attendant l'enregistrement par un locuteur natif ; les textes fon et yoruba sont "
         "provisoires, à faire relire.",
+    },
+    {
+        "module": "Messages audio des 10 écrans clés en fon et en yoruba",
+        "statut": "SIMULÉ",
+        "phase": "P7",
+        "disponible": True,
+        "description": "Fichiers préenregistrés lus par une voix de synthèse française (texte fon / yoruba provisoire, "
+        "à faire relire et enregistrer par des locuteurs natifs). La saisie vocale en français utilise la "
+        "reconnaissance réelle du navigateur (Chrome, Edge, Android).",
+    },
+    {
+        "module": "Jumeau numérique : positions entre deux relevés GPS",
+        "statut": "SIMULÉ",
+        "phase": "P7",
+        "disponible": True,
+        "description": "La carte anime les camions par interpolation entre la dernière position GPS reçue et la "
+        "destination ; les traces GPS des transports du seed sont elles-mêmes simulées.",
+    },
+    {
+        "module": "Seed final (≈ 1 000 lots, campagne 2025, transports en cours)",
+        "statut": "DÉMO",
+        "phase": "P7",
+        "disponible": True,
+        "description": "Données fictives générées (graines fixes) : 200 producteurs, 400 parcelles, ≈ 1 000 lots, "
+        "34 fraudes injectées avec vérité terrain, 8 transports en route.",
     },
 ]

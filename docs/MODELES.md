@@ -1,4 +1,4 @@
-# Modèles d'intelligence artificielle (P3)
+# Modèles d'intelligence artificielle (P3, mis à jour en P7)
 
 Ce document décrit, pour chaque modèle : données, licence, protocole d'évaluation, métriques et limites.
 Règle du projet : tout modèle entraîné sur des données simulées est marqué **[DÉMO]** dans le code, l'API (`demo: true`),
@@ -127,7 +127,8 @@ Valeur de démonstration uniquement : une humidité saisie la remplace toujours.
   le paramètre `verite_terrain` : 10 rendements × 5, 8 bilans matière négatifs (pesée gonflée de 12 %), 6 transports
   déviés de 15 km (plus 6 transports normaux témoins), 5 producteurs inscrits en double (nom réécrit, même téléphone,
   parcelle superposée), 5 lots déclarés deux fois. Rapport : `python -m app.scripts.evaluer_detection`.
-- **Résultats sur le seed complet** (404 lots, 405 parcelles, 226 organisations) :
+- **Résultats sur le seed final P7** (1 003 lots dont ≈ 600 de la campagne 2025, 405 parcelles, 226 organisations ;
+  mêmes résultats qu'en P3 sur 404 lots) :
 
 | Type | Injectées | Détectées | Faux positifs |
 |---|---|---|---|
@@ -145,6 +146,10 @@ Valeur de démonstration uniquement : une humidité saisie la remplace toujours.
   des doublons de lots signalaient l'original au lieu de la copie (date d'insertion identique : on compare désormais
   la date du premier événement) ; des anomalies corrigées restaient ouvertes (elles sont maintenant retirées à
   l'analyse suivante, sauf si un auditeur les a confirmées ou rejetées).
+- **Faux positifs évités au seed final (P7)** : la première version des « transports en cours » faisait partir
+  aujourd'hui des lots stockés depuis des mois → 6 anomalies « délai de stockage » légitimes du point de vue des
+  règles, mais fausses pour la démo. Le seed ne fait plus partir que des lots encore dans le délai de leur filière ;
+  le test `test_seed_final_campagne_2025_et_jumeau` exige zéro alerte sur des données propres.
 - **Limites** : les fraudes injectées sont « franches » (× 5, + 12 %, 15 km) ; des fraudes plus subtiles (rendement × 1,5,
   détour de 3 km) passeraient sous les seuils. Les seuils (|z| > 3, D = 5 km, τ par filière) sont paramétrables.
   Le rendement suppose ≥ 10 campagnes historiques par filière et département (sinon niveau national).
@@ -192,3 +197,12 @@ Valeur de démonstration uniquement : une humidité saisie la remplace toujours.
   de l'entrée de salutation) obtenaient 0,25 à 0,29, d'où le seuil.
 - Assistant acheteur : un code TB-… déclenche une réponse construite **uniquement** à partir des données publiques du
   lot (origine, parcours, statut de vérification blockchain). Aucun LLM externe : rien ne sort du serveur.
+
+## 9. Saisie vocale et audio (P7, A3.7)
+
+Aucun modèle n'est entraîné par le projet. La saisie vocale utilise la reconnaissance vocale **du navigateur**
+(Web Speech API, `fr-FR` : Chrome, Edge, Android ; le son est traité par le service du navigateur, ce qu'il faut
+signaler aux utilisateurs). Le texte reconnu est converti en quantité par des règles (`lib/nombresVocaux.ts`, testées) ;
+il est toujours affiché pour vérification avant l'envoi. Pas de reconnaissance en fon ou en yoruba (aucun modèle
+disponible dans les navigateurs) : ces langues ont des messages audio **préenregistrés** pour 10 écrans,
+**SIMULÉS** (voix de synthèse française lisant le texte local, à remplacer par des enregistrements de locuteurs).

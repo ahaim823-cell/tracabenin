@@ -14,6 +14,9 @@ class FormatJSON(logging.Formatter):
             "module": record.name,
             "message": record.getMessage(),
         }
+        # Champs structurés passés par `extra=` (ex. : méthode, route, statut et durée des requêtes HTTP)
+        if hasattr(record, "http"):
+            donnees["http"] = record.http
         if record.exc_info:
             donnees["exception"] = self.formatException(record.exc_info)
         return json.dumps(donnees, ensure_ascii=False)

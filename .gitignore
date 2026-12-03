@@ -29,3 +29,5 @@ blockchain/deploiements/local.json
 # IA : images téléchargées (re-téléchargeables, voir ia/README.md) et points de contrôle d'entraînement
 ia/donnees/
 ia/.venv/
+sauvegardes/
+*.dump

@@ -17,7 +17,7 @@ export function Notifications() {
   const notifs = useDonnees<{ non_lues: number; notifications: Notification[] }>("/notifications?limite=100");
   const d = Array.isArray(notifs.donnees?.notifications) ? notifs.donnees : undefined;
   return (
-    <Page titre={t("notifications.titre")} retour="/tableau">
+    <Page titre={t("notifications.titre")} retour="/tableau" ecran="notifications">
       <Section titre={t("notifications.non_lues", { n: d?.non_lues ?? 0 })} icone="cloche" testid="notifications">
         {d && d.non_lues > 0 && (
           <Bouton variante="secondaire" onClick={() => api("POST", "/notifications/tout-lu").then(notifs.recharger)}>

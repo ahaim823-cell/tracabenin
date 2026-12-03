@@ -9,6 +9,7 @@ import { Alerte } from "../composants/Alerte";
 import { Bouton } from "../composants/Bouton";
 import { Champ, Liste } from "../composants/Champ";
 import { messageErreur } from "../composants/messageErreur";
+import { ecrireOuMettreEnFile } from "../lib/horsLigne";
 import { Page } from "../composants/Page";
 import { Etat, Section, nombre } from "../composants/Ui";
 
@@ -23,6 +24,7 @@ export function NouveauLot() {
   const [recoltes, setRecoltes] = useState<Record<string, number>>({});
   const [erreur, setErreur] = useState<string | null>(null);
   const [envoi, setEnvoi] = useState(false);
+  const [enFile, setEnFile] = useState(false);
 
   const filieres = useMemo(() => [...new Set((parcelles.donnees ?? []).map((p) => p.filiere))], [parcelles.donnees]);
   const filiereChoisie = filiere || filieres[0] || "";
@@ -43,8 +45,18 @@ export function NouveauLot() {
     setErreur(null);
     setEnvoi(true);
     try {
-      const lot = await api<Lot>("POST", "/lots", { filiere: filiereChoisie, parcelles: lignes });
-      naviguer(`/lots/${lot.code}`);
+      const total = lignes.reduce((s, l) => s + l.quantite_kg, 0);
+      // Hors ligne (P7) : le lot est mis en file et créé à la reconnexion (sans doublon, clé d'idempotence)
+      const lot = await ecrireOuMettreEnFile<Lot>(
+        "POST",
+        "/lots",
+        { filiere: filiereChoisie, parcelles: lignes },
+        t("hors_ligne.libelle_lot", { kg: total, filiere: t(`filiere.${filiereChoisie}`) }),
+      );
+      if (lot === null) {
+        setEnFile(true);
+        setQuantites({});
+      } else naviguer(`/lots/${lot.code}`);
     } catch (e) {
       setErreur(messageErreur(e, t));
     } finally {
@@ -53,7 +65,7 @@ export function NouveauLot() {
   }
 
   return (
-    <Page titre={t("lots.nouveau")} retour="/lots">
+    <Page titre={t("lots.nouveau")} retour="/lots" ecran="nouveau_lot">
       {utilisateur?.organisation?.kyc_statut !== "verifie" && <Alerte ton="erreur">{t("dossier.non_verifie")}</Alerte>}
       <Etat chargement={parcelles.chargement} erreur={parcelles.erreur}>
         {filieres.length > 1 && (
@@ -89,6 +101,11 @@ export function NouveauLot() {
         </Section>
       </Etat>
       {erreur && <Alerte ton="erreur">{erreur}</Alerte>}
+      {enFile && (
+        <Alerte ton="succes">
+          <span data-testid="lot-en-file">{t("hors_ligne.saisie_en_file")}</span>
+        </Alerte>
+      )}
       <Bouton icone="colis" disabled={envoi || lignes.length === 0} onClick={creer}>
         {t("lots.creer")}
       </Bouton>

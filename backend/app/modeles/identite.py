@@ -43,6 +43,8 @@ class Utilisateur(AvecId, AvecDates, Base):
         JSONB, default=lambda: {"canaux": ["app", "push"]}, server_default='{"canaux": ["app", "push"]}'
     )
     email_chiffre: Mapped[str | None] = mapped_column(String(500))
+    # P7 : date d'anonymisation (droit de retrait, A17.7) ; le compte est alors désactivé et vidé
+    anonymise_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     organisation: Mapped[Organisation | None] = relationship(back_populates="utilisateurs")
     roles: Mapped[list["RoleUtilisateur"]] = relationship(

@@ -98,7 +98,7 @@ export function LotDetail() {
   }
 
   return (
-    <Page titre={code} retour="/lots">
+    <Page titre={code} retour="/lots" ecran="lot">
       <Etat chargement={lot.chargement && !l} erreur={lot.erreur}>
         {l && (
           <>

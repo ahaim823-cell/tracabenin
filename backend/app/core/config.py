@@ -46,6 +46,13 @@ class Parametres(BaseSettings):
     # conservée chiffrée en base (paramètre « vapid »).
     vapid_cle_privee: str = ""
     vapid_contact: str = "mailto:contact@tracabenin.example"
+    # P7 : passerelle USSD/SMS d'un opérateur (SIMULÉ). Vide : l'entrée passerelle est fermée, seul le
+    # simulateur intégré (utilisateur connecté) fonctionne.
+    ussd_secret_passerelle: str = ""
+    # P7 : jeton exigé pour lire /metriques (Prometheus « bearer_token »). Vide : lecture libre (réseau interne).
+    metriques_jeton: str = ""
+    # P7 : dossier des outils PostgreSQL (pg_dump, pg_restore) pour la sauvegarde ; vide : cherchés dans le PATH
+    pg_bin: str = ""
     satellite_mode: str = "simulated"
     sms_mode: str = "simulated"
 

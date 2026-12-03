@@ -37,7 +37,7 @@ export function Prix() {
   const mois = p ? p.reference.map((x) => x.mois) : [];
   const parMois = new Map((p?.plateforme ?? []).map((x) => [x.mois, x.prix_fcfa_kg]));
   return (
-    <Page titre={t("prix.titre")} retour="/tableau">
+    <Page titre={t("prix.titre")} retour="/tableau" ecran="prix">
       <Liste libelle={t("marche.filiere")} value={filiere} onChange={(e) => setFiliere(e.target.value)}>
         {FILIERES.map((f) => (
           <option key={f} value={f}>

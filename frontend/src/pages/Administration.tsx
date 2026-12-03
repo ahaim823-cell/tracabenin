@@ -5,6 +5,7 @@ import { useAuth } from "../auth/ContexteAuth";
 import { Alerte, BadgeSimule } from "../composants/Alerte";
 import { ConsentementsAdmin, ConsoleAdmin, EnvoisAdmin, FilieresAdmin, ParametresAdmin, UtilisateursAdmin } from "../composants/AdminP6";
 import { BlockchainAdmin } from "../composants/BlockchainAdmin";
+import { ClesApiAdmin } from "../composants/ClesApi";
 import { ModelesIaAdmin } from "../composants/Ia";
 import { ReferentielAdmin } from "../composants/Conformite";
 import { messageErreur } from "../composants/messageErreur";
@@ -59,6 +60,7 @@ export function Administration() {
       <FilieresAdmin estAdmin={estAdmin} />
       {estAdmin && <ParametresAdmin />}
       <ConsentementsAdmin estAdmin={estAdmin} />
+      {estAdmin && <ClesApiAdmin />}
       <EnvoisAdmin />
       <BlockchainAdmin estAdmin={estAdmin} />
       <ModelesIaAdmin />

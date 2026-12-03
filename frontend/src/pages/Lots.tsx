@@ -47,7 +47,7 @@ export function Lots() {
   }
 
   return (
-    <Page titre={t("lots.titre")} retour="/tableau">
+    <Page titre={t("lots.titre")} retour="/tableau" ecran="lots">
       <Bouton icone="ajouter" onClick={() => naviguer("/lots/nouveau")}>
         {t("lots.nouveau")}
       </Bouton>

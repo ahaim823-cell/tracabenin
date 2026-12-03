@@ -365,11 +365,17 @@ def quantite_disponible_parcelle(session: Session, parcelle_id: uuid.UUID) -> fl
 
 
 def _nouveau_lot(
-    session: Session, filiere: Filiere, org: Organisation, utilisateur: Utilisateur | None, quantite: float
+    session: Session,
+    filiere: Filiere,
+    org: Organisation,
+    utilisateur: Utilisateur | None,
+    quantite: float,
+    annee: int | None = None,
 ) -> Lot:
     aujourd_hui = date.today()
     lot = Lot(
-        code=_nouveau_code(session, filiere, aujourd_hui.year),
+        # Année du code = année de création réelle (un lot saisi a posteriori garde l'année de sa récolte)
+        code=_nouveau_code(session, filiere, annee or aujourd_hui.year),
         filiere=filiere.code,
         quantite_kg_initiale=quantite,
         quantite_kg_courante=quantite,
@@ -427,7 +433,8 @@ def creer_lot(
                 {"disponible_kg": round(disponible, 3)},
             )
         total += quantite
-    lot = _nouveau_lot(session, filiere, org, utilisateur, total)
+    annee = _horodatage(horodatage).year if horodatage is not None else None
+    lot = _nouveau_lot(session, filiere, org, utilisateur, total, annee)
     lot.nfc_id = nfc_id
     if horodatage is not None:
         # Lot saisi a posteriori : la péremption court à partir de la date réelle de création

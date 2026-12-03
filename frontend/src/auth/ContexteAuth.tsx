@@ -1,5 +1,33 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { api, ecrireJetons, lireJetons, type Jetons, type Utilisateur } from "../api/client";
+import { api, ecrireJetons, ErreurApi, lireJetons, type Jetons, type Utilisateur } from "../api/client";
+import { viderCacheApi } from "../lib/horsLigne";
+
+// Dernier profil connu : hors ligne (P7), l'application reste ouverte avec ce profil au lieu de déconnecter
+// l'utilisateur ; les jetons ne sont effacés que si le serveur les refuse réellement.
+const CLE_PROFIL = "tracabenin.profil";
+
+function profilMemorise(): Utilisateur | null {
+  const brut = localStorage.getItem(CLE_PROFIL);
+  return brut ? (JSON.parse(brut) as Utilisateur) : null;
+}
+
+function memoriserProfil(u: Utilisateur | null) {
+  if (u) localStorage.setItem(CLE_PROFIL, JSON.stringify(u));
+  else localStorage.removeItem(CLE_PROFIL);
+}
+
+/** Profil courant : celui de l'API, ou le profil mémorisé si le réseau est coupé. */
+async function lireProfil(): Promise<Utilisateur> {
+  try {
+    const u = await api<Utilisateur>("GET", "/moi");
+    memoriserProfil(u);
+    return u;
+  } catch (e) {
+    const memorise = profilMemorise();
+    if (e instanceof ErreurApi && e.statut === 0 && memorise && lireJetons()) return memorise;
+    throw e;
+  }
+}
 
 interface ValeurAuth {
   utilisateur: Utilisateur | null;
@@ -18,9 +46,10 @@ export function FournisseurAuth({ children }: { children: ReactNode }) {
 
   const chargerMoi = useCallback(async () => {
     try {
-      setUtilisateur(await api<Utilisateur>("GET", "/moi"));
+      setUtilisateur(await lireProfil());
     } catch {
       ecrireJetons(null);
+      memoriserProfil(null);
       setUtilisateur(null);
     } finally {
       setChargement(false);
@@ -31,10 +60,11 @@ export function FournisseurAuth({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!lireJetons()) return;
     let actif = true;
-    api<Utilisateur>("GET", "/moi")
+    lireProfil()
       .then((u) => actif && setUtilisateur(u))
       .catch(() => {
         ecrireJetons(null);
+        memoriserProfil(null);
         if (actif) setUtilisateur(null);
       })
       .finally(() => actif && setChargement(false));
@@ -58,6 +88,8 @@ export function FournisseurAuth({ children }: { children: ReactNode }) {
           await api("POST", "/auth/logout");
         } finally {
           ecrireJetons(null);
+          memoriserProfil(null);
+          await viderCacheApi().catch(() => undefined);
           setUtilisateur(null);
         }
       },

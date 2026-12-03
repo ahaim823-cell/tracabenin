@@ -11,7 +11,7 @@
 - [x] P4 Conformité et environnement (01/12/2026) — voir le détail ci-dessous
 - [x] P5 Valeur économique (02/12/2026) — voir le détail ci-dessous
 - [x] P6 Pilotage (02/12/2026) — voir le détail ci-dessous
-- [ ] P7 Finition et démo
+- [x] P7 Finition et démo (03/12/2026) — voir le détail ci-dessous
 
 ## P0 Fondations : fait
 - Backend FastAPI (Python 3.11) : configuration `.env`, logs JSON, erreurs uniformes `{code, message, details}`, `/api/v1/sante` (vérifie PostGIS), OpenAPI sur `/docs`.
@@ -484,6 +484,133 @@ formation), formules pures `formules/kpi.py` et `formules/gamification.py`, rout
 - **Votes de gouvernance** : signés par les clés des nœuds conservées (chiffrées) par le serveur, comme en P2.
 - **Opération tracée de l'agent** : nom de la fonction de l'API appelante (ou nom explicite comme `quiz_formation`).
 
+## P7 Finition : fait
+- **PWA hors ligne complète** (A3.6, A18.1, A18.2) : manifeste et icônes (installable), service worker « réseau
+  d'abord, cache ensuite » pour l'application et les lectures d'API (cache d'API effacé à la déconnexion) ; file de
+  synchronisation **IndexedDB** des récoltes et des lots saisis sans réseau, bandeau « Hors ligne · n saisie(s) en
+  attente », rejeu automatique dans l'ordre au retour du réseau ; **idempotence côté serveur** (en-tête
+  `Idempotency-Key`, table `requete_idempotente`) : un rejeu renvoie la réponse mémorisée, jamais de doublon ;
+  le dernier profil est conservé (une coupure réseau ne déconnecte plus).
+- **USSD / SMS SIMULÉ** (A3.8) : menu `*123#` (déclarer une récolte → parcelle → kg → confirmation + SMS ; mes lots ;
+  prix du jour), SMS entrants `RECOLTE <parcelle> <kg>` / `AIDE` ; écran « Téléphone basique » ; entrée passerelle
+  opérateur protégée par un secret partagé (fermée par défaut). Récoltes enregistrées avec le canal `ussd` / `sms`.
+- **Voix** (A3.7, A19.4) : bouton « Dire la quantité » (Web Speech API fr-FR, nombres en chiffres ou en lettres) sur la
+  récolte ; messages audio préenregistrés en fon et yoruba pour 10 écrans clés (SIMULÉ : voix de synthèse française).
+- **Filière cacao par configuration** (A16.7, A18.6) : fait en P6 ; l'USSD et les exports la prennent en charge.
+- **API partenaires** (A18.3) : clés créées par l'admin (affichées une fois, SHA-256 en base, portées, révocation,
+  compteur d'appels, 120 appels / min) ; lots (vue publique), passeport JSON-LD, EPCIS, statistiques ; OpenAPI.
+- **Import / export** (A18.4, A18.5) : lots en CSV et Excel, parcelles en GeoJSON ; import des récoltes CSV / Excel
+  tout ou rien, avec vérification préalable et erreurs par ligne ; modèle CSV téléchargeable.
+- **Exploitation** (A18.7, A17.6) : logs JSON par requête (gabarit de route, statut, durée) ; `/metriques`
+  Prometheus (compteurs, histogramme, jauges métier, jeton facultatif) ; sauvegarde `pg_dump` et restauration dans
+  une base neuve (scripts shell + module Python `sauvegarder | restaurer | verifier`).
+- **Mes données** (A17.7) : export JSON complet ; suppression = anonymisation (nom, téléphone, e-mail effacés,
+  sessions révoquées, consentements retirés, adhésion close, organisation individuelle anonymisée) ; lots et
+  historique conservés sans donnée personnelle (obligation de traçabilité) ; le dernier admin ne peut pas se supprimer.
+- **Seed final** (§7) : 200 producteurs, 405 parcelles, **1 003 lots** (campagne 2025 ajoutée), ≈ 5 000 événements,
+  34 fraudes injectées (34 détectées, 0 faux positif), transports en route vers le port.
+- **Jumeau numérique** (A19.8) : carte animée des camions en route (position estimée entre deux relevés GPS, dernière
+  position réelle affichée à part), progression, flux de lots par commune.
+- **Passeport UE** (A19.7) : fait en P4, présenté dans le script de démo.
+- **Documentation** : README (3 commandes, exploitation), ARCHITECTURE (P7, TLS par reverse proxy), FORMULES
+  (seuils justifiés, règles P7), MODELES (résultats sur le seed final, voix), DEMO (**script de 5 minutes automatisé**).
+
+### Tests P7
+- Intégration (`tests/integration/test_finition_api.py`, 15 tests) : synchronisation hors ligne rejouée sans doublon
+  (récolte + lot, réponses identiques, `Idempotent-Replay`), conflit de contenu (422) et clé d'un autre utilisateur
+  (409), échec qui libère la clé ; USSD de bout en bout (menu, parcelle, quantité, confirmation, SMS, une seule
+  récolte par session, saisies invalides, annulation, retour) ; SMS entrants ; passerelle fermée sans secret puis
+  protégée par le secret ; clés d'API (empreinte seule en base, portées, vue publique sans prix ni identité,
+  révocation, compteur, admin seul) ; exports CSV / Excel / GeoJSON avec isolation ; import tout ou rien (CSV `;` et
+  `,`, Excel avec dates numériques, simulation, périmètre, format refusé, colonnes manquantes) ; export et
+  anonymisation de mes données (session révoquée, numéro réutilisable, lots conservés) ; dernier admin protégé ;
+  métriques Prometheus (gabarit de route, histogramme, jauges, jeton) ; logs JSON ; aller-retour CSV / Excel ;
+  seed final (campagne 2025, transports en route, **aucune alerte sur des données propres**, jumeau) ;
+  **sauvegarde `pg_dump` → restauration dans une base neuve → comptes identiques**, refus d'écraser une base.
+- Vitest (`src/tests/p7.test.tsx`, 10 tests) : nombres dictés (chiffres, lettres, tonnes), en-tête Idempotency-Key,
+  profil conservé hors ligne, téléphone USSD (session unique, texte cumulé), code inconnu, interpolation du jumeau,
+  écran jumeau (SIMULÉ affiché), import en vérification, suppression conditionnée à SUPPRIMER, audio fon des 10 écrans.
+- Playwright : `e2e/p7-hors-ligne-ussd.spec.ts` (mode avion → récolte et lot en file → reconnexion → créés une seule
+  fois ; USSD `*123#` de bout en bout + SMS) et `e2e/p7-demo.spec.ts` (**script de démo de 5 minutes automatisé**).
+- Ajustements de tests (aucune assertion affaiblie) : test de connexion P0 — attente de la liste exacte des appels
+  (course entre l'affichage du nom et l'appel des notifications, apparue sur la machine chargée) ; test de pilotage
+  P6 — une assertion ajoutée (tableau par défaut d'une institution) ; script de démo — l'étape USSD utilise un
+  producteur générique du seed (Koffi se connecte déjà 3 fois dans la suite : limite OTP A17.2).
+- **Totaux fin P7** : pytest **362** (15 nouveaux d'intégration P7) ; Hardhat 19 ; Vitest **67** (10 fichiers) ;
+  Playwright **17** (16 verts dans la suite complète sur le build ; le script de démo, bloqué par la limite OTP,
+  corrigé puis vert seul) ; ruff, ESLint et TypeScript propres ; build 243 Ko JS + 11 Ko CSS gzip.
+- Sur cette machine lente, 2 tests Vitest ont dépassé une fois leur délai de 15 s quand toute la suite tourne en
+  parallèle (5 à 6 s seuls ; suite complète verte au passage suivant).
+
+### Vérification des critères (SPEC A3.6-A3.8, §17, §18, §19)
+| Critère | État |
+|---|---|
+| A3.6 hors ligne : récolte + lot en mode avion, synchronisation sans doublon | Fait (E, I) |
+| A3.7 saisie vocale fr ; audio fon / yoruba pour 10 écrans clés | Fait (U, Vitest) ; audio SIMULÉ ; bariba / dendi [OPTION] non faits |
+| A3.8 USSD / SMS `*123#` de bout en bout | Fait (I, E) — SIMULÉ |
+| A17.1 TLS (reverse proxy documenté) ; chiffrement au repos | Documenté (Caddy, ARCHITECTURE) ; chiffrement fait en P0 |
+| A17.5 preuve sans divulgation [OPTION] | Divulgation sélective par preuve de Merkle (P2) ; engagement « valeur ≤ seuil » **non fait** |
+| A17.6 sauvegarde / restauration testée | Fait (I : pg_dump → base neuve → comptes identiques) |
+| A17.7 export et suppression / anonymisation de mes données | Fait (I, Vitest) |
+| A18.1 PWA installable, bundle initial < 300 Ko gzip | Manifeste + service worker ; bundle 243 Ko JS + 11 Ko CSS gzip ; **score Lighthouse non mesuré** (outil non installé) |
+| A18.2 hors ligne sur les écrans producteur | Fait (E) |
+| A18.3 API ouverte OpenAPI + clés partenaires | Fait (I) |
+| A18.4 EPCIS 2.0, GS1, GeoJSON | EPCIS et GS1 en P4 ; GeoJSON des parcelles (I) |
+| A18.5 import / export CSV, Excel, PDF | Fait (I, Vitest) |
+| A18.6 nouvelle filière par configuration | Fait en P6 (I) |
+| A18.7 logs JSON + `/metriques` | Fait (I) |
+| A19.1 lot vedette, scan vert | Fait (E démo) |
+| A19.2 simulateur de valeur captée | Fait en P5 |
+| A19.3 vérification express | Fait (E démo) |
+| A19.4 mode vocal producteur | Fait (A3.7) |
+| A19.7 passeport UE | Fait en P4 (E démo) |
+| A19.8 jumeau numérique animé | Fait (I, Vitest, E démo) ; positions intermédiaires SIMULÉES |
+| §7 seed 200 / 400 / 1000 + fraudes + vérité terrain | Fait : 200 / 405 / 1 003, 34 fraudes, 34 détectées, 0 faux positif |
+| Test complet sur machine neuve | **Non fait** : Docker absent ; voir Écarts |
+
+### Bugs trouvés pendant P7 et corrigés
+- **Faux positifs du seed final** : la première version des transports en route faisait partir des lots stockés
+  depuis des mois → 6 anomalies « délai de stockage ». Seuls partent désormais des lots encore dans le délai de leur
+  filière ; un test exige zéro alerte sur des données propres.
+- **Métriques** : le gabarit de route des routeurs inclus arrivait sans le préfixe `/api/v1` ; il est reconstruit.
+- **Année du code de lot** : un lot saisi a posteriori prenait l'année courante ; il prend l'année de sa récolte
+  (nécessaire pour la campagne 2025 ; aucun lot existant n'est concerné).
+- **Hors ligne** : une coupure réseau au démarrage effaçait les jetons (déconnexion) ; le profil est mémorisé.
+- **`navigator.onLine` trompeur** (trouvé par Playwright : 4 parcours en échec) : la 1ʳᵉ version mettait les saisies
+  en file dès que le navigateur se disait hors ligne. Or `navigator.onLine` valait `false` en permanence dans le
+  navigateur de test, et peut le valoir sur le terrain (serveur de coopérative joignable sans accès Internet) : une
+  récolte du parcours P1 partait en file au lieu d'être envoyée. L'état réseau est désormais déduit des requêtes
+  réelles (échec réseau, ou copie servie par le service worker marquée `X-Tracabenin-Cache`), et la file est
+  retentée toutes les 20 s en plus de l'événement « online ».
+- **Tableau de pilotage par défaut d'une institution (depuis P6)** : trouvé par le script de démo automatisé ;
+  l'auditeur du ministère arrivait sur l'onglet « Coopérative » (message d'erreur) au lieu du tableau
+  « Institution ». Le tableau propre à l'utilisateur est désormais le premier (assertion ajoutée au test P6).
+- **Résultat de la synchronisation automatique invisible** : seul un clic sur « Synchroniser » l'affichait ; il
+  s'affiche aussi quand la file part toute seule au retour du réseau (trouvé par le parcours hors ligne).
+- **Parcours Playwright instables sur le serveur de développement** : sur cette machine lente, les centaines de
+  modules de Vite et les requêtes parallèles des écrans dépassaient parfois les 5 s d'attente (écran Administration,
+  QR, page de scan). Les parcours tournent désormais sur le build de production servi par `vite preview` (ce qui est
+  livré, comme nginx en Docker) ; aucune attente n'a été allongée.
+- **Service worker trop gourmand en développement** : il interceptait chacun des centaines de modules servis par Vite
+  (page de scan à 8 s au lieu de 1,5 s) ; ces modules sont désormais laissés au navigateur.
+- Tests écrits avec une attente fausse, corrigés (le code était juste) : identifiants de session USSD trop courts
+  (refusés par la validation, minimum 4 caractères), appel refusé pour portée manquante compté à tort dans le test.
+
+### Écarts restants de P7 (signalés honnêtement)
+- **Test sur machine neuve non fait** : Docker n'est pas installé sur la machine de développement, donc
+  `docker compose up` n'a jamais été exécuté (écart de P0 toujours ouvert). Les nouvelles variables d'environnement
+  ont des valeurs par défaut sûres ; à tester dès qu'une machine avec Docker est disponible.
+- **Score Lighthouse PWA non mesuré** (Lighthouse non installé : téléchargement non autorisé). Manifeste, icônes
+  192 / 512, service worker et HTTPS (en production) sont les conditions d'installabilité de Chrome.
+- **Service worker en développement** : enregistré aussi avec le serveur Vite (stratégie réseau d'abord, sans effet en
+  ligne) ; le hors ligne complet après un rechargement de page est fiable avec le build (`vite preview` / nginx).
+- **Engagement « valeur ≤ seuil »** (A17.5, option) non fait ; WebAuthn (A1.7, option) non fait.
+- **Limite de débit des clés d'API** : compteur en mémoire d'un processus (à remplacer par Redis si plusieurs
+  processus) ; une clé est liée à une organisation de façon informative (pas de filtrage par organisation).
+- **Bundle** : 809 Ko non compressés en un seul fichier (243 Ko gzip, sous le seuil) ; découpage par écran possible.
+- **Transports en route du seed** : ils restent « en cours » ; si la démo a lieu plusieurs semaines après le seed,
+  la règle de retard de transport (P6) les signalera à juste titre : relancer le seed la veille.
+
 ## Éléments SIMULÉS (à lister honnêtement)
 Livrés :
 - **SMS / OTP** (P0) : les SMS sont enregistrés dans la table `sms_simule`, visibles dans la console admin ; en mode `SMS_MODE=simulated` le code OTP est aussi renvoyé par l'API et affiché à l'écran avec l'étiquette SIMULÉ.
@@ -513,8 +640,12 @@ Livrés :
 - **Données de pilotage du seed** (P6) : avis, atelier, campagne, forum, messages, attestation, litige : FICTIFS.
 - **Données de démonstration** (P1) : organisations, personnes, pièces KYC (images neutres), conteneur, déclaration en douane et navire du lot vedette sont fictifs.
 
-Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la console admin) :
-- USSD (P7).
+- **USSD / SMS opérateur** (P7) : aucun opérateur ni agrégateur ; menu et SMS joués depuis l'écran « Téléphone basique ».
+- **Audio des 10 écrans clés en fon / yoruba** (P7) : voix de synthèse française lisant un texte à faire relire.
+- **Positions entre deux relevés GPS** (P7) : interpolées sur la carte du jumeau numérique.
+- **Seed final** (P7) : campagne 2025 et transports en route FICTIFS (graines fixes).
+
+Tous ces éléments figurent dans le registre `backend/app/simulateurs/registre.py`, affiché dans la console admin.
 
 ## Décisions techniques
 - JSON canonique du chaînage = RFC 8785 (bibliothèque `rfc8785`) ; concaténation avec H_(n−1) en hexadécimal minuscule.
@@ -572,12 +703,25 @@ Prévus (registre `backend/app/simulateurs/registre.py`, affiché dans la consol
 - P6 : une diffusion stocke la liste des organisations ciblées (JSONB) pour savoir qui peut la lire ; les événements et formations sont visibles de tous les comptes.
 - P6 : l'arbitre d'un litige est l'administration ou une institution (auditeur) ; une décision en faveur de l'acheteur sur un contrat en séquestre rappelle la règle du contrat (remboursement possible à l'échéance si la livraison n'est pas validée).
 - P6 : un nœud proposé est créé en base inactif ; il devient actif quand le contrat exécute la proposition au quorum.
+- P7 : idempotence par middleware (en-tête `Idempotency-Key` standard) plutôt que des identifiants client dans chaque
+  route : toutes les écritures en bénéficient sans modifier les routes ; seules les réponses 2xx sont mémorisées.
+- P7 : file hors ligne limitée aux deux saisies du producteur au champ (récolte, lot) ; les autres écrans restent
+  consultables hors ligne (cache) mais leurs écritures demandent le réseau (solution la plus simple).
+- P7 : service worker écrit à la main (≈ 80 lignes) au lieu d'un plugin PWA (pas de dépendance à télécharger).
+- P7 : USSD sans état (texte cumulé, comme les passerelles du marché) : pas de table de sessions.
+- P7 : lecture des fichiers Excel avec la bibliothèque standard (zip + XML), comme l'écriture en P6.
+- P7 : suppression de compte = anonymisation (pas d'effacement des lots) : obligation de traçabilité et blockchain
+  immuable ; expliqué à l'utilisateur avant confirmation.
+- P7 : sauvegarde au format personnalisé de `pg_dump` (compressé, restauration sélective) ; restauration toujours
+  dans une base neuve ; en Docker, `pg_dump` du conteneur `db` (même version que le serveur).
+- P7 : campagne 2025 ajoutée après l'injection des fraudes (vérité terrain de P3 inchangée) ; transports en route
+  choisis parmi les lots encore dans le délai de stockage de leur filière.
 - Chatbot TF-IDF, conseils agronomiques par règles, ZK limité à la divulgation sélective (Merkle), vision anacarde d'abord, SARIMA avant Prophet (décisions de l'étape 0).
 
 ## Problèmes connus
 - Docker absent sur la machine de développement : PostgreSQL 16 + PostGIS 3.7 installés en version portable dans `C:\Users\aimea\outils` (hors dépôt) pour exécuter les tests. À démarrer avec `C:\Users\aimea\outils\pgsql\bin\pg_ctl.exe -D C:\Users\aimea\outils\pgdata start`.
 - Python 3.11 installé via uv (seul 3.14 était présent).
-- Machine lente aux imports Python (≈ 10 s) : la suite backend prend plusieurs minutes ; le seed complet ≈ 3 min.
+- Machine lente aux imports Python (≈ 10 s) : la suite backend prend plus d'une heure ; le seed complet ≈ 10 min (1 003 lots) et l'évaluation de la détection ≈ 4 min.
 - Traductions fon et yoruba provisoires, marquées « à faire relire » dans les fichiers ; à valider par des locuteurs natifs avant la démo.
 - Entraînement des modèles de vision très lent sur cette machine (CPU seul : ≈ 4,5 h pour le modèle DÉMO) ; nombre d'images par classe plafonné (`IA_MAX_PAR_CLASSE`) pour les feuilles et le DÉMO.
 - Temps de réponse variables sur la machine de développement : un passage isolé du test de la page de scan (P2, seuil 2 s) a mesuré 11 s sur un processus froid, puis 4 passages sur 4 sont restés sous 2 s ; l'API chaude répond en ≈ 0,9 s.

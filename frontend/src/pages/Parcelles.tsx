@@ -31,7 +31,7 @@ export function Parcelles() {
   );
 
   return (
-    <Page titre={t("parcelles.titre")} retour="/tableau">
+    <Page titre={t("parcelles.titre")} retour="/tableau" ecran="parcelles">
       <Bouton icone="ajouter" onClick={() => naviguer("/parcelles/nouvelle")}>
         {t("parcelles.nouvelle")}
       </Bouton>

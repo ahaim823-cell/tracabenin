@@ -45,6 +45,7 @@ from app.modeles.economie import (
     Subvention,
 )
 from app.modeles.filiere import Filiere, Parametre
+from app.modeles.finition import CleApi, RequeteIdempotente
 from app.modeles.ia import AnalyseQualite, Anomalie, Conversation, NdviMesure, Prevision, Score
 from app.modeles.identite import (
     JournalActivite,
@@ -77,6 +78,8 @@ from app.modeles.production import (
 )
 
 __all__ = [
+    "CleApi",
+    "RequeteIdempotente",
     "AbonnementPush",
     "Diffusion",
     "EnvoiNotification",

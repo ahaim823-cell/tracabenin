@@ -14,6 +14,7 @@ from app.api import (
     communication,
     conformite,
     economie,
+    finition,
     formation,
     gouvernance,
     ia,
@@ -26,7 +27,9 @@ from app.api import (
 )
 from app.core.config import parametres
 from app.core.erreurs import installer_gestionnaires
+from app.core.idempotence import MiddlewareIdempotence
 from app.core.logs import configurer_logs
+from app.core.metriques import MiddlewareMetriques
 from app.db import moteur
 
 PREFIXE = "/api/v1"
@@ -62,6 +65,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+# Idempotence (synchronisation hors ligne sans doublon) puis métriques : le dernier ajouté s'exécute en premier,
+# les métriques mesurent donc aussi les rejeux servis par l'idempotence.
+app.add_middleware(MiddlewareIdempotence)
+app.add_middleware(MiddlewareMetriques)
 installer_gestionnaires(app)
 
 for module in (
@@ -80,9 +87,13 @@ for module in (
     communication,
     formation,
     gouvernance,
+    finition,
     admin,
 ):
     app.include_router(module.routeur, prefix=PREFIXE)
+
+
+app.include_router(finition.routeur_racine)
 
 
 @app.get(f"{PREFIXE}/sante", tags=["Système"], summary="État de santé de l'API et de la base")

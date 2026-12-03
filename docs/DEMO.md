@@ -1,6 +1,27 @@
-# Démonstration : comptes et scénarios
+# Démonstration : script de 5 minutes, comptes et scénarios
 
-Document vivant. Le script final de 5 minutes sera rédigé en P7.
+Le script ci-dessous est **automatisé** : `frontend/e2e/p7-demo.spec.ts` le rejoue de bout en bout (Playwright, écran
+mobile) contre l'API réelle et le seed. Un passage vert la veille garantit que chaque étape fonctionne.
+
+## Script de démonstration (5 minutes)
+
+Préparation : `docker compose up` (seed chargé), un téléphone ou Chrome en mode mobile sur http://localhost:5173.
+Le code du lot vedette est dans le paramètre `lot_vedette` (Administration) ; il change si la base est recréée.
+
+| Temps | Écran | Ce qu'on montre | Ce qu'on dit |
+|---|---|---|---|
+| 0:00 | Accueil → « Voir un exemple » | Page de scan du lot vedette, sans compte : bandeau vert « Origine vérifiée », histoire du producteur Koffi Agbo à Savalou, parcours jusqu'au Port de Cotonou, carte, label « Made in Bénin certifié ». | « Un acheteur à Lyon scanne le sac : il voit tout le chemin, vérifié sur la blockchain. » |
+| 0:45 | « Passeport UE » depuis la page de scan | Passeport numérique : origine, GTIN, carbone, diligence zéro déforestation, documents. | « Le futur passeport produit européen est déjà rempli. » |
+| 1:15 | Accueil → « Vérifier un produit » | Saisie du code → feu vert en quelques secondes. Code inconnu → feu rouge. | « Un douanier vérifie un lot en 5 secondes. » |
+| 1:45 | Connexion producteur +22997000001 → « Téléphone basique » | `*123#` → 1 → parcelle → 250 kg → 1 : récolte enregistrée, SMS de confirmation (SIMULÉ). | « Sans smartphone ni Internet, Koffi déclare sa récolte par USSD. » |
+| 2:30 | Même compte, mode avion | Parcelle → récolte hors ligne → bandeau « 1 saisie en attente » → réseau rétabli → synchronisation, aucun doublon. | « En brousse, sans réseau, rien n'est perdu. » |
+| 3:15 | Connexion auditeur +22997000009 → « Anomalies » | 34 fraudes injectées, 34 détectées, 0 faux positif ; détail d'un rendement × 5. | « L'IA repère les fraudes : rendements impossibles, détours, doublons. » |
+| 3:50 | « Jumeau numérique » | Carte : camions en route vers le port (positions estimées), flux par commune. | « Le ministère voit la filière en temps réel. » |
+| 4:20 | « Pilotage » | KPI (conformité, rejets, transit, part du producteur), carte thermique, rapport PDF. | « Des chiffres pour décider. » |
+| 4:40 | Administration → « Modules simulés » | Liste honnête de ce qui est SIMULÉ ou DÉMO (SMS, mobile money, satellite, USSD opérateur…). | « Nous savons exactement ce qui reste à brancher. » |
+
+Option (si 30 s de plus) : falsification en direct — `python -m app.scripts.demo_alteration <code>` puis recharger
+la page de scan → bandeau rouge ; `--restaurer` pour revenir.
 
 Toutes les données sont **FICTIVES** (noms, numéros, organisations, documents). Les numéros commençant par `+229970000` sont des comptes de démonstration créés par le seed (`python -m app.scripts.seed`, ou automatiquement au démarrage Docker si `SEED_ON_START=true`).
 
@@ -21,7 +42,7 @@ Connexion : saisir le numéro, puis le code affiché à l'écran (SMS **SIMULÉ*
 | +22997000010 | Validateur | Laboratoire Qualité Démo |
 | +22997000011 | Gestionnaire | Karité Transformation Natitingou |
 
-Volume : 200 producteurs, 12 coopératives (une par commune imposée), 400 parcelles, ≈ 400 lots, ≈ 1 600 événements chaînés.
+Volume (seed final P7) : 200 producteurs (+ 5 doublons injectés), 12 coopératives (une par commune imposée), 405 parcelles, ≈ 1 000 lots (campagnes 2025 et 2026), ≈ 5 000 événements chaînés, 34 fraudes injectées, 8 transports en route.
 
 ## Scénarios P1
 
@@ -49,14 +70,14 @@ Volume : 200 producteurs, 12 coopératives (une par commune imposée), 400 parce
 
 ## Scénarios P3 (IA)
 
-Lot vedette du seed actuel : **TB-ACJ-2026-J5354Z** (le code change si la base est recréée ; il est toujours dans le paramètre `lot_vedette`).
+Lot vedette du seed actuel : **TB-ACJ-2026-YYM58W** (le code change si la base est recréée ; il est toujours dans le paramètre `lot_vedette`).
 Le seed contient **34 fraudes injectées** connues (FICTIVES) pour mesurer la détection.
 
 11. **Grade par photo** : se connecter en agent de terrain (+22997000003) → « Analyse qualité » → filière anacarde → photo d'une amande (ex. `backend/tests/donnees/amande_240.png`) → saisir l'humidité (ou la laisser estimer, [DÉMO]) → grade A/B/C, défauts, probabilités. Choisir un lot : son grade est mis à jour et un événement « inspection » est chaîné.
 12. **Anomalies** : se connecter en auditeur (+22997000009) → « Anomalies » → « Relancer la détection » : rappel 100 % sur les 34 fraudes injectées, 0 faux positif ; confirmer ou rejeter une anomalie.
 13. **Déforestation et stress (SIMULÉS)** : admin → carte des parcelles → une parcelle des scénarios NDVI (paramètre `scenarios_ndvi`) → courbe NDVI, statut EUDR « Non conforme » ou alerte de stress hydrique.
 14. **Prévisions et conseils** : « Prévisions et conseils » → filière → prix prévus 12 mois [DÉMO], mois de vente conseillé, rendement, météo SIMULÉE de la commune et conseils agronomiques.
-15. **Assistant sans compte** : accueil → « Poser une question » → en fon ou en yoruba (« Comment s'inscrire ? »), ou « D'où vient TB-ACJ-2026-J5354Z ? » → réponse construite à partir des données publiques du lot, avec lien vers sa fiche. Micro disponible si le navigateur gère la reconnaissance vocale.
+15. **Assistant sans compte** : accueil → « Poser une question » → en fon ou en yoruba (« Comment s'inscrire ? »), ou « D’où vient TB-ACJ-2026-YYM58W ? » → réponse construite à partir des données publiques du lot, avec lien vers sa fiche. Micro disponible si le navigateur gère la reconnaissance vocale.
 16. **Scores** : producteur (+22997000001) → « Mon dossier » → score de conformité (termes détaillés) et score de crédit [DÉMO] avec variables influentes.
 17. **Honnêteté** : admin → Administration → « Modèles d'IA (vision) » (source des données, métriques, badge DÉMO) et « Modules simulés ».
 
@@ -150,3 +171,22 @@ SMS, e-mail et WhatsApp : **SIMULÉS** (journal d'envoi) ; Web Push : réel (nav
     paramètres, consentements (retrait), journal d'envoi, modules simulés, journal d'activité.
 44. **Label** : scan du lot vedette → label « Made in Bénin certifié » si les producteurs d'origine ont C ≥ 0,8 et
     que la chaîne est vérifiée (sinon la raison est indiquée).
+
+## Scénarios P7 (finition)
+
+45. **Hors ligne** : producteur → une parcelle ; couper le réseau (mode avion, ou DevTools → Network → Offline) →
+    déclarer une récolte → bandeau « Hors ligne · 1 saisie en attente » ; « Créer un lot » → « saisie enregistrée sur
+    le téléphone » ; rétablir le réseau → synchronisation automatique, la récolte et le lot apparaissent une seule fois.
+46. **USSD / SMS (SIMULÉ)** : producteur → « Téléphone basique » → `*123#` → 1 → parcelle → quantité → 1 ; onglet SMS :
+    `AIDE` puis `RECOLTE 1 180`. Les SMS de réponse sont aussi dans Administration → SMS simulés.
+47. **Saisie vocale** : fiche parcelle → « Dire la quantité » → « deux cent cinquante kilos » → 250 (Chrome / Android).
+    En fon ou yoruba (choix de langue), le haut-parleur des 10 écrans clés joue le message préenregistré (SIMULÉ).
+48. **Jumeau numérique** : admin ou auditeur → « Jumeau numérique » : camions en route (progression), flux par commune.
+49. **API partenaires** : admin → Administration → « Clés d'API des partenaires » → créer (copier la clé) →
+    `curl -H "X-Cle-Api: <clé>" http://localhost:8000/api/v1/partenaires/v1/lots` ; révoquer → 401.
+50. **Import / export** : « Import / export » → lots en CSV / Excel, parcelles en GeoJSON ; télécharger le modèle,
+    importer des récoltes (« Vérifier sans enregistrer », erreurs par ligne, tout ou rien).
+51. **Mes données** : Mon dossier → « Mes données personnelles » → télécharger (JSON) ; suppression du compte
+    (taper SUPPRIMER) : nom, téléphone, e-mail effacés, lots conservés sans donnée personnelle.
+52. **Exploitation** : http://localhost:8000/metriques (Prometheus) ; sauvegarde `bash scripts/sauvegarder.sh`,
+    restauration dans une base neuve `bash scripts/restaurer.sh sauvegardes/<fichier>.dump`.

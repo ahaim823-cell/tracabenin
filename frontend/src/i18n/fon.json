@@ -122,7 +122,10 @@
     "financeur": "Mɛ e nɔ ná akwɛ lɛ",
     "formation": "Nǔ kplɔ́n",
     "messagerie": "Wěma lɛ",
-    "litiges": "Hwɛ lɛ"
+    "litiges": "Hwɛ lɛ",
+    "telephone": "Telefɔ̀nu kpɛví",
+    "jumeau": "Kátí lɛ ɖò gbéjí",
+    "import_export": "Byɔ́ / Tɔ́n"
   },
   "scan": {
     "statut": {
@@ -164,5 +167,17 @@
     "zero_deforestation": "È ma gbà zun ǎ (sɔ́ 2020)",
     "passeport": "Pasɔpɔ̀ nǔ ɔ tɔn",
     "par_kg": "{{n}} kg CO₂e ɖò kilo ɖokpo mɛ"
+  },
+  "audio_ecran": {
+    "tableau": "Tablo towe ɖíe. Zín tuile ɖé bo hun.",
+    "parcelles": "Glezín towe lɛ ɖíe. Zín plus bo sɔ́ ɖevo ɖó.",
+    "parcelle": "Wlán nǔ e a ɖè lɛ ɖò fí : azǎn ɔ kpo kilo nabi kpo.",
+    "nouvelle_parcelle": "Zun lɛ́ glezín towe ɖé kpo telefɔ̀nu ɔ kpo.",
+    "lots": "Lot towe lɛ ɖíe. Lot ɖokpo ɖokpo ɖó kɔ́dù kpo QR kpo.",
+    "nouveau_lot": "Sɔ́ glezín ɔ kpo kilo nabi kpo, bo zín Bló.",
+    "lot": "Tan lot towe tɔn ɖíe.",
+    "notifications": "Wèn towe lɛ kpo avɔ́tɔ́ lɛ kpo ɖíe.",
+    "prix": "Akwɛ axi mɛ tɔn lɛ ɖíe.",
+    "formation": "Sɔ́ kplɔ́nnǔ ɖé. Ðótó, bo yí gbè nú kanbyɔ lɛ."
   }
 }

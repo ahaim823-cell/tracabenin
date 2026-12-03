@@ -1,0 +1,17 @@
+{
+  "name": "TraçaBénin — traçabilité agricole",
+  "short_name": "TraçaBénin",
+  "description": "Traçabilité de l'anacarde, de l'ananas, du soja, du karité et du cacao, de la parcelle à l'export.",
+  "lang": "fr",
+  "start_url": "/tableau",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdfaf3",
+  "theme_color": "#0b6b3a",
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icone.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

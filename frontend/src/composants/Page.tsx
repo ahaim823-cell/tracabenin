@@ -1,11 +1,22 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { BoutonEcouter } from "./BoutonEcouter";
+import { BoutonEcouter, type EcranAudio } from "./BoutonEcouter";
 import { Icone } from "./Icone";
 
-/** Gabarit de page mobile : en-tête avec titre lisible à voix haute, contenu centré (max 480 px). */
-export function Page({ titre, retour, children }: { titre: string; retour?: string; children: ReactNode }) {
+/** Gabarit de page mobile : en-tête avec titre lisible à voix haute, contenu centré (max 480 px). `ecran` relie la
+ * page à son message audio préenregistré (fon / yoruba) et à son message d'aide. */
+export function Page({
+  titre,
+  retour,
+  ecran,
+  children,
+}: {
+  titre: string;
+  retour?: string;
+  ecran?: EcranAudio;
+  children: ReactNode;
+}) {
   const { t } = useTranslation();
   const naviguer = useNavigate();
   return (
@@ -22,7 +33,7 @@ export function Page({ titre, retour, children }: { titre: string; retour?: stri
           </button>
         )}
         <h1 className="flex-1 text-2xl font-bold">{titre}</h1>
-        <BoutonEcouter texte={titre} />
+        <BoutonEcouter texte={titre} ecran={ecran} />
       </header>
       <main className="flex flex-1 flex-col gap-5 p-4">{children}</main>
     </div>

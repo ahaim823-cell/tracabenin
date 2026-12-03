@@ -7,7 +7,10 @@ import { useDonnees } from "../api/useDonnees";
 import { Alerte } from "../composants/Alerte";
 import { Bouton } from "../composants/Bouton";
 import { Carte } from "../composants/Carte";
+import { BoutonDicter } from "../composants/BoutonDicter";
 import { Champ, Liste } from "../composants/Champ";
+import { estEnLigne } from "../lib/etatReseau";
+import { ecrireOuMettreEnFile } from "../lib/horsLigne";
 import { messageErreur } from "../composants/messageErreur";
 import { NdviParcelle } from "../composants/Ia";
 import { EnvironnementParcelleBloc } from "../composants/Conformite";
@@ -94,8 +97,17 @@ export function ParcelleDetail() {
     e.preventDefault();
     void executer(
       async () => {
-        const r = await api<Recolte>("POST", `/parcelles/${id}/recoltes`, { date: dateRecolte, quantite_kg: Number(quantite) });
-        if (r.avertissements.length) setErreur(r.avertissements.join(" "));
+        // Hors ligne (P7) : la récolte part dans la file de synchronisation et sera envoyée à la reconnexion
+        // Canal fixé au moment de la saisie (le même corps est rejoué : la clé d'idempotence l'exige)
+        const hors = !estEnLigne();
+        const r = await ecrireOuMettreEnFile<Recolte>(
+          "POST",
+          `/parcelles/${id}/recoltes`,
+          { date: dateRecolte, quantite_kg: Number(quantite), canal: hors ? "hors_ligne" : "web" },
+          t("hors_ligne.libelle_recolte", { kg: quantite, parcelle: p?.nom ?? "" }),
+        );
+        if (r === null) setMessage(t("hors_ligne.saisie_en_file"));
+        else if (r.avertissements.length) setErreur(r.avertissements.join(" "));
       },
       () => {
         recoltes.recharger();
@@ -133,7 +145,7 @@ export function ParcelleDetail() {
 
   const p = parcelle.donnees;
   return (
-    <Page titre={p?.nom ?? t("parcelles.titre")} retour="/parcelles">
+    <Page titre={p?.nom ?? t("parcelles.titre")} retour="/parcelles" ecran="parcelle">
       <Etat chargement={parcelle.chargement && !p} erreur={parcelle.erreur}>
         {p && (
           <>
@@ -183,6 +195,7 @@ export function ParcelleDetail() {
         <form className="flex flex-col gap-3" onSubmit={declarerRecolte}>
           <Champ libelle={t("production.date")} type="date" value={dateRecolte} onChange={(e) => setDateRecolte(e.target.value)} required />
           <Champ libelle={t("production.quantite_kg")} type="number" min="0.1" step="0.1" inputMode="decimal" value={quantite} onChange={(e) => setQuantite(e.target.value)} required />
+          <BoutonDicter surQuantite={setQuantite} />
           <Bouton type="submit" icone="ajouter">
             {t("production.declarer_recolte")}
           </Bouton>

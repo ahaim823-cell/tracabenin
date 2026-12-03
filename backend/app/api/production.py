@@ -15,8 +15,9 @@ from app.db import obtenir_session
 from app.modeles import ActiviteCulturale, Intrant, Parcelle, Recolte
 from app.services import regles
 from app.services.acces import exiger_saisie_pour, exiger_visible, organisations_visibles
-from app.services.alertes import creer_alerte, verifier_rappels_pesticides
+from app.services.alertes import verifier_rappels_pesticides
 from app.services.journal import journaliser
+from app.services.recoltes import enregistrer_recolte
 
 routeur = APIRouter(tags=["Production"])
 
@@ -212,56 +213,9 @@ def declarer_recolte(
 ):
     p = _parcelle(session, ctx, parcelle_id)
     exiger_saisie_pour(session, ctx, p.organisation_id)
-    a = ActiviteCulturale(
-        parcelle_id=p.id,
-        type="recolte",
-        date=donnees.date,
-        details={"quantite_kg": donnees.quantite_kg},
-        canal=donnees.canal,
-        saisi_par=ctx.utilisateur.id,
+    r, avertissements = enregistrer_recolte(
+        session, p, ctx.utilisateur, donnees.date, donnees.quantite_kg, donnees.canal
     )
-    session.add(a)
-    session.flush()
-    # Rendement estimé (t/ha) = quantité (kg) / 1000 / superficie (ha)
-    rendement = round(donnees.quantite_kg / 1000 / p.superficie_ha, 4) if p.superficie_ha > 0 else None
-    r = Recolte(
-        parcelle_id=p.id,
-        activite_id=a.id,
-        date=donnees.date,
-        quantite_kg=donnees.quantite_kg,
-        rendement_estime=rendement,
-    )
-    session.add(r)
-    session.flush()
-    # Récolte avant la fin du délai d'un pesticide : acceptée mais signalée (sécurité sanitaire)
-    avertissements = []
-    traitements = session.execute(
-        select(Intrant, ActiviteCulturale)
-        .join(ActiviteCulturale, Intrant.activite_id == ActiviteCulturale.id)
-        .where(
-            ActiviteCulturale.parcelle_id == p.id,
-            Intrant.categorie == "pesticide",
-            Intrant.delai_avant_recolte_j.is_not(None),
-            ActiviteCulturale.date <= donnees.date,
-        )
-    ).all()
-    for i, act in traitements:
-        autorisee = regles.date_recolte_autorisee(act.date, i.delai_avant_recolte_j)
-        if donnees.date < autorisee:
-            message = (
-                f"Récolte le {donnees.date:%d/%m/%Y} avant la fin du délai de {i.nom} ({autorisee:%d/%m/%Y})"
-            )
-            avertissements.append(message)
-            creer_alerte(
-                session,
-                "recolte_avant_delai",
-                f"Parcelle {p.nom} : {message}",
-                organisation_id=p.organisation_id,
-                objet_type="recolte",
-                objet_id=r.id,
-                gravite="haute",
-                cle=f"recolte_avant_delai:{r.id}:{i.id}",
-            )
     journaliser(
         session,
         "recolte_declaree",

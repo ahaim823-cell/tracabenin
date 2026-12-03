@@ -14,6 +14,8 @@ import { DiffusionDetail, Diffusions, Evenements, FilMessages, Forum, Messagerie
 import { AgentTerrain, Formation, ModuleFormation } from "./pages/Formation";
 import { Gouvernance, LitigeDetail, Litiges } from "./pages/Litiges";
 import { Pilotage } from "./pages/Pilotage";
+import { ImportExport, Jumeau, MesDonnees, TelephoneBasique } from "./pages/Finition";
+import { BandeauHorsLigne } from "./composants/HorsLigne";
 import { ContratDetail, Contrats } from "./pages/Contrats";
 import { EspaceFinanceur, Financement, Prix, SimulateurValeur } from "./pages/Finance";
 import { Connexion } from "./pages/Connexion";
@@ -88,6 +90,11 @@ const ECRANS: [string, () => ReactNode][] = [
   ["/litiges", () => <Litiges />],
   ["/litiges/:id", () => <LitigeDetail />],
   ["/gouvernance", () => <Gouvernance />],
+  // P7 Finition
+  ["/telephone", () => <TelephoneBasique />],
+  ["/jumeau", () => <Jumeau />],
+  ["/import-export", () => <ImportExport />],
+  ["/mes-donnees", () => <MesDonnees />],
 ];
 
 /** Route protégée : redirige vers la connexion si aucune session n'est ouverte. */
@@ -102,7 +109,9 @@ function Protege({ children, roles }: { children: ReactNode; roles?: string[] })
 
 export function App() {
   return (
-    <Routes>
+    <>
+      <BandeauHorsLigne />
+      <Routes>
       <Route path="/" element={<Accueil />} />
       <Route path="/connexion" element={<Connexion />} />
       <Route path="/inscription" element={<Inscription />} />
@@ -133,6 +142,7 @@ export function App() {
         <Route key={chemin} path={chemin} element={<Protege>{ecran()}</Protege>} />
       ))}
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </>
   );
 }

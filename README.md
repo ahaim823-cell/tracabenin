@@ -1,9 +1,13 @@
 # TraçaBénin
 
-Plateforme de traçabilité agricole (blockchain + IA) pour l'**anacarde**, l'**ananas**, le **soja** et le **karité** au Bénin, de la parcelle à l'export.
+Plateforme de traçabilité agricole (blockchain + IA) pour l'**anacarde**, l'**ananas**, le **soja** et le **karité** (et le cacao, ajouté par configuration) au Bénin, de la parcelle à l'export.
 
-> État : phases **P0 Fondations**, **P1 Cœur métier** et **P2 Blockchain** livrées (acteurs, KYC, DID, parcelles PostGIS, production, lots et QR, chaîne d'événements chaînés, transferts signés, transports simulés, alertes, données de démonstration). Voir [PROGRESS.md](PROGRESS.md) et [PLAN.md](PLAN.md).
-> Tout ce qui est **SIMULÉ** (SMS, mobile money, satellite…) est listé honnêtement dans PROGRESS.md et dans la console d'administration.
+> État : **toutes les phases P0 → P7 sont livrées** — identités et KYC, parcelles PostGIS, production, lots et QR,
+> chaîne d'événements chaînés et ancrés sur la blockchain, vérificateur public, IA (qualité par photo, fraudes,
+> prévisions, chatbot), conformité et passeport UE, place de marché et séquestre, pilotage et notifications,
+> formation, gouvernance, PWA hors ligne, USSD, voix, API partenaires, jumeau numérique. Voir [PROGRESS.md](PROGRESS.md).
+> Tout ce qui est **SIMULÉ** ou **DÉMO** (SMS, mobile money, satellite, USSD opérateur…) est listé honnêtement dans
+> PROGRESS.md et dans la console d'administration (« Modules simulés »).
 
 ## Démarrer en 3 commandes (Docker)
 
@@ -21,7 +25,7 @@ docker compose up --build
 
 **Premier compte administrateur** : le numéro `ADMIN_TELEPHONE` du `.env` (par défaut `+22990000000`). Sur l'écran de connexion, saisissez-le : en mode démo le code OTP reçu par « SMS » est **affiché à l'écran** (SMS SIMULÉ).
 
-Avec `SEED_ON_START=true` (valeur de `.env.example`), les données de démonstration sont chargées au démarrage : 200 producteurs, 400 parcelles, le lot vedette Savalou → Cotonou. Comptes et scénarios : [docs/DEMO.md](docs/DEMO.md).
+Avec `SEED_ON_START=true` (valeur de `.env.example`), les données de démonstration sont chargées au démarrage : 200 producteurs, 400 parcelles, ≈ 1 000 lots, 34 fraudes injectées, le lot vedette Savalou → Cotonou (≈ 10 min sur une petite machine). **Script de démo de 5 minutes**, comptes et scénarios : [docs/DEMO.md](docs/DEMO.md).
 
 Pour la production : remplacez `JWT_SECRET`, `POSTGRES_PASSWORD` et définissez `CHIFFREMENT_CLE` (voir `.env.example`).
 
@@ -35,7 +39,7 @@ cd backend
 uv sync --python 3.11
 uv run alembic upgrade head
 uv run python -m app.scripts.initialiser
-uv run python -m app.scripts.seed        # données de démonstration (≈ 3 min, idempotent)
+uv run python -m app.scripts.seed        # données de démonstration (≈ 10 min, idempotent)
 uv run uvicorn app.main:app --reload --port 8000
 
 # Frontend (autre terminal) : http://localhost:5173, /api est relayé vers le port 8000
@@ -61,6 +65,19 @@ npm run deployer:amoy                 # adresses écrites dans blockchain/deploi
 
 Puis, dans `.env` : `BLOCKCHAIN_NETWORK=amoy`, `BLOCKCHAIN_RPC_URL=<URL Amoy>`, `BLOCKCHAIN_PRIVATE_KEY=<même clé>`. Ne jamais commiter de clé.
 
+## Exploitation
+
+| Besoin | Commande / adresse |
+|---|---|
+| Métriques Prometheus | http://localhost:8000/metriques (jeton facultatif `METRIQUES_JETON`) |
+| Logs | JSON sur la sortie standard (`docker compose logs backend`) |
+| Sauvegarde | `bash scripts/sauvegarder.sh` → `sauvegardes/tracabenin-<date>.dump` |
+| Restauration (base neuve) | `bash scripts/restaurer.sh sauvegardes/<fichier>.dump tracabenin_restauree` |
+| Vérifier une sauvegarde | `cd backend && uv run python -m app.scripts.sauvegarde verifier <fichier>.dump` |
+| API partenaires | clé créée dans Administration → « Clés d'API des partenaires » ; en-tête `X-Cle-Api` ; voir `/docs` |
+| Mesure de la détection de fraudes | `cd backend && uv run python -m app.scripts.evaluer_detection` |
+| TLS en production | reverse proxy (exemple Caddy) : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#tls-en-production-a171) |
+
 ## Tests et qualité
 
 ```bash
@@ -71,7 +88,7 @@ bash scripts/tout_tester.sh --sans-e2e # sans le navigateur
 - `backend/tests/unit` : formules de [docs/FORMULES.md](docs/FORMULES.md) vérifiées par des valeurs calculées à la main.
 - `backend/tests/integration` : API contre une vraie base PostgreSQL + PostGIS (base `tracabenin_test`, recréée à chaque lancement).
 - `frontend/src/tests` : Vitest (composants, traductions, parcours de connexion).
-- `frontend/e2e` : Playwright sur écran mobile, contre l'API réelle.
+- `frontend/e2e` : Playwright sur écran mobile, contre l'API réelle, sur le **build de production** (`vite preview`, port 4173, lancé automatiquement) ; `docs/DEMO.md` y est rejoué de bout en bout (`p7-demo.spec.ts`).
 - `blockchain/test` : tests Hardhat des contrats, couverture des lignes ≥ 90 % exigée (`npm run couverture`).
 
 ## Documentation
@@ -79,6 +96,7 @@ bash scripts/tout_tester.sh --sans-e2e # sans le navigateur
 - [SPEC.md](SPEC.md) : entités, API, règles métier, rôles, critères d'acceptation
 - [PLAN.md](PLAN.md) : phases P0 → P7
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) : architecture technique
-- [docs/FORMULES.md](docs/FORMULES.md) : formules et paramètres
-- [docs/DEMO.md](docs/DEMO.md) : comptes de démonstration et scénarios
+- [docs/FORMULES.md](docs/FORMULES.md) : formules, seuils justifiés, facteurs d'émission sourcés
+- [docs/MODELES.md](docs/MODELES.md) : modèles d'IA (données, métriques, limites)
+- [docs/DEMO.md](docs/DEMO.md) : script de démo de 5 minutes, comptes et scénarios
 - [PROGRESS.md](PROGRESS.md) : avancement, éléments simulés, décisions, problèmes connus

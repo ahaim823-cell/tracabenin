@@ -80,7 +80,7 @@ export function Formation() {
   const [erreur, setErreur] = useState<string | null>(null);
   const liste = Array.isArray(modules.donnees) ? modules.donnees : [];
   return (
-    <Page titre={t("formation.titre")} retour="/tableau">
+    <Page titre={t("formation.titre")} retour="/tableau" ecran="formation">
       <div className="flex flex-wrap gap-4">
         <Link to="/forum" className="font-semibold text-foret underline">
           {t("formation.forum")}

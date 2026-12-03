@@ -105,7 +105,7 @@ export function NouvelleParcelle() {
   }
 
   return (
-    <Page titre={t("parcelles.nouvelle")} retour="/parcelles">
+    <Page titre={t("parcelles.nouvelle")} retour="/parcelles" ecran="nouvelle_parcelle">
       <Etat chargement={exploitations.chargement} erreur={exploitations.erreur}>
         {exploitations.donnees?.length === 0 ? (
           <Bouton icone="ajouter" onClick={creerExploitation}>

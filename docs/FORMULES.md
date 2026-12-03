@@ -400,3 +400,42 @@ moins 4 bonnes réponses sur 5. Une seule attestation par module et par personne
 Chiffrement RFC 8291 (aes128gcm) : ECDH P-256 entre une clé éphémère du serveur et la clé du navigateur, HKDF-SHA-256
 avec le secret d'authentification, AES-128-GCM, un seul enregistrement de 4 096 octets ; authentification VAPID
 (RFC 8292, JWT ES256 valable 12 h). Implémentation vérifiée sur le vecteur de test de l'annexe A de la RFC 8291.
+
+## Finition (P7)
+
+### Récapitulatif des seuils et de leur justification
+Tous sont des **paramètres** (console d'administration) : valeurs de démonstration à calibrer sur données réelles.
+
+| Seuil | Valeur | Justification |
+|---|---|---|
+| Anomalie de rendement \|z\| | 3 | Règle des 3 σ : sous hypothèse normale, 0,27 % des déclarations honnêtes dépassent ce seuil (≈ 1 faux positif pour 370 récoltes) ; une récolte × 5 donne z ≫ 3. |
+| Bilan matière p_f, τ | par filière | voir le tableau des valeurs initiales (pertes post-récolte typiques par filière). |
+| Déviation d'itinéraire D | 5 km | Supérieur à l'imprécision GPS (≈ 10-30 m) et aux contournements locaux (piste, marché) ; un détour de 15 km est un écart réel. |
+| Chevauchement de parcelles | 5 % | Tolère l'imprécision d'un relevé GPS de téléphone (± 5-10 m sur le contour d'une parcelle de 1 ha ≈ 2-4 %). |
+| Chaîne du froid (ananas) | 12 °C pendant 30 min | Ananas frais : conservation recommandée vers 7-12 °C ; une courte excursion (porte ouverte) est tolérée. |
+| Doublon de producteur | similarité ≥ 0,85 et (téléphone ou < 100 m) | Les variantes d'écriture (ordre, casse, lettre doublée) dépassent 0,85 ; la 2ᵉ condition évite d'accuser deux homonymes. |
+| Doublon de lot | quantité ± 1 %, < 48 h | Deux lots honnêtes d'une même parcelle sont livrés à des jours d'écart et avec des quantités différentes. |
+| Label « Made in Bénin certifié » | C ≥ 0,8 | Score « bon » sur toutes les composantes (documents, traçabilité, qualité, environnement, livraisons). |
+
+### Synchronisation hors ligne : idempotence (A3.6)
+Pour une clé k : la 1ʳᵉ requête (utilisateur u, chemin c, corps b) est exécutée ; la réponse r est mémorisée si
+2xx. Toute requête ultérieure (k, u, c, b) renvoie r sans effet ; (k, u', …) ou (k, u, c', …) → 409 ;
+(k, u, c, b') avec SHA-256(b') ≠ SHA-256(b) → 422. Un échec n'est pas mémorisé (la clé est libérée).
+Conséquence : rejouer n fois la file produit exactement les mêmes objets qu'un seul envoi (testé).
+
+### Quantité dictée (A3.7, `lib/nombresVocaux.ts`)
+Chiffres : espaces de milliers et virgule décimale (« 1 250,5 » → 1250,5). Lettres : cumul des unités et dizaines,
+« cent » multiplie le groupe courant (deux cent = 200), « mille » multiplie et clôt le groupe (trois mille deux
+cents = 3 200), « quatre-vingt » = 80, « et » ignoré ; « tonne(s) » × 1 000. Testé dans `src/tests/p7.test.tsx`.
+
+### Jumeau numérique (A19.8)
+Progression d'un transport : `ST_LineLocatePoint(itinéraire prévu, dernière position GPS)` ∈ [0, 1]. Animation :
+position estimée au temps t = point de l'itinéraire à la fraction min(progression + 0,0015 · t, 0,99)
+(interpolation linéaire par segment) — **SIMULÉE**, affichée distinctement de la dernière position GPS réelle.
+Flux : Σ kg des lots par (commune d'origine des parcelles → magasin ou étape courante).
+
+### Seed final (SPEC §7)
+Campagne 2025 : une récolte par parcelle (rendements de la filière), 1 lot (50 %) ou 2 lots (≈ 60 % / 38 % de
+98 % de la récolte, livrés à 5-15 jours d'écart). Transports en cours : lots stockés dont l'attente depuis le
+stockage reste < 50 % du délai maximal de la filière (sinon l'alerte de délai serait légitime).
+Résultat (base de démonstration) : 1 003 lots, 34 fraudes injectées détectées sur 34, 0 faux positif.

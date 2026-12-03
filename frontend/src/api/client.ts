@@ -1,4 +1,5 @@
 // Client HTTP minimal pour l'API TraçaBénin : jetons en localStorage, renouvellement automatique.
+import { ENTETE_CACHE, signalerReseau } from "../lib/etatReseau";
 
 const PREFIXE = "/api/v1";
 const CLE_JETONS = "tracabenin.jetons";
@@ -52,16 +53,32 @@ export function ecrireJetons(jetons: Jetons | null) {
   else localStorage.removeItem(CLE_JETONS);
 }
 
-async function envoyer(methode: string, chemin: string, corps?: unknown, jeton?: string): Promise<Response> {
+/** Options d'une écriture : clé d'idempotence (synchronisation hors ligne sans doublon, P7). */
+export interface OptionsRequete {
+  idempotence?: string;
+}
+
+async function envoyer(
+  methode: string,
+  chemin: string,
+  corps?: unknown,
+  jeton?: string,
+  options: OptionsRequete = {},
+): Promise<Response> {
   const entetes: Record<string, string> = { "Content-Type": "application/json" };
   if (jeton) entetes.Authorization = `Bearer ${jeton}`;
+  if (options.idempotence) entetes["Idempotency-Key"] = options.idempotence;
   try {
-    return await fetch(PREFIXE + chemin, {
+    const r = await fetch(PREFIXE + chemin, {
       method: methode,
       headers: entetes,
       body: corps === undefined ? undefined : JSON.stringify(corps),
     });
+    // Réponse du serveur : en ligne ; copie servie par le service worker : hors ligne (P7)
+    signalerReseau(!r.headers?.get?.(ENTETE_CACHE));
+    return r;
   } catch {
+    signalerReseau(false);
     throw new ErreurApi(0, "reseau", "Pas de connexion au serveur");
   }
 }
@@ -95,10 +112,10 @@ async function renouveler(): Promise<boolean> {
   return renouvellement;
 }
 
-export async function api<T>(methode: string, chemin: string, corps?: unknown): Promise<T> {
-  let r = await envoyer(methode, chemin, corps, lireJetons()?.jeton_acces);
+export async function api<T>(methode: string, chemin: string, corps?: unknown, options: OptionsRequete = {}): Promise<T> {
+  let r = await envoyer(methode, chemin, corps, lireJetons()?.jeton_acces, options);
   if (r.status === 401 && lireJetons() && (await renouveler())) {
-    r = await envoyer(methode, chemin, corps, lireJetons()?.jeton_acces);
+    r = await envoyer(methode, chemin, corps, lireJetons()?.jeton_acces, options);
   }
   return lireReponse<T>(r);
 }

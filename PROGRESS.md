@@ -646,6 +646,20 @@ les tests. Références : **DESIGN.md** (critique des captures « avant », toke
   (garde-fou Tailwind) ; nom de la marque dans le titre principal (lecteurs d'écran) ; un import impossible de la
   scène hors ligne faisait planter l'accueil → repli 2D.
 
+### Relance complète de toutes les suites après la refonte (04/12/2026)
+| Suite | Résultat |
+|---|---|
+| pytest (backend) | **361/361** : 343 au premier passage ; les 18 tests blockchain en erreur (nœud Hardhat de test non démarré en 90 s, machine saturée par Vitest en parallèle) passent à la relance (19/19 sur leurs fichiers) |
+| Hardhat (contrats) | **19/19** |
+| Vitest | **67/67** (lancé seul ; 11 dépassements de délai quand il tournait en même temps que pytest) |
+| Playwright | **20/20** : 16 dans la suite complète ; 3 parcours instables sous charge (P0 administration, P1 parcours du lot, P2 scan) passent à la relance, le 4ᵉ (P2 série) n'avait pas été lancé |
+| ESLint, ruff, TypeScript | propres |
+
+- Correction : `tsconfig.node.json` déclare désormais les types du navigateur (`DOM`) pour les tests e2e, qui
+  appellent `navigator.serviceWorker` et `caches` dans le navigateur (erreur `tsc -b` ; aucun test modifié).
+- Leçon : sur cette machine, lancer les suites **une par une** ; en parallèle, les délais d'attente sont dépassés.
+- La base de démonstration a été recréée après les tests (seed + évaluation de la détection : 34/34 fraudes, 0 faux positif) ; lot vedette TB-ACJ-2026-2CKNV9, label vrai (C min 0,91, chaîne vérifiée).
+
 ### Écarts et limites de la refonte (honnêtes)
 - **Lighthouse performance 60-67 sur l'application (objectif ≥ 90 non atteint)**, accessibilité 100 : mesures sur une
   machine à l'indice ≈ 100 (Lighthouse non fiable sous ≈ 300) ; LCP 0,8 s ; voir PERF.md. À remesurer sur un poste normal.

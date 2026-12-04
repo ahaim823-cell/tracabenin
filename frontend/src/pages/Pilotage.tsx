@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, apiBinaire } from "../api/client";
@@ -8,6 +9,7 @@ import { Bouton } from "../composants/Bouton";
 import { Carte } from "../composants/Carte";
 import { Liste } from "../composants/Champ";
 import { messageErreur } from "../composants/messageErreur";
+import { MentionDemo } from "../composants/Design";
 import { Page } from "../composants/Page";
 import { Etat, Pastille, Section, nombre, ouvrirBlob } from "../composants/Ui";
 
@@ -65,6 +67,17 @@ function texte(v: Valeur): string {
   return String(v);
 }
 
+/** Libellé lisible d'une clé technique : traduction si elle existe, sinon « bilan_matiere » → « Bilan matiere ». */
+function libelle(t: TFunction, cle: string): string {
+  const brut = cle.replaceAll("_", " ");
+  return t(`pilotage.cles.${cle}`, { defaultValue: t(`filiere.${cle}`, { defaultValue: brut.charAt(0).toUpperCase() + brut.slice(1) }) });
+}
+
+/** Valeur de cellule : les codes de filière et de type d'anomalie sont traduits. */
+function cellule(t: TFunction, v: Valeur): string {
+  return typeof v === "string" && /^[a-z_]+$/.test(v) ? libelle(t, v) : texte(v);
+}
+
 /** Bloc d'indicateur générique : tableau pour une liste d'objets, paires clé/valeur pour un objet. */
 function Indicateur({ nom, valeur }: { nom: string; valeur: Valeur }) {
   const { t } = useTranslation();
@@ -79,18 +92,18 @@ function Indicateur({ nom, valeur }: { nom: string; valeur: Valeur }) {
           <thead>
             <tr>
               {colonnes.map((c) => (
-                <th key={c} className="p-1 font-semibold">
-                  {c.replaceAll("_", " ")}
+                <th key={c} className="border-b border-trait p-2 text-xs font-bold tracking-wide text-encre-doux uppercase">
+                  {libelle(t, c)}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
             {lignes.slice(0, 15).map((l, i) => (
-              <tr key={i} className="border-t border-encre/10">
+              <tr key={i} className="border-t border-trait/70 odd:bg-encre/[0.025]">
                 {colonnes.map((c) => (
-                  <td key={c} className="p-1">
-                    {texte(l[c])}
+                  <td key={c} className="p-2 tabular-nums">
+                    {cellule(t, l[c])}
                   </td>
                 ))}
               </tr>
@@ -108,16 +121,16 @@ function Indicateur({ nom, valeur }: { nom: string; valeur: Valeur }) {
           .filter(([k]) => k !== "dernieres" && k !== "simule")
           .map(([k, v]) => (
             <div key={k} className="contents">
-              <dt className="text-encre/70">{k.replaceAll("_", " ")}</dt>
-              <dd className="font-semibold">{texte(v)}</dd>
+              <dt className="text-encre-doux">{libelle(t, k)}</dt>
+              <dd className="font-bold tabular-nums">{texte(v)}</dd>
             </div>
           ))}
       </dl>
     );
   } else contenu = <p className="text-xl font-bold">{texte(valeur)}</p>;
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-sm" data-testid={`indicateur-${nom}`}>
-      <h3 className="mb-2 flex items-center gap-2 font-bold">
+    <section className="surface p-4 sm:p-5" data-testid={`indicateur-${nom}`}>
+      <h3 className="titre mb-3 flex items-center gap-2 text-lg">
         {titre}
         {valeur && typeof valeur === "object" && !Array.isArray(valeur) && valeur.simule === true && <BadgeSimule texte="SIMULÉ" />}
       </h3>
@@ -304,7 +317,8 @@ export function Pilotage() {
   const d = useDonnees<TableauBord>(chemin);
   const tb = d.donnees && d.donnees.indicateurs ? d.donnees : undefined;
   return (
-    <Page titre={t("pilotage.titre")} retour="/tableau">
+    <Page titre={t("pilotage.titre")} retour="/tableau" large>
+      <div className="flex flex-wrap items-center gap-3">
       <nav className="flex flex-wrap gap-2" aria-label={t("pilotage.titre")}>
         {tableaux.map((x) => (
           <button
@@ -312,17 +326,21 @@ export function Pilotage() {
             type="button"
             aria-pressed={x === choisi}
             onClick={() => setParams({ tableau: x })}
-            className={`min-h-12 rounded-full px-4 font-semibold ${x === choisi ? "bg-foret text-white" : "bg-white text-foret"}`}
+            className={`min-h-11 rounded-full border px-4 font-bold transition-colors ${x === choisi ? "border-foret bg-foret text-white" : "border-trait bg-carte text-encre hover:border-foret/50"}`}
           >
             {t(`pilotage.tableaux.${x}`)}
           </button>
         ))}
         {dispo.donnees?.tableaux?.includes("financeur") && (
-          <Link to="/financeur" className="min-h-12 rounded-full bg-white px-4 py-3 font-semibold text-foret">
+          <Link to="/financeur" className="inline-flex min-h-11 items-center rounded-full border border-trait bg-carte px-4 font-bold text-encre">
             {t("pilotage.tableaux.financeur")}
           </Link>
         )}
       </nav>
+      <span className="sm:ml-auto">
+        <MentionDemo />
+      </span>
+      </div>
       <Etat chargement={(dispo.chargement && !dispo.donnees) || (d.chargement && !tb)} erreur={dispo.erreur ?? d.erreur}>
         {tb && (
           <>
@@ -331,7 +349,7 @@ export function Pilotage() {
               {tb.note && <p className="mt-2 text-sm text-encre/70">{tb.note}</p>}
             </Section>
             {tb.gamification && <BadgesBloc g={tb.gamification} />}
-            <div className="flex flex-col gap-3">
+            <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
               {Object.entries(tb.indicateurs)
                 .filter(([k]) => k !== "carte_production")
                 .map(([k, v]) => (
@@ -342,8 +360,10 @@ export function Pilotage() {
           </>
         )}
       </Etat>
-      <CarteThermique />
-      <Comparaisons />
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+        <CarteThermique />
+        <Comparaisons />
+      </div>
     </Page>
   );
 }

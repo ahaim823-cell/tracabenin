@@ -100,3 +100,5 @@ bash scripts/tout_tester.sh --sans-e2e # sans le navigateur
 - [docs/MODELES.md](docs/MODELES.md) : modèles d'IA (données, métriques, limites)
 - [docs/DEMO.md](docs/DEMO.md) : script de démo de 5 minutes, comptes et scénarios
 - [PROGRESS.md](PROGRESS.md) : avancement, éléments simulés, décisions, problèmes connus
+- [DESIGN.md](DESIGN.md), [NOTES.md](NOTES.md), [PERF.md](PERF.md) : identité visuelle, arbitrages et mesures de la refonte
+- Captures : `node frontend/scripts/captures.mjs apres` (pages principales en 360 et 1440 px, `captures/`)

@@ -40,7 +40,9 @@
     "valider": "Valider",
     "code_simule": "SMS SIMULÉ (démo) : votre code est",
     "changer_numero": "Changer de numéro",
-    "essais_restants": "Essais restants : {{n}}"
+    "essais_restants": "Essais restants : {{n}}",
+    "bienvenue": "Bienvenue sur TraçaBénin",
+    "explication": "Pas de mot de passe : un code arrive par SMS sur votre téléphone."
   },
   "inscription": {
     "titre": "Créer un compte",
@@ -1137,6 +1139,29 @@
       "conformite": "Conformité",
       "fraude": "Détection de fraude",
       "statistiques": "Statistiques"
+    },
+    "cles": {
+      "filiere": "Filière",
+      "kg": "Kilogrammes",
+      "commune": "Commune",
+      "type": "Type",
+      "ouverte": "Ouvertes",
+      "bilan_matiere": "Bilan matière",
+      "doublon_lot": "Lot en double",
+      "doublon_producteur": "Producteur en double",
+      "itineraire": "Itinéraire dévié",
+      "rendement": "Rendement anormal",
+      "delai": "Délai dépassé",
+      "non_conformites": "Non-conformités",
+      "certifications_valides": "Certifications valides",
+      "producteurs": "Producteurs",
+      "parcelles": "Parcelles",
+      "superficie_ha": "Superficie (ha)",
+      "lots": "Lots",
+      "lots_exportes": "Lots exportés",
+      "nombre": "Nombre",
+      "statut": "Statut",
+      "en_cours": "En cours"
     }
   },
   "messagerie": {
@@ -1514,7 +1539,8 @@
     "tous_modules": "Tous les modules",
     "en_un_coup_oeil": "En un coup d'œil",
     "lots_suivis": "lots suivis",
-    "notifs_non_lues": "notifications non lues"
+    "notifs_non_lues": "notifications non lues",
+    "autres_preuves": "Voir les {{n}} preuves précédentes"
   },
   "vitrine": {
     "surtitre": "Traçabilité agricole · Bénin",

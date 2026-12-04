@@ -70,7 +70,7 @@ Volume (seed final P7) : 200 producteurs (+ 5 doublons injectés), 12 coopérati
 
 ## Scénarios P3 (IA)
 
-Lot vedette du seed actuel : **TB-ACJ-2026-YYM58W** (le code change si la base est recréée ; il est toujours dans le paramètre `lot_vedette`).
+Lot vedette du seed actuel : **TB-ACJ-2026-2CKNV9** (le code change si la base est recréée ; il est toujours dans le paramètre `lot_vedette`).
 Le seed contient **34 fraudes injectées** connues (FICTIVES) pour mesurer la détection.
 
 11. **Grade par photo** : se connecter en agent de terrain (+22997000003) → « Analyse qualité » → filière anacarde → photo d'une amande (ex. `backend/tests/donnees/amande_240.png`) → saisir l'humidité (ou la laisser estimer, [DÉMO]) → grade A/B/C, défauts, probabilités. Choisir un lot : son grade est mis à jour et un événement « inspection » est chaîné.

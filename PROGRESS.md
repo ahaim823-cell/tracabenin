@@ -12,6 +12,7 @@
 - [x] P5 Valeur économique (02/12/2026) — voir le détail ci-dessous
 - [x] P6 Pilotage (02/12/2026) — voir le détail ci-dessous
 - [x] P7 Finition et démo (03/12/2026) — voir le détail ci-dessous
+- [x] Refonte visuelle premium et vitrine 3D (04/12/2026) — voir le détail ci-dessous, DESIGN.md, PERF.md, NOTES.md
 
 ## P0 Fondations : fait
 - Backend FastAPI (Python 3.11) : configuration `.env`, logs JSON, erreurs uniformes `{code, message, details}`, `/api/v1/sante` (vérifie PostGIS), OpenAPI sur `/docs`.
@@ -610,6 +611,52 @@ formation), formules pures `formules/kpi.py` et `formules/gamification.py`, rout
 - **Bundle** : 809 Ko non compressés en un seul fichier (243 Ko gzip, sous le seuil) ; découpage par écran possible.
 - **Transports en route du seed** : ils restent « en cours » ; si la démo a lieu plusieurs semaines après le seed,
   la règle de retard de transport (P6) les signalera à juste titre : relancer le seed la veille.
+
+## Refonte visuelle et vitrine 3D (04/12/2026)
+Demande : un rendu premium et mémorable, une vitrine 3D immersive, sans casser les fonctionnalités, le hors ligne ni
+les tests. Références : **DESIGN.md** (critique des captures « avant », tokens, composants, scène), **NOTES.md**
+(arbitrages performance / hors ligne), **PERF.md** (mesures), captures `captures/avant` et `captures/apres`.
+
+### Fait
+- **Identité** : logo (feuille dont la nervure devient un maillon), palette en tokens (vert forêt, ocre, crème, gris
+  chauds, succès), mode clair et sombre (préférence du système ou bouton, mémorisé), polices auto-hébergées Fraunces
+  (titres) et Atkinson Hyperlegible (texte, conçue pour la lisibilité), motifs inspirés des tissages, icônes SVG
+  métier (graine, bateau, laboratoire, certificat, cadenas, sceau…), icônes PWA régénérées.
+- **Composants** : boutons (primaire, secondaire, fantôme, danger, chargement, désactivé lisible), champs, alertes,
+  squelettes de chargement, anneau du score de conformité, badges de grade et de statut, frise du parcours, états
+  vides illustrés, puces, onglets, progression, indicateurs, mention « Données de démonstration ».
+- **Mise en page** : navigation latérale sur ordinateur, barre d'onglets basse sur mobile, en-tête léger ; tableau
+  de bord par sections ; pilotage en grille deux colonnes avec libellés lisibles et mention démo.
+- **Page de scan** : verdict + preuve (empreinte raccourcie, bouton « Vérifier la preuve »), produit, origine, grade,
+  conformité, carbone lisibles en 5 s ; frise scellée ; nuance « la blockchain garantit que l'historique n'a pas été
+  modifié, pas que chaque saisie était exacte » ; preuves anciennes repliées.
+- **Cartes** : fond stylisé du Bénin sous les tuiles (lisible hors ligne).
+- **Vitrine** : récit en 4 temps au défilement (problème, fil de confiance, filières et scan, appel à l'action),
+  chiffres lus en base (`/public/statistiques`) avec « Données de démonstration », scène 3D OGL procédurale (carte en
+  points avec relief, lieux de production, fil de confiance, 4 blocs scellés à motif textile) chargée en différé
+  selon les capacités de l'appareil, repli 2D SVG animé, bouton « Désactiver les animations 3D ».
+- **Budget** : écrans chargés à la demande + précache (`precache.json`) : premier chargement 180-216 Ko (contre
+  ≈ 270 Ko avant), vitrine 18,7 Ko hors cache hors ligne.
+
+### Tests de la refonte
+- Vitest 67/67 ; nouveau parcours Playwright `refonte-vitrine.spec.ts` (3D différée et désactivable, mouvement
+  réduit → 2D + chiffres + mention démo, hors ligne → rechargement depuis le cache et repli 2D).
+- pytest : nouveau test `test_statistiques_publiques_de_la_vitrine` (chiffres lus en base, drapeau démo).
+- Corrections dues aux tests (le code a été corrigé, pas les tests) : couleur littérale des filières sur l'accueil
+  (garde-fou Tailwind) ; nom de la marque dans le titre principal (lecteurs d'écran) ; un import impossible de la
+  scène hors ligne faisait planter l'accueil → repli 2D.
+
+### Écarts et limites de la refonte (honnêtes)
+- **Lighthouse performance 60-67 sur l'application (objectif ≥ 90 non atteint)**, accessibilité 100 : mesures sur une
+  machine à l'indice ≈ 100 (Lighthouse non fiable sous ≈ 300) ; LCP 0,8 s ; voir PERF.md. À remesurer sur un poste normal.
+- 3D : 56,9 i/s sur GPU intégré Intel UHD 620 ; **non mesurée sur un vrai téléphone** ; rendu logiciel 6 i/s
+  (qualité basse automatique).
+- Toutes les pages n'ont pas été redessinées une par une : elles héritent des tokens, composants et gabarits ; les
+  plus importantes (accueil, scan, tableau de bord, pilotage, connexion) l'ont été.
+- Vue 3D inclinable de la carte des parcelles (option) non faite ; inclinaison du téléphone seulement sans demande
+  d'autorisation (Android).
+- Les parcours de bout en bout modifient la base de démonstration (récoltes sur le compte de Koffi) : son score peut
+  passer sous 0,8 et le label disparaître ; **relancer le seed avant une démo** (déjà noté en P7).
 
 ## Éléments SIMULÉS (à lister honnêtement)
 Livrés :

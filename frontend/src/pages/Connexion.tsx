@@ -7,6 +7,7 @@ import { Alerte, BadgeSimule } from "../composants/Alerte";
 import { Bouton } from "../composants/Bouton";
 import { Champ } from "../composants/Champ";
 import { messageErreur } from "../composants/messageErreur";
+import { SymboleLogo } from "../composants/Logo";
 import { Page } from "../composants/Page";
 
 interface ReponseOtp {
@@ -61,6 +62,16 @@ export function Connexion() {
 
   return (
     <Page titre={t("connexion.titre")} retour="/">
+      <div className="surface relative overflow-hidden p-5">
+        <div aria-hidden="true" className="motif-textile pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-50 [mask-image:linear-gradient(to_left,black,transparent)]" />
+        <div className="relative flex items-center gap-4">
+          <SymboleLogo taille={52} />
+          <div>
+            <p className="titre text-xl text-encre">{t("connexion.bienvenue")}</p>
+            <p className="text-encre-doux">{t("connexion.explication")}</p>
+          </div>
+        </div>
+      </div>
       {erreur && <Alerte ton="erreur">{erreur}</Alerte>}
       {!otp ? (
         <form onSubmit={demanderCode} className="flex flex-col gap-5">

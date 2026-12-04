@@ -278,8 +278,12 @@ export function Scan() {
                   <Section titre={t("scan.blockchain")} icone="cadenas" testid="ancrages-publics">
                     <p className="mb-3 rounded-xl bg-ocre/8 p-3 text-sm text-encre">{t("refonte.nuance_blockchain")}</p>
                     {f.verification.ancrages.length === 0 && <p>{t("scan.aucun_ancrage")}</p>}
-                    <ul className="flex flex-col gap-2 text-sm">
-                      {f.verification.ancrages.map((a) => (
+                    {(() => {
+                      // Les 3 dernières preuves visibles, les autres repliées (la liste complète reste accessible)
+                      const liste = f.verification.ancrages;
+                      const visibles = liste.slice(-3).reverse();
+                      const autres = liste.slice(0, -3).reverse();
+                      const ligne = (a: (typeof liste)[number]) => (
                         <li key={a.sequence} className="flex flex-col gap-0.5 rounded-xl border border-trait p-2.5">
                           <p className="font-bold">
                             {t("scan.ancrage", { n: a.sequence })} · {dateHeure(a.horodatage_chaine, i18n.language)}
@@ -292,8 +296,21 @@ export function Scan() {
                           )}
                           {a.validations > 0 && <p className="text-encre-doux">{t("scan.validations", { n: a.validations })}</p>}
                         </li>
-                      ))}
-                    </ul>
+                      );
+                      return (
+                        <>
+                          <ul className="flex flex-col gap-2 text-sm">{visibles.map(ligne)}</ul>
+                          {autres.length > 0 && (
+                            <details className="mt-2 text-sm">
+                              <summary className="min-h-11 cursor-pointer py-2 font-bold text-foret">
+                                {t("refonte.autres_preuves", { n: autres.length })}
+                              </summary>
+                              <ul className="flex flex-col gap-2">{autres.map(ligne)}</ul>
+                            </details>
+                          )}
+                        </>
+                      );
+                    })()}
                     {f.verification.reseau && (
                       <p className="mt-2 text-xs text-encre-doux">
                         {t("scan.reseau", { nom: f.verification.reseau.nom, id: f.verification.reseau.chain_id })}

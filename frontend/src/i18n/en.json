@@ -40,7 +40,9 @@
     "valider": "Confirm",
     "code_simule": "SIMULATED SMS (demo): your code is",
     "changer_numero": "Change number",
-    "essais_restants": "Attempts left: {{n}}"
+    "essais_restants": "Attempts left: {{n}}",
+    "bienvenue": "Welcome to TraçaBénin",
+    "explication": "No password: a code is sent to your phone by SMS."
   },
   "inscription": {
     "titre": "Create an account",
@@ -1137,6 +1139,29 @@
       "conformite": "Compliance",
       "fraude": "Fraud detection",
       "statistiques": "Statistics"
+    },
+    "cles": {
+      "filiere": "Value chain",
+      "kg": "Kilograms",
+      "commune": "Commune",
+      "type": "Type",
+      "ouverte": "Open",
+      "bilan_matiere": "Mass balance",
+      "doublon_lot": "Duplicate lot",
+      "doublon_producteur": "Duplicate farmer",
+      "itineraire": "Route deviation",
+      "rendement": "Abnormal yield",
+      "delai": "Delay exceeded",
+      "non_conformites": "Non-conformities",
+      "certifications_valides": "Valid certifications",
+      "producteurs": "Farmers",
+      "parcelles": "Plots",
+      "superficie_ha": "Area (ha)",
+      "lots": "Lots",
+      "lots_exportes": "Exported lots",
+      "nombre": "Count",
+      "statut": "Status",
+      "en_cours": "In progress"
     }
   },
   "messagerie": {
@@ -1514,7 +1539,8 @@
     "tous_modules": "All modules",
     "en_un_coup_oeil": "At a glance",
     "lots_suivis": "tracked lots",
-    "notifs_non_lues": "unread notifications"
+    "notifs_non_lues": "unread notifications",
+    "autres_preuves": "Show the {{n}} previous proofs"
   },
   "vitrine": {
     "surtitre": "Agricultural traceability · Benin",

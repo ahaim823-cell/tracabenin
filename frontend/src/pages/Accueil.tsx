@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api/client";
@@ -15,7 +15,20 @@ import { Vitrine2D } from "../vitrine/Vitrine2D";
 
 // La scène 3D est un morceau séparé (OGL + scène procédurale), chargé APRÈS le premier affichage et seulement si
 // l'appareil en est capable. Elle n'est jamais précachée pour le hors ligne (vite.config.ts, public/sw.js).
-const Vitrine3D = lazy(() => import("../vitrine/Vitrine3D"));
+// Hors ligne (ou réseau coupé pendant le chargement), l'import échoue : on rend un composant qui signale l'échec,
+// et la page bascule proprement sur la version 2D au lieu de planter.
+function ImportImpossible({ surEchec }: { surEchec: () => void }) {
+  useEffect(() => {
+    const minuterie = window.setTimeout(surEchec, 0);
+    return () => window.clearTimeout(minuterie);
+  }, [surEchec]);
+  return <></>;
+}
+type PropsVitrine = { surEchec: () => void };
+const Vitrine3D = lazy(
+  (): Promise<{ default: ComponentType<PropsVitrine> }> =>
+    import("../vitrine/Vitrine3D").catch(() => ({ default: ImportImpossible })),
+);
 
 interface Statistiques {
   producteurs: number;
@@ -133,7 +146,7 @@ export function Accueil() {
         )}
       </div>
 
-      <header className="sticky top-0 z-20 border-b border-trait/60 bg-papier/70 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-trait/60 bg-papier/95">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2.5">
           <Logo taille={34} className="mr-auto" />
           <BoutonEcouter texte={`${t("vitrine.titre")}. ${t("vitrine.sous_titre")}`} />
@@ -154,7 +167,11 @@ export function Accueil() {
             <span className="h-px w-8 bg-ocre" aria-hidden="true" />
             {t("vitrine.surtitre")}
           </p>
-          <h1 className="max-w-3xl text-[2.6rem] leading-[1.05] text-encre sm:text-6xl lg:text-7xl">{t("vitrine.titre")}</h1>
+          <h1 className="max-w-3xl text-[2.6rem] leading-[1.05] text-encre sm:text-6xl lg:text-7xl">
+            {/* Le nom de la marque fait partie du titre de la page (lecteurs d'écran), le logo l'affiche déjà */}
+            <span className="sr-only">{t("app.nom")} : </span>
+            {t("vitrine.titre")}
+          </h1>
           <p className="max-w-xl text-lg text-encre-doux sm:text-xl">{t("vitrine.sous_titre")}</p>
           <div className="flex max-w-xl flex-col gap-3 sm:flex-row">
             <Bouton icone="scanner" onClick={() => naviguer("/verifier")}>
@@ -172,7 +189,7 @@ export function Accueil() {
 
         {/* Temps 1 : le problème */}
         <section className="mx-auto flex min-h-[80dvh] max-w-6xl items-center px-4 py-10" aria-labelledby="t-probleme">
-          <div className="surface max-w-xl bg-carte/85 p-6 backdrop-blur sm:p-8">
+          <div className="surface max-w-xl bg-carte/95 p-6 sm:p-8">
             <p className="titre text-5xl text-ocre/70" aria-hidden="true">
               01
             </p>
@@ -185,7 +202,7 @@ export function Accueil() {
 
         {/* Temps 2 : le fil de confiance */}
         <section className="mx-auto flex min-h-[80dvh] max-w-6xl items-center px-4 py-10" aria-labelledby="t-fil">
-          <div className="surface max-w-xl bg-carte/85 p-6 backdrop-blur sm:p-8">
+          <div className="surface max-w-xl bg-carte/95 p-6 sm:p-8">
             <p className="titre text-5xl text-ocre/70" aria-hidden="true">
               02
             </p>
@@ -215,7 +232,7 @@ export function Accueil() {
 
         {/* Temps 3 : les filières, le scan, la qualité et la conformité */}
         <section className="mx-auto flex min-h-[80dvh] max-w-6xl items-center px-4 py-10" aria-labelledby="t-filieres">
-          <div className="surface max-w-xl bg-carte/85 p-6 backdrop-blur sm:p-8">
+          <div className="surface max-w-xl bg-carte/95 p-6 sm:p-8">
             <p className="titre text-5xl text-ocre/70" aria-hidden="true">
               03
             </p>
@@ -224,8 +241,11 @@ export function Accueil() {
             </h2>
             <ul className="mt-4 flex flex-wrap gap-2" aria-label={t("tableau.filieres")}>
               {FILIERES.map((f) => (
-                <li key={f} className="inline-flex items-center gap-2 rounded-full border border-trait bg-papier/80 px-3 py-1.5 font-bold">
-                  <span className={`h-3 w-3 rounded-full ${PASTILLE_FILIERE[f]}`} aria-hidden="true" />
+                <li
+                  key={f}
+                  className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-bold text-white shadow-[var(--shadow-doux)] ${PASTILLE_FILIERE[f]}`}
+                >
+                  <span className="h-2 w-2 rounded-full bg-white/80" aria-hidden="true" />
                   {t(`filiere.${f}`)}
                 </li>
               ))}
@@ -251,7 +271,7 @@ export function Accueil() {
         {/* Chiffres (lus en base) */}
         {stats && (
           <section className="mx-auto max-w-6xl px-4 py-6" aria-label={t("vitrine.chiffres")}>
-            <div className="surface flex flex-col gap-4 bg-carte/90 p-5 backdrop-blur sm:p-6">
+            <div className="surface flex flex-col gap-4 bg-carte/95 p-5 sm:p-6">
               <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4" data-testid="chiffres-vitrine">
                 {(["producteurs", "parcelles", "lots", "filieres"] as const).map((k) => (
                   <div key={k}>
@@ -301,7 +321,7 @@ export function Accueil() {
         <button
           type="button"
           onClick={basculer3D}
-          className="fixed bottom-4 left-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-trait bg-carte/90 px-4 text-sm font-bold text-encre shadow-[var(--shadow-doux)] backdrop-blur"
+          className="fixed bottom-4 left-4 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-trait bg-carte px-4 text-sm font-bold text-encre shadow-[var(--shadow-doux)]"
         >
           <Icone nom={mode === "3d" ? "croix" : "etincelle"} taille={16} />
           {mode === "3d" ? t("vitrine.desactiver_3d") : t("vitrine.activer_3d")}

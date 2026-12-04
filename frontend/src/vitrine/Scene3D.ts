@@ -57,6 +57,7 @@ uniform float uTemps;
 uniform float uDpr;
 uniform float uRevele;     // fil : fraction révélée (0 → 1)
 uniform float uEstFil;
+uniform float uEstLieu;    // lieux : pulsation douce (temps 3)
 varying vec3 vCouleur;
 varying float vAlpha;
 void main() {
@@ -70,7 +71,8 @@ void main() {
     // Pulsation qui parcourt le fil : la preuve « voyage » avec le produit
     scintille = 0.75 + 0.6 * smoothstep(0.06, 0.0, abs(fract(uTemps * 0.12) * uRevele - graine));
   }
-  gl_PointSize = taille * uDpr * (6.0 / max(-mv.z, 0.5)) * mix(1.0, 0.7, profondeur);
+  float pulse = 1.0 + uEstLieu * 0.22 * sin(uTemps * 2.4 + graine * 9.0);
+  gl_PointSize = taille * pulse * uDpr * (9.0 / max(-mv.z, 0.5)) * mix(1.0, 0.7, profondeur);
   vCouleur = couleur * scintille;
   vAlpha = visible * mix(1.0, 0.45, profondeur);
 }`;
@@ -82,9 +84,12 @@ varying float vAlpha;
 void main() {
   vec2 c = gl_PointCoord - 0.5;
   float d = length(c);
-  float disque = smoothstep(0.5, 0.18, d);
-  if (disque * vAlpha < 0.01) discard;
-  gl_FragColor = vec4(vCouleur, disque * vAlpha);
+  // Cœur net + halo doux (lisible sur fond crème)
+  float coeur = smoothstep(0.26, 0.2, d);
+  float halo = smoothstep(0.5, 0.05, d) * 0.35;
+  float a = max(coeur, halo);
+  if (a * vAlpha < 0.01) discard;
+  gl_FragColor = vec4(vCouleur * (0.75 + 0.25 * coeur), a * vAlpha);
 }`;
 
 // Blocs scellés : matière mate, éclairage doux, motif géométrique inspiré des tissages (losanges et chevrons)
@@ -222,13 +227,15 @@ export class Scene3D {
       uDpr: { value: this.renderer.dpr },
       uRevele: { value: fil ? 0 : 1 },
       uEstFil: { value: fil ? 1 : 0 },
+      uEstLieu: { value: 0 },
     });
     const optionsPoints = { vertex: VERTEX_POINTS, fragment: FRAGMENT_POINTS, transparent: true, depthWrite: false };
     this.programmeCarte = new Program(this.gl, { ...optionsPoints, uniforms: uniformesPoints(false) });
     this.programmeLieux = new Program(this.gl, { ...optionsPoints, uniforms: uniformesPoints(false) });
     this.programmeFil = new Program(this.gl, { ...optionsPoints, uniforms: uniformesPoints(true) });
 
-    this.construireCarte(0.075);
+    this.programmeLieux.uniforms.uEstLieu.value = 1;
+    this.construireCarte(0.058);
 
     // Lieux de production + port : positions « éparses » (temps 1) et réelles (temps 2-4)
     const alea = aleatoire(7);
@@ -237,7 +244,7 @@ export class Scene3D {
     const geoLieux = new Geometry(this.gl, {
       position: { size: 3, data: new Float32Array(this.lieuxDisperses) },
       couleur: { size: 3, data: new Float32Array(LIEUX_CLES.length * 3).fill(0.6) },
-      taille: { size: 1, data: new Float32Array(LIEUX_CLES.map((l) => (l.filiere === "port" ? 34 : 28))) },
+      taille: { size: 1, data: new Float32Array(LIEUX_CLES.map((l) => (l.filiere === "port" ? 26 : 22))) },
       graine: { size: 1, data: new Float32Array(LIEUX_CLES.map((_, i) => i / LIEUX_CLES.length)) },
     });
     this.lieux = new Mesh(this.gl, { mode: this.gl.POINTS, geometry: geoLieux, program: this.programmeLieux });
@@ -260,7 +267,7 @@ export class Scene3D {
       geometry: new Geometry(this.gl, {
         position: { size: 3, data: new Float32Array(points.flat()) },
         couleur: { size: 3, data: new Float32Array(points.flatMap(() => [0.86, 0.47, 0.2])) },
-        taille: { size: 1, data: new Float32Array(points.map(() => 7)) },
+        taille: { size: 1, data: new Float32Array(points.map(() => 9)) },
         graine: { size: 1, data: new Float32Array(points.map((_, i) => i / (nbFil - 1))) },
       }),
       program: this.programmeFil,
@@ -321,7 +328,7 @@ export class Scene3D {
     const graine: number[] = [];
     const [creme, ocre, vert] = this.sombre
       ? [[0.58, 0.54, 0.46], [0.86, 0.55, 0.32], [0.36, 0.62, 0.46]]
-      : [[0.55, 0.48, 0.38], [0.72, 0.38, 0.16], [0.1, 0.35, 0.23]];
+      : [[0.46, 0.38, 0.28], [0.7, 0.36, 0.14], [0.08, 0.32, 0.2]];
     for (let lat = 6.15; lat <= 12.45; lat += pas) {
       for (let lon = 0.7; lon <= 3.9; lon += pas) {
         const p: Pos = [lat + (alea() - 0.5) * pas * 0.6, lon + (alea() - 0.5) * pas * 0.6];
@@ -330,7 +337,7 @@ export class Scene3D {
         pos.push(...versScene(p, h));
         const m = Math.min(1, h * 2.5);
         coul.push(...creme.map((c, i) => c * (1 - m) + vert[i] * m));
-        taille.push(3.2);
+        taille.push(4.2);
         graine.push(alea());
       }
     }
@@ -338,12 +345,12 @@ export class Scene3D {
     for (let i = 0; i < CONTOUR_BENIN.length; i++) {
       const a = CONTOUR_BENIN[i];
       const b = CONTOUR_BENIN[(i + 1) % CONTOUR_BENIN.length];
-      const n = Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1]) / (pas * 0.45));
+      const n = Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1]) / (pas * 0.35));
       for (let k = 0; k < n; k++) {
         const p: Pos = [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n];
         pos.push(...versScene(p, relief(p) + 0.01));
         coul.push(...ocre);
-        taille.push(4.2);
+        taille.push(5.4);
         graine.push(alea());
       }
     }
@@ -422,8 +429,8 @@ export class Scene3D {
     LIEUX_CLES.forEach((l, i) => {
       for (let a = 0; a < 3; a++) {
         posL[i * 3 + a] = this.lieuxDisperses[i * 3 + a] + (this.lieuxBase[i * 3 + a] - this.lieuxDisperses[i * 3 + a]) * range;
-        const gris = 0.55;
-        colL[i * 3 + a] = gris + (COULEURS[l.filiere][a] - gris) * couleurs;
+        const neutre = [0.5, 0.42, 0.34][a];
+        colL[i * 3 + a] = neutre + (COULEURS[l.filiere][a] - neutre) * couleurs;
       }
     });
     attrs.position.needsUpdate = true;
@@ -433,10 +440,11 @@ export class Scene3D {
     const revele = Math.min(1, Math.max(0, (p - 0.25) / 0.25)) * 0.7 + Math.min(1, Math.max(0, (p - 0.72) / 0.22)) * 0.3;
     this.programmeFil.uniforms.uRevele.value = revele;
     for (const b of this.blocs) {
+      const apparu = Math.min(1, Math.max(0, (revele - b.t + 0.04) / 0.04));
       const scelle = Math.min(1, Math.max(0, (revele - b.t) / 0.08));
       b.mesh.program.uniforms.uScelle.value = scelle;
-      const pop = 1 + 0.25 * Math.sin(Math.min(1, scelle) * Math.PI);
-      b.mesh.scale.set(pop);
+      const pop = apparu * (1 + 0.25 * Math.sin(Math.min(1, scelle) * Math.PI));
+      b.mesh.scale.set(Math.max(pop, 0.0001));
       b.mesh.rotation.y = temps * 0.25 + b.t * 3;
     }
     for (const prog of [this.programmeCarte, this.programmeLieux, this.programmeFil]) prog.uniforms.uTemps.value = temps;
@@ -458,13 +466,15 @@ export class Scene3D {
     this.images = 0;
     this.derniereMesure = maintenant;
     this.options.surImagesParSeconde?.(Math.round(ips));
+    // Échauffement : les 3 premières secondes (compilation des shaders, chargement de la page) ne comptent pas
+    if (maintenant - this.debut < 3000) return;
     if (this.qualite === "haute") {
       this.lentes = ips < 40 ? this.lentes + 1 : 0;
       if (this.lentes >= 2) {
         this.qualite = "basse";
         this.renderer.dpr = 1;
         for (const prog of [this.programmeCarte, this.programmeLieux, this.programmeFil]) prog.uniforms.uDpr.value = 1;
-        this.construireCarte(0.12);
+        this.construireCarte(0.085);
         this.redimensionner();
       }
     }

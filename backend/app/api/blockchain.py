@@ -35,7 +35,7 @@ from app.modeles import (
 from app.pilotage.tableaux import label_lot
 from app.services.etiquettes import url_scan
 from app.services.journal import journaliser
-from app.services.scan import enregistrer_scan, histoire
+from app.services.scan import enregistrer_scan, histoire, pays_visiteur
 
 routeur = APIRouter(tags=["Blockchain et vérification publique"])
 
@@ -306,7 +306,7 @@ def lot_vedette(session: Session = Depends(obtenir_session)):
 def scan(code: str, request: Request, session: Session = Depends(obtenir_session)):
     lot = _lot_public(session, code)
     # Pays du visiteur : en-tête posé par le serveur frontal ou le CDN (pas de base GeoIP embarquée)
-    pays = request.headers.get("x-pays-client") or request.headers.get("cf-ipcountry")
+    pays = pays_visiteur(request.headers)
     scan_ = enregistrer_scan(session, lot, ip_client(request), request.headers.get("user-agent"), pays)
     verification = bc.verifier_lot(session, lot)
     return {

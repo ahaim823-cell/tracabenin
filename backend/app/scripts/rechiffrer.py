@@ -49,7 +49,9 @@ def rechiffrer(url: str, fichier_secrets: Path) -> dict[str, int]:
                 maj = {"id": id_, "v": f_neuf.encrypt(clair.encode()).decode()}
                 if (table, colonne) == ("utilisateur", "telephone_chiffre"):
                     maj["h"] = hmac.new(jwt_neuf.encode(), clair.encode(), hashlib.sha256).hexdigest()
-                    cx.execute(text(f"UPDATE {table} SET {colonne} = :v, telephone_hash = :h WHERE id = :id"), maj)
+                    cx.execute(
+                        text(f"UPDATE {table} SET {colonne} = :v, telephone_hash = :h WHERE id = :id"), maj
+                    )
                 else:
                     cx.execute(text(f"UPDATE {table} SET {colonne} = :v WHERE id = :id"), maj)
             comptes[f"{table}.{colonne}"] = len(lignes)

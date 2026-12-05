@@ -148,6 +148,20 @@ def histoire(session: Session, lot: Lot) -> dict:
     }
 
 
+def pays_visiteur(entetes) -> str | None:
+    """Pays du visiteur d'après les en-têtes posés par le serveur frontal (pas de base GeoIP embarquée).
+
+    Ordre : X-Pays-Client (frontal maison), X-Vercel-IP-Country (pays réel du visiteur quand l'interface est
+    hébergée sur Vercel), puis CF-IPCountry. Derrière le relais de Vercel, CF-IPCountry décrit le SERVEUR de Vercel
+    qui relaie la requête (ex. GB), pas le visiteur : on l'ignore alors, et « pays inconnu » vaut mieux qu'un faux
+    pays (la règle « pays incohérent » ne conclut pas)."""
+    pays = entetes.get("x-pays-client") or entetes.get("x-vercel-ip-country")
+    if pays:
+        return pays
+    relaye_par_vercel = entetes.get("x-vercel-id") or entetes.get("x-vercel-forwarded-for")
+    return None if relaye_par_vercel else entetes.get("cf-ipcountry")
+
+
 def pays_destination(session: Session, lot: Lot) -> str | None:
     """Code pays (ISO 3166-1 alpha-2) de destination déclaré à l'export, s'il est connu."""
     e = session.scalar(

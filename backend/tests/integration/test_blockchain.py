@@ -230,6 +230,27 @@ def test_reprise_apres_echec_et_redeploiement(client, admin, chaine, monkeypatch
     )
 
 
+def test_redeploiement_aux_memes_adresses_refait_les_ancrages(client, admin, chaine, monkeypatch):
+    """Nœud local remis à zéro (hébergement qui redémarre) : les contrats reviennent aux mêmes adresses,
+    mais les ancrages ont disparu de la chaîne ; ils doivent tous être refaits."""
+    h, _, _, l_ = producteur_avec_lot(client, admin)
+    code = l_["code"]
+    vider_file(chaine)
+    assert next(x for x in ancrages(code) if x.objet_type == "lot").statut == "confirme"
+    with FabriqueSession() as s:
+        anciennes = {c.nom: c.adresse for c in s.scalars(select(ContratBlockchain)).all()}
+        # Empreinte de code périmée : force le chemin de redéploiement
+        s.execute(update(ContratBlockchain).values(empreinte_code="perimee"))
+        s.commit()
+    # Nouveau nœud vierge : le déploiement redonne exactement les mêmes adresses
+    monkeypatch.setattr(Client, "deployer", lambda self, nom, *a: (anciennes[nom], "0x" + "00" * 32))
+    with FabriqueSession() as s:
+        bc.assurer_deploiement(s, chaine)
+        s.commit()
+    a = next(x for x in ancrages(code) if x.objet_type == "lot")
+    assert (a.statut, a.tx_hash) == ("en_attente", None)
+
+
 def test_transaction_passee_mais_non_enregistree_retrouvee(client, admin, chaine):
     h, _, _, l_ = producteur_avec_lot(client, admin)
     code = l_["code"]

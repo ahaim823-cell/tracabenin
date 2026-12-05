@@ -1,0 +1,16 @@
+# Construction de deploiement/Dockerfile.render (contexte : racine du dépôt)
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+.git
+.env
+frontend
+ia
+captures
+docs
+sauvegardes
+blockchain/artifacts
+blockchain/cache
+blockchain/coverage

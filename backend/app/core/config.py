@@ -3,6 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Le fichier .env est à la racine du dépôt (un niveau au-dessus de backend/)
@@ -61,6 +62,16 @@ class Parametres(BaseSettings):
     otp_essais_max: int = 5
     otp_demandes_max: int = 3  # par numéro
     otp_fenetre_minutes: int = 10
+
+    @field_validator("database_url", "database_url_test")
+    @classmethod
+    def _pilote_psycopg(cls, url: str) -> str:
+        """Les hébergeurs (Render, Neon…) donnent « postgres://… » ou « postgresql://… » : on y ajoute le pilote
+        psycopg 3 attendu par SQLAlchemy. Une adresse qui précise déjà son pilote est laissée telle quelle."""
+        for prefixe in ("postgres://", "postgresql://"):
+            if url.startswith(prefixe):
+                return "postgresql+psycopg://" + url[len(prefixe) :]
+        return url
 
     @property
     def sms_simule(self) -> bool:

@@ -1,0 +1,55 @@
+# Hébergement en ligne sur Render (« Blueprint ») : base PostgreSQL + PostGIS et API avec son nœud blockchain.
+# L'interface est hébergée sur Vercel (frontend/vercel.json) et relaie /api vers ce service.
+# Mode d'emploi : docs/DEPLOIEMENT.md
+databases:
+  - name: tracabenin-db
+    plan: free
+    region: frankfurt
+    databaseName: tracabenin
+    user: tracabenin
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: tracabenin-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerContext: .
+    dockerfilePath: ./deploiement/Dockerfile.render
+    healthCheckPath: /api/v1/sante
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: ENVIRONNEMENT
+        value: demo
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tracabenin-db
+          property: connectionString
+      # Secrets générés par Render (jamais dans le dépôt)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAIEMENT_WEBHOOK_SECRET
+        generateValue: true
+      # Clé de chiffrement des données de démonstration : à coller à la création (fichier local
+      # deploiement/cle_render.txt, produit par scripts/exporter_donnees_demo.sh, jamais commité)
+      - key: CHIFFREMENT_CLE
+        sync: false
+      - key: ADMIN_TELEPHONE
+        value: "+22990000000"
+      # Les données de démonstration viennent de l'export (donnees_demo/), pas du seed (trop long ici)
+      - key: SEED_ON_START
+        value: "false"
+      - key: BLOCKCHAIN_RPC_URL
+        value: http://127.0.0.1:8545
+      - key: BLOCKCHAIN_NETWORK
+        value: local
+      - key: BLOCKCHAIN_ACTIF
+        value: "true"
+      - key: MOBILE_MONEY_MODE
+        value: simulated
+      - key: SATELLITE_MODE
+        value: simulated
+      - key: SMS_MODE
+        value: simulated

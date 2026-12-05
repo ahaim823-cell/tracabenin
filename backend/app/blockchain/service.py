@@ -152,10 +152,12 @@ def assurer_deploiement(session: Session, client: Client) -> dict[str, str]:
     # Les nœuds validateurs sont réinscrits dans la nouvelle gouvernance
     for n in session.scalars(select(Noeud).where(Noeud.actif.is_(True))).all():
         _inscrire_noeud(session, client, adresses, n)
-    # Les ancrages faits sur un ancien déploiement de ce réseau sont refaits sur le nouveau (reprise)
+    # Les ancrages faits sur un ancien déploiement de ce réseau sont refaits sur le nouveau (reprise).
+    # Tous, sans filtrer sur l'adresse : un nœud local remis à zéro redonne souvent les MÊMES adresses
+    # (même compte, même ordre de déploiement), alors que les ancrages ont disparu de la chaîne.
     session.execute(
         update(Ancrage)
-        .where(Ancrage.chain_id == cid, Ancrage.contrat != adresses["LotRegistry"])
+        .where(Ancrage.chain_id == cid)
         .values(statut="en_attente", tentatives=0, erreur=None, tx_hash=None, bloc=None, prochain_essai=None)
     )
     # Les marques « ancré » des événements seront reposées par les nouveaux ancrages

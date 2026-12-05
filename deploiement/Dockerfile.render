@@ -1,0 +1,31 @@
+# Image d'hébergement en ligne (Render, offre gratuite) : API FastAPI + nœud blockchain Hardhat dans UN SEUL
+# conteneur, car l'offre gratuite ne donne qu'un service et pas de réseau privé entre services.
+# Le nœud n'écoute que sur 127.0.0.1 : seule l'API y accède. Contexte de construction : la racine du dépôt.
+FROM node:20-slim
+
+# Client PostgreSQL (psql) : chargement des données de démonstration au premier démarrage
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends postgresql-client ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# uv installe Python 3.11 et les dépendances verrouillées (uv.lock)
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    UV_PYTHON_INSTALL_DIR=/opt/python UV_PROJECT_ENVIRONMENT=/opt/venv UV_LINK_MODE=copy \
+    PATH="/opt/venv/bin:$PATH"
+
+# Nœud blockchain
+WORKDIR /blockchain
+COPY blockchain/package.json blockchain/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY blockchain/ ./
+
+# API
+WORKDIR /app
+COPY backend/pyproject.toml backend/uv.lock ./
+RUN uv sync --frozen --no-install-project --no-dev
+COPY backend/ ./
+COPY deploiement/demarrer_render.sh ./demarrer_render.sh
+
+EXPOSE 8000
+CMD ["sh", "./demarrer_render.sh"]

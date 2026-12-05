@@ -672,6 +672,26 @@ les tests. Références : **DESIGN.md** (critique des captures « avant », toke
 - Les parcours de bout en bout modifient la base de démonstration (récoltes sur le compte de Koffi) : son score peut
   passer sous 0,8 et le label disparaître ; **relancer le seed avant une démo** (déjà noté en P7).
 
+## Mise en ligne Vercel + Render (05/12/2026) : en cours
+
+Mode d'emploi : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
+- Interface sur Vercel (`frontend/vercel.json`), qui relaie `/api` vers Render : même origine, pas de CORS.
+- API et nœud Hardhat dans un seul conteneur Render (`deploiement/Dockerfile.render`, `render.yaml`), car l'offre
+  gratuite n'a qu'un service et pas de réseau privé. Le nœud n'écoute que sur 127.0.0.1.
+- Données : export de la base locale **avec des secrets neufs** (`scripts/exporter_donnees_demo.sh`,
+  `app.scripts.rechiffrer`). Les valeurs chiffrées sont rechiffrées, l'empreinte HMAC des téléphones est recalculée,
+  et les OTP, sessions et SMS simulés sont vidés. Le contenu des événements n'est pas touché (chaîne d'empreintes intacte).
+  Vérifié en rechargeant l'export dans une base neuve : 1 003 lots, connexion du producteur +22997000001 retrouvée
+  et téléphone déchiffré avec les nouveaux secrets.
+- **Bogue corrigé** : après la remise à zéro d'un nœud local, les contrats redéployés reviennent souvent aux MÊMES
+  adresses (même compte, même ordre). L'ancien filtre « contrat ≠ nouvelle adresse » ne refaisait alors aucun
+  ancrage, alors qu'ils avaient disparu de la chaîne. Désormais, tous les ancrages du réseau sont refaits.
+  Nouveau test : `test_redeploiement_aux_memes_adresses_refait_les_ancrages`. `test_blockchain.py` : 16/16.
+- `DATABASE_URL` accepte les adresses `postgres://` des hébergeurs (pilote psycopg ajouté). Tests unitaires :
+  `tests/unit/test_config.py`.
+- Non vérifié localement : la construction de l'image Docker (Docker absent ici, elle se fait chez Render) et la
+  suite backend complète (plus d'une heure sur cette machine). Seuls les tests touchés ont été relancés.
+
 ## Éléments SIMULÉS (à lister honnêtement)
 Livrés :
 - **SMS / OTP** (P0) : les SMS sont enregistrés dans la table `sms_simule`, visibles dans la console admin ; en mode `SMS_MODE=simulated` le code OTP est aussi renvoyé par l'API et affiché à l'écran avec l'étiquette SIMULÉ.

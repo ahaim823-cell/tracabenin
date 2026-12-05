@@ -27,13 +27,14 @@ services:
         fromDatabase:
           name: tracabenin-db
           property: connectionString
-      # Secrets générés par Render (jamais dans le dépôt)
-      - key: JWT_SECRET
-        generateValue: true
+      # Secret généré par Render (jamais dans le dépôt)
       - key: PAIEMENT_WEBHOOK_SECRET
         generateValue: true
-      # Clé de chiffrement des données de démonstration : à coller à la création (fichier local
-      # deploiement/cle_render.txt, produit par scripts/exporter_donnees_demo.sh, jamais commité)
+      # Secrets des données de démonstration, à coller à la création (fichier local deploiement/cle_render.txt,
+      # produit par scripts/exporter_donnees_demo.sh, jamais commité). JWT_SECRET doit être CELUI du fichier :
+      # il sert aussi à l'empreinte des téléphones, sans laquelle aucun compte de démo ne se connecte.
+      - key: JWT_SECRET
+        sync: false
       - key: CHIFFREMENT_CLE
         sync: false
       - key: ADMIN_TELEPHONE

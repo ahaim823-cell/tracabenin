@@ -672,7 +672,15 @@ les tests. Références : **DESIGN.md** (critique des captures « avant », toke
 - Les parcours de bout en bout modifient la base de démonstration (récoltes sur le compte de Koffi) : son score peut
   passer sous 0,8 et le label disparaître ; **relancer le seed avant une démo** (déjà noté en P7).
 
-## Mise en ligne Vercel + Render (05/12/2026) : en cours
+## Mise en ligne Vercel + Render (05-06/12/2026) : fait
+
+En ligne : https://tracabenin.vercel.app (interface) et https://tracabenin-api.onrender.com (API). Vérifié le
+06/12 : lot vedette TB-ACJ-2026-2CKNV9 « verifie » (vert, 14 événements ancrés), label true, connexion OTP du
+producteur +22997000001, page de scan affichée dans un navigateur.
+
+Trois corrections pendant le déploiement : `PYTHONPATH=/app` (alembic ne trouvait pas `app`) ; nœud Hardhat lancé
+depuis son dossier (erreur HH1) ; images en **Node 22** (sous Node 20, npm ignore en silence le moteur natif EDR de
+Hardhat : « Cannot find native binding »). Le nœud est surveillé et relancé, son journal recopié en cas d'arrêt.
 
 Mode d'emploi : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
 - Interface sur Vercel (`frontend/vercel.json`), qui relaie `/api` vers Render : même origine, pas de CORS.

@@ -1,7 +1,9 @@
 # Image d'hébergement en ligne (Render, offre gratuite) : API FastAPI + nœud blockchain Hardhat dans UN SEUL
 # conteneur, car l'offre gratuite ne donne qu'un service et pas de réseau privé entre services.
 # Le nœud n'écoute que sur 127.0.0.1 : seule l'API y accède. Contexte de construction : la racine du dépôt.
-FROM node:20-slim
+# Node 22 au minimum : le moteur natif de Hardhat (@nomicfoundation/edr) l'exige, et npm l'ignore EN SILENCE
+# sur une version plus ancienne (le nœud plante alors au démarrage : « Cannot find native binding »).
+FROM node:22-slim
 
 # Client PostgreSQL (psql) : chargement des données de démonstration au premier démarrage
 RUN apt-get update \
@@ -19,7 +21,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
 # Nœud blockchain
 WORKDIR /blockchain
 COPY blockchain/package.json blockchain/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm ci --no-audit --no-fund \
+    && node -e "require('@nomicfoundation/edr'); console.log('Moteur natif Hardhat présent')"
 COPY blockchain/ ./
 
 # API

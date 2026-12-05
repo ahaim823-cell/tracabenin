@@ -31,3 +31,6 @@ ia/donnees/
 ia/.venv/
 sauvegardes/
 *.dump
+
+# Secrets de l'hébergement en ligne (scripts/exporter_donnees_demo.sh)
+deploiement/cle_render.txt

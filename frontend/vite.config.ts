@@ -32,7 +32,8 @@ export default defineConfig({
     port: 5173,
     proxy: { "/api": { target: backend, changeOrigin: true } },
   },
-  preview: { port: 4173, proxy: { "/api": { target: backend, changeOrigin: true } } },
+  // allowedHosts : autorise le lien de démonstration temporaire (Cloudflare Tunnel, *.trycloudflare.com)
+  preview: { port: 4173, allowedHosts: [".trycloudflare.com"], proxy: { "/api": { target: backend, changeOrigin: true } } },
   test: {
     environment: "jsdom",
     globals: true,

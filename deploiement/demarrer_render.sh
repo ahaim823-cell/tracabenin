@@ -4,7 +4,8 @@ set -e
 
 # 1. Nœud Hardhat, accessible seulement depuis le conteneur. Il repart de zéro à chaque redémarrage :
 #    l'API redéploie alors les contrats et refait tous les ancrages en arrière-plan (voir assurer_deploiement).
-node /blockchain/node_modules/hardhat/internal/cli/bootstrap.js node --hostname 127.0.0.1 --port 8545 \
+#    Hardhat doit être lancé DEPUIS son dossier (il y cherche hardhat.config.js), d'où le sous-shell.
+(cd /blockchain && exec node node_modules/hardhat/internal/cli/bootstrap.js node --hostname 127.0.0.1 --port 8545) \
   > /tmp/hardhat.log 2>&1 &
 
 python - <<'FIN'

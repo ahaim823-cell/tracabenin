@@ -5,10 +5,30 @@ set -e
 # 1. Nœud Hardhat, accessible seulement depuis le conteneur. Il repart de zéro à chaque redémarrage :
 #    l'API redéploie alors les contrats et refait tous les ancrages en arrière-plan (voir assurer_deploiement).
 #    Hardhat doit être lancé DEPUIS son dossier (il y cherche hardhat.config.js), d'où le sous-shell.
-(cd /blockchain && exec node node_modules/hardhat/internal/cli/bootstrap.js node --hostname 127.0.0.1 --port 8545) \
-  > /tmp/hardhat.log 2>&1 &
+#    Mémoire plafonnée : l'offre gratuite donne 512 Mo pour l'API ET le nœud.
+#    Ses messages vont dans /tmp/hardhat.log (il journalise chaque appel) ; en cas d'arrêt, les dernières lignes
+#    sont recopiées dans le journal de Render et le nœud est relancé (l'API refait alors les ancrages).
+export NODE_OPTIONS="--max-old-space-size=200"
+lancer_noeud() {
+  (cd /blockchain && exec node node_modules/hardhat/internal/cli/bootstrap.js node --hostname 127.0.0.1 --port 8545) \
+    >> /tmp/hardhat.log 2>&1 &
+  echo $! > /tmp/hardhat.pid
+  echo "[noeud] lancé (pid $(cat /tmp/hardhat.pid))"
+}
+surveiller_noeud() {
+  while true; do
+    sleep 15
+    if ! kill -0 "$(cat /tmp/hardhat.pid)" 2>/dev/null; then
+      echo "[noeud] ARRÊTÉ ; dernières lignes de son journal :"
+      tail -n 40 /tmp/hardhat.log | sed 's/^/[noeud] /'
+      lancer_noeud
+    fi
+  done
+}
+lancer_noeud
+surveiller_noeud &
 
-python - <<'FIN'
+python - <<'FIN' || { echo "[noeud] journal :"; tail -n 40 /tmp/hardhat.log | sed 's/^/[noeud] /'; }
 import json, time, urllib.request
 corps = json.dumps({"jsonrpc": "2.0", "method": "eth_chainId", "params": [], "id": 1}).encode()
 for _ in range(120):
@@ -20,6 +40,7 @@ for _ in range(120):
         time.sleep(1)
 else:
     print("Nœud blockchain injoignable : l'API démarre quand même, les ancrages attendront", flush=True)
+    raise SystemExit(1)
 FIN
 
 # 2. Base vide (premier démarrage) : chargement de l'export de démonstration (données FICTIVES)

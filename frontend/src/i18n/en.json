@@ -90,6 +90,16 @@
     "administration": "Administration",
     "modules": "Modules"
   },
+  "falsification": {
+    "titre": "Demo: tampering with a lot",
+    "explication": "Changes a lot's harvest directly in the database (+ 500 kg), as a fraudster with server access would. The blockchain holds the original fingerprint: the lot's verification turns red. \"Restore\" puts the original value back.",
+    "code": "Lot code",
+    "falsifier": "Tamper with the lot",
+    "restaurer": "Restore the original value",
+    "en_cours": "Lot {{code}} tampered with: its verification is now red.",
+    "voir": "Open the scan page",
+    "aucune": "No tampering in progress."
+  },
   "admin": {
     "titre": "Administration",
     "simulations": "Simulated modules",

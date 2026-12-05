@@ -90,6 +90,16 @@
     "administration": "Administration",
     "modules": "Modules"
   },
+  "falsification": {
+    "titre": "Démonstration : falsification d'un lot",
+    "explication": "Modifie directement en base la récolte d'un lot (+ 500 kg), comme le ferait un fraudeur ayant accès au serveur. La blockchain détient l'empreinte d'origine : la vérification du lot passe au rouge. « Restaurer » remet la valeur d'origine.",
+    "code": "Code du lot",
+    "falsifier": "Falsifier le lot",
+    "restaurer": "Restaurer la valeur d'origine",
+    "en_cours": "Lot {{code}} falsifié : sa vérification est maintenant au rouge.",
+    "voir": "Voir la page de scan",
+    "aucune": "Aucune falsification en cours."
+  },
   "admin": {
     "titre": "Administration",
     "simulations": "Modules simulés",

@@ -5,6 +5,7 @@ import { useAuth } from "../auth/ContexteAuth";
 import { Alerte, BadgeSimule } from "../composants/Alerte";
 import { ConsentementsAdmin, ConsoleAdmin, EnvoisAdmin, FilieresAdmin, ParametresAdmin, UtilisateursAdmin } from "../composants/AdminP6";
 import { BlockchainAdmin } from "../composants/BlockchainAdmin";
+import { FalsificationDemo } from "../composants/FalsificationDemo";
 import { ClesApiAdmin } from "../composants/ClesApi";
 import { ModelesIaAdmin } from "../composants/Ia";
 import { ReferentielAdmin } from "../composants/Conformite";
@@ -63,6 +64,7 @@ export function Administration() {
       {estAdmin && <ClesApiAdmin />}
       <EnvoisAdmin />
       <BlockchainAdmin estAdmin={estAdmin} />
+      {estAdmin && <FalsificationDemo />}
       <ModelesIaAdmin />
       <ReferentielAdmin estAdmin={estAdmin} />
       <section aria-labelledby="titre-simulations">

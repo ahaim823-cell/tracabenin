@@ -56,7 +56,10 @@ Volume (seed final P7) : 200 producteurs (+ 5 doublons injectés), 12 coopérati
 ## Scénarios P2
 
 7. **Scanner le QR du lot vedette** : depuis l'accueil, « Voir un exemple » (ou scanner le QR de l'étiquette) → page publique sans compte : bandeau vert « Origine vérifiée », histoire du producteur, parcours, carte, transactions et horodatage des blocs.
-8. **Falsifier la base en direct** :
+8. **Falsifier la base en direct** (DÉMO). **En ligne** (https://tracabenin.vercel.app) : se connecter en admin
+   (+22990000000) → Administration → « Démonstration : falsification d'un lot » (lot vedette proposé) →
+   « Falsifier le lot » → « Voir la page de scan » : bandeau rouge. Puis « Restaurer la valeur d'origine ».
+   **En local**, la même chose en ligne de commande :
    ```bash
    cd backend
    python -m app.scripts.demo_alteration <code du lot vedette>      # gonfle la récolte de 500 kg en base

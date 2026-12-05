@@ -13,6 +13,7 @@ from app.core.erreurs import ErreurMetier, introuvable
 from app.db import obtenir_session
 from app.modeles import Filiere, JournalActivite, Parametre, RoleUtilisateur, SmsSimule, Utilisateur
 from app.schemas.identite import EntreeJournal, RolesModification, UtilisateurSortie
+from app.scripts import demo_alteration
 from app.services.journal import journaliser
 from app.simulateurs.registre import MODULES
 
@@ -189,3 +190,49 @@ def sms_simules(_: Contexte = Depends(exiger_roles("admin")), session: Session =
 @routeur.get("/admin/simulations", summary="Liste honnête des modules SIMULÉS et DÉMO")
 def simulations(_: Contexte = Depends(exiger_roles("admin", "auditeur"))):
     return MODULES
+
+
+# --- DÉMO : falsification d'un lot en direct (version en ligne, sans accès à la base) -------------------------
+
+
+class FalsificationDemande(BaseModel):
+    code: str = Field(min_length=3, max_length=40)
+
+
+@routeur.get("/admin/demo/falsification", summary="DÉMO : altération en cours (lot concerné), ou aucune")
+def falsification_etat(
+    _: Contexte = Depends(exiger_roles("admin")), session: Session = Depends(obtenir_session)
+):
+    e = demo_alteration.etat(session.connection())
+    return {"en_cours": e is not None, "code": e.get("code") if e else None}
+
+
+@routeur.post(
+    "/admin/demo/falsification",
+    summary="DÉMO : falsifier un lot directement en base (récolte + 500 kg) ; la vérification passe au rouge",
+)
+def falsifier(
+    donnees: FalsificationDemande,
+    ctx: Contexte = Depends(exiger_roles("admin")),
+    session: Session = Depends(obtenir_session),
+):
+    fait, message = demo_alteration.alterer_dans(session.connection(), donnees.code)
+    if not fait:
+        raise ErreurMetier(409, "demo_falsification", message)
+    journaliser(session, "demo_falsification", ctx.utilisateur, "lot", donnees.code.upper(), {"simule": True})
+    session.commit()  # libère tout de suite le verrou pris sur la table des événements
+    return {"en_cours": True, "code": donnees.code.upper(), "message": message}
+
+
+@routeur.post(
+    "/admin/demo/falsification/restaurer", summary="DÉMO : remettre la valeur d'origine du lot falsifié"
+)
+def restaurer_falsification(
+    ctx: Contexte = Depends(exiger_roles("admin")), session: Session = Depends(obtenir_session)
+):
+    fait, message = demo_alteration.restaurer_dans(session.connection())
+    if not fait:
+        raise ErreurMetier(409, "demo_falsification", message)
+    journaliser(session, "demo_restauration", ctx.utilisateur, "lot", None, {"simule": True})
+    session.commit()
+    return {"en_cours": False, "code": None, "message": message}

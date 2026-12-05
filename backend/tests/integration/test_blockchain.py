@@ -416,3 +416,40 @@ def test_blockchain_injoignable(client, admin, monkeypatch):
     finally:
         monkeypatch.undo()
         parametres.cache_clear()
+
+
+def test_falsification_de_demo_par_l_administrateur(client, admin, chaine):
+    """DÉMO en ligne : l'admin falsifie un lot depuis l'interface (sans accès à la base), la vérification passe
+    au rouge, puis la restauration la remet au vert. Le trigger d'immuabilité est rétabli après coup."""
+    h, _, _, l_ = producteur_avec_lot(client, admin)
+    code = l_["code"]
+    client.post(f"{API}/lots/{code}/ancrer", headers=h)
+    assert client.get(f"{API}/verifier/{code}").json()["statut"] == "verifie"
+    # Réservé à l'administrateur
+    assert client.post(f"{API}/admin/demo/falsification", json={"code": code}, headers=h).status_code == 403
+
+    r = client.post(f"{API}/admin/demo/falsification", json={"code": code}, headers=admin)
+    assert r.status_code == 200 and r.json()["en_cours"] is True
+    assert client.get(f"{API}/admin/demo/falsification", headers=admin).json() == {
+        "en_cours": True,
+        "code": code,
+    }
+    assert client.get(f"{API}/verifier/{code}").json()["statut"] == "non_conforme"
+    # Une seule falsification à la fois
+    assert (
+        client.post(f"{API}/admin/demo/falsification", json={"code": code}, headers=admin).status_code == 409
+    )
+    # Le trigger est bien rétabli : une modification ordinaire reste interdite
+    with pytest.raises(Exception, match="immuable"), moteur.begin() as c:
+        c.execute(
+            text(
+                "UPDATE evenement SET quantite_sortie_kg = 1 "
+                "WHERE lot_id = (SELECT id FROM lot WHERE code = :code)"
+            ),
+            {"code": code},
+        )
+
+    r = client.post(f"{API}/admin/demo/falsification/restaurer", headers=admin)
+    assert r.status_code == 200 and r.json()["en_cours"] is False
+    assert client.get(f"{API}/verifier/{code}").json()["statut"] == "verifie"
+    assert client.post(f"{API}/admin/demo/falsification/restaurer", headers=admin).status_code == 409
